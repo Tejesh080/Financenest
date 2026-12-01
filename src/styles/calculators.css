@@ -1,0 +1,116 @@
+/* ==========================================================================
+   Calculators: light inputs beside a charcoal results panel.
+   Flat surfaces, hairlines, one typeface.
+   ========================================================================== */
+.calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); overflow: clip; background: var(--field); border: 1px solid var(--line-2); border-radius: var(--r); }
+.calc-inputs { display: grid; gap: 1.75rem; align-content: start; padding: clamp(1.4rem, 1rem + 2vw, 2.75rem); }
+.calc-inputs .group { display: grid; gap: 1.4rem; align-content: start; }
+.calc-inputs .group + .group { margin-top: 0.75rem; }
+.calc-inputs .group-title { display: flex; align-items: baseline; gap: 0.8rem; padding-top: 0.85rem; border-top: 1px solid var(--ink); font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink); }
+.calc-inputs .group-title .n { color: var(--gold-ink); font-variant-numeric: tabular-nums; }
+/* Fields that share a row rest on one line: a toggle beside a select takes the select's height. */
+.calc-inputs .inline { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: flex-end; }
+.calc-inputs .inline .segmented button { min-height: 50px; }
+
+/* Results panel (one of the few dark surfaces) */
+.calc-results { padding: clamp(1.4rem, 1rem + 2vw, 2.75rem); background: var(--dark); color: var(--on-dark-2); }
+/* The results stay in view while the inputs scroll past them */
+.calc-sticky { display: flex; flex-direction: column; gap: 1.5rem; position: sticky; top: calc(var(--header-h, 76px) + var(--concept-h, 0px) + 1.5rem); }
+.calc-results [data-out] { display: flex; flex-direction: column; gap: 1.25rem; }
+.calc-results .kicker { color: var(--gold-light); }
+.calc-results .big { font-size: clamp(2.8rem, 1.8rem + 3.4vw, 4.6rem); line-height: 1; font-weight: 500; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: var(--on-dark); }
+.calc-results .big small { margin-left: 0.5rem; font-size: 0.9375rem; font-weight: 400; letter-spacing: 0; color: var(--on-dark-2); }
+.calc-results .big.good { color: var(--gold-light); }
+.calc-results .sub { font-size: 0.9375rem; color: var(--on-dark-2); }
+.calc-results .stats { gap: 0 1.5rem; padding-top: 0; border-top: 0; }
+.calc-results .stats.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.calc-results .stats .s { padding: 0.95rem 0 0.9rem; border-top: 1px solid var(--dark-line); }
+.calc-results .stats .s span { display: block; margin-bottom: 0.3rem; font-size: 0.75rem; line-height: 1.35; color: var(--on-dark-2); }
+.calc-results .stats .s b { font-size: 1.5rem; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--on-dark); }
+.calc-results .stats .s.hl b { color: var(--gold-light); }
+@media (max-width: 560px) { .calc-results .stats, .calc-results .stats.cols-3 { grid-template-columns: minmax(0, 1fr); } }
+.calc-results .segmented { background: transparent; border-color: var(--on-dark-3); }
+.calc-results .segmented button { color: var(--on-dark-2); border-right-color: var(--dark-line); }
+.calc-results .segmented button:hover { background: var(--dark-2); }
+.calc-results .segmented button[aria-pressed="true"] { background: var(--on-dark); color: var(--ink); }
+
+.calc-chart { position: relative; padding-top: 0.9rem; border-top: 1px solid var(--dark-line); }
+.calc-chart .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 0.9rem; margin-bottom: 0.6rem; }
+.calc-chart .legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.75rem; color: var(--on-dark-2); }
+.calc-chart .legend i { display: inline-block; width: 10px; height: 3px; margin-right: 6px; vertical-align: 3px; }
+.calc-chart svg { width: 100%; height: auto; overflow: visible; }
+.calc-chart .axis text { fill: var(--on-dark-3); font-size: 11px; font-family: var(--font); }
+.calc-chart .grid line { stroke: rgba(243, 238, 230, 0.1); }
+.calc-chart .tip { pointer-events: none; }
+.calc-chart[hidden], .calc-tablewrap[hidden] { display: none; }
+.chart-tip { z-index: 5; display: none; gap: 0.2rem; min-width: 180px; padding: 0.6rem 0.75rem; background: #14181A; border: 1px solid var(--dark-line); border-radius: var(--r); box-shadow: var(--pop); font-size: 0.75rem; color: var(--on-dark-2); }
+.chart-tip b { color: var(--gold-light); font-size: 0.75rem; }
+.chart-tip i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; }
+
+.calc-table { width: 100%; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.calc-table th, .calc-table td { padding: 0.55rem 0.4rem; text-align: right; border-bottom: 1px solid var(--dark-line); }
+.calc-table th { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--on-dark-3); }
+.calc-table th:first-child, .calc-table td:first-child { text-align: left; }
+.calc-table-pager { display: flex; justify-content: space-between; align-items: center; margin-top: 0.75rem; font-size: 0.875rem; color: var(--on-dark-3); }
+.calc-table-pager button { padding: 0.45rem 1rem; border: 1px solid var(--on-dark-3); border-radius: var(--r); color: var(--on-dark); font-size: 0.875rem; font-weight: 500; }
+.calc-table-pager button:hover:not([disabled]) { background: var(--on-dark); color: var(--ink); }
+.calc-table-pager button[disabled] { opacity: 0.35; cursor: default; }
+
+.calc-note { margin: 0; font-size: 0.75rem; line-height: 1.55; color: var(--on-dark-3); }
+.calc-cta { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+@media (max-width: 980px) { .calc { grid-template-columns: minmax(0, 1fr); } .calc-sticky { position: static; } }
+
+/* Inputs */
+.cin { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.55rem; }
+.cin .top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+/* Option toggles fill the width of their field, so no stretch of empty box is left after the last option. */
+.cin > .segmented { display: flex; }
+.cin > .segmented button { flex: 1 1 auto; }
+.cin label, .cin .label { font-size: 0.9375rem; font-weight: 500; color: var(--ink); }
+.cin .hint { font-size: 0.75rem; color: var(--ink-3); }
+.cin .box { display: flex; align-items: center; gap: 0.35rem; min-width: 0; height: 52px; padding: 0 1rem; background: var(--field); border: 1px solid var(--line-strong); border-radius: var(--r); transition: border-color var(--t-fast); }
+.cin .box:hover { border-color: var(--ink-3); }
+.cin .box:focus-within { border-color: var(--ink); outline: 2px solid var(--ink); outline-offset: 1px; }
+.cin .box .affix { font-size: 0.9375rem; font-weight: 500; color: var(--ink-3); }
+.cin .box input { flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; font-size: 1.0625rem; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink); }
+.cin .row2 { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.6rem; align-items: center; }
+.cin .scale { display: flex; justify-content: space-between; margin-top: -0.3rem; font-size: 0.75rem; color: var(--ink-3); }
+
+.assumptions { padding: 0 0; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
+.assumptions summary { display: flex; justify-content: space-between; padding: 0.9rem 0; cursor: pointer; list-style: none; font-size: 0.875rem; font-weight: 600; color: var(--ink); }
+.assumptions summary::-webkit-details-marker { display: none; }
+.assumptions[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 1rem; }
+.assumptions > div { display: grid; gap: 1.2rem; padding-bottom: 1.1rem; }
+.loan-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.loan-pair > div { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 1.1rem; padding-top: 0.9rem; border-top: 1px solid var(--line-2); }
+.loan-pair h4 { font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink); }
+@media (max-width: 600px) { .loan-pair { grid-template-columns: minmax(0, 1fr); } }
+.budget-rows { display: grid; gap: 0.6rem; }
+.budget-row { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 0.75rem; align-items: center; }
+.budget-row label { font-size: 0.875rem; font-weight: 500; color: var(--ink-2); }
+.budget-row .box { height: 46px; }
+.budget-row .box input { font-size: 0.9375rem; }
+@media (max-width: 520px) { .budget-row { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; } }
+
+/* Tables and read-outs that sit in the dark panel */
+.tax-table { width: 100%; font-size: 0.875rem; }
+.tax-table td, .tax-table th { padding: 0.5rem 0.4rem; border-bottom: 1px solid var(--dark-line); text-align: left; }
+.tax-table th { font-size: 0.75rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--on-dark-3); }
+.tax-table td:last-child, .tax-table th:last-child { text-align: right; }
+.tax-table tr.is-band td { color: var(--gold-light); }
+.contacts-table { width: 100%; font-size: 0.875rem; color: var(--on-dark-2); }
+.contacts-table td { padding: 0.35rem 0.3rem; border-bottom: 1px solid var(--dark-line); }
+.contacts-table td:nth-child(odd) { width: 40px; font-weight: 600; color: var(--gold-light); }
+/* Two state and number pairs per row need about 19rem. On narrower phones each pair gets its own line, so no number is cut off. */
+@media (max-width: 24.5rem) {
+  .contacts-table, .contacts-table tbody { display: block; }
+  .contacts-table tr { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); }
+  .contacts-table td:nth-child(odd) { width: auto; }
+}
+.duty-rows { display: grid; gap: 0; font-size: 0.9375rem; }
+.duty-rows div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--dark-line); }
+.duty-rows div b { font-variant-numeric: tabular-nums; }
+
+/* Short notes: a left rule instead of a box */
+.calc-msg { margin: 0; padding: 0.15rem 0 0.15rem 1rem; border-left: 2px solid var(--gold-deep); font-size: 0.9375rem; line-height: 1.55; color: var(--ink-2); }
+.calc-results .calc-msg { border-left-color: var(--gold); font-size: 0.875rem; color: var(--on-dark-2); }

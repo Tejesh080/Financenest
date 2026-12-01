@@ -1,0 +1,100 @@
+/* Design tokens: "Quiet ledger" direction.
+   Warm off-white paper, charcoal ink, brand gold used sparingly.
+   One typeface (Instrument Sans). Flat surfaces, hairline dividers. */
+:root {
+  /* Surfaces */
+  --paper: #F6F2EB;          /* page */
+  --band: #EDE7DD;           /* alternate sections, quiet fills */
+  --field: #FFFDF9;          /* form inputs */
+  --white: #FFFDF9;          /* legacy alias */
+  --ivory: #F6F2EB;          /* legacy alias */
+
+  /* Ink */
+  --ink: #1D2225;            /* text, outlines, dark surfaces */
+  --ink-2: #3A4145;          /* body copy */
+  --ink-3: #5A6367;          /* secondary text, labels (5.5:1 on paper) */
+  --text: var(--ink);
+  --text-2: var(--ink-2);
+  --text-3: var(--ink-3);
+
+  /* Lines */
+  --line: #DDD7CC;           /* hairline dividers */
+  --line-2: #CBC4B7;         /* stronger divider */
+  --line-strong: #7C8083;    /* input borders (3.5:1 on paper) */
+  --sand: var(--line);       /* legacy alias */
+
+  /* Gold: the existing brand colour, used sparingly */
+  --gold: #C0A082;           /* primary button fill, accents on dark */
+  --gold-deep: #8F7355;      /* borders and underline accents on light */
+  --gold-ink: #6E5230;       /* small gold text on paper (6.4:1) */
+  --gold-light: #D3B898;     /* gold text on charcoal */
+
+  /* Dark surfaces: footer and calculator results only */
+  --dark: #1D2225;
+  --dark-2: #252B2E;
+  --dark-line: rgba(243, 238, 230, 0.16);
+  --on-dark: #F3EEE6;
+  --on-dark-2: #C9C2B6;
+  --on-dark-3: #A29B90;
+
+  /* Status */
+  --sage: #3F6B4B;
+  --sage-soft: #E3EBE1;
+  --clay: #9A4A38;
+  --clay-soft: #F2E1DA;
+
+  /* Type */
+  --font: "Instrument Sans Variable", "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font);
+  --font-sans: var(--font);
+
+  --fs-display: clamp(2.7rem, 1.7rem + 4.2vw, 5.25rem);
+  --fs-h1: clamp(2.4rem, 1.65rem + 3vw, 4.4rem);
+  --fs-h2: clamp(1.85rem, 1.4rem + 1.75vw, 2.95rem);
+  --fs-h3: clamp(1.3rem, 1.15rem + 0.55vw, 1.6rem);
+  --fs-h4: 1.125rem;
+  --fs-lead: clamp(1.1rem, 1.03rem + 0.3vw, 1.3rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.9375rem;
+  --fs-xs: 0.8125rem;
+  --fs-label: 0.75rem;
+  --lh-body: 1.62;
+
+  /* Space (4/8 scale) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --section-y: clamp(4rem, 2.4rem + 5.6vw, 7.5rem);
+  --gutter: clamp(1.25rem, 0.6rem + 3vw, 3rem);
+  --container: 1240px;
+  --container-narrow: 820px;
+  --header-h: 76px;
+  --concept-h: 0px;
+
+  /* Shape and depth */
+  --r: 3px;
+  --r-xs: 2px;
+  --r-s: 3px;
+  --r-m: 3px;
+  --r-l: 3px;
+  --r-xl: 4px;
+  --r-pill: 3px;
+  --pop: 0 18px 40px -22px rgba(29, 34, 37, 0.35); /* overlays only: menus, palette, toast */
+
+  /* Photography: one warm grade on every photograph, so stock and real photos sit together */
+  --grade: sepia(0.14) saturate(0.92) contrast(1.02);
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 140ms;
+  --t-med: 260ms;
+}
+
+@media (max-width: 720px) {
+  :root { --header-h: 64px; --fs-body: 1rem; }
+}

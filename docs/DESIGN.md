@@ -1,0 +1,209 @@
+# Design system: Quiet ledger
+
+A restrained system for a mortgage broker. Warm off-white paper, charcoal ink,
+and the brand gold used for one thing only: the main action on a page. One
+typeface, flat surfaces, hairline dividers and real photography. Nothing
+glows, spins, shimmers or follows the pointer.
+
+The same system runs across the home page, every service page, the
+calculators and the contact journey. Tokens live in `src/styles/tokens.css`;
+nothing in the page styles uses a raw colour or size that is not a token.
+
+## Principles
+
+1. **Photography and text carry the page.** Decoration is limited to fine rules.
+2. **Gold is scarce.** It fills the primary button and underlines key links.
+   Small gold text uses a darker ink so it stays readable on paper.
+3. **One image treatment.** Every photograph carries the same warm grade
+   (`--grade` in `tokens.css`: a touch of sepia, slightly less saturation, a
+   touch more contrast) and the same 3 px radius, with no borders or shadows.
+   Full-bleed photographs, such as the hero, have square edges. The only overlay
+   is the soft dark gradient behind the hero text. Instagram tiles keep their
+   own colours because they are the live feed's own images.
+4. **Layouts vary, language does not.** Rows, split columns, ledgers, a photo
+   strip and the review wall are all built from the same label, heading, rule
+   and row pieces, so sections differ in shape but not in voice.
+5. **Dark is a place, not a mood.** Charcoal appears only on the header, the
+   footer, the home page hero photograph band, the calculator results panel,
+   the podcast player bar and the lender logo tiles that need it.
+6. **Everything is readable at rest.** No marquees and no auto-advancing
+   carousels. Reviews, articles and services are all on the page at once.
+
+## Colour
+
+| Token | Value | Role |
+| --- | --- | --- |
+| `--paper` | #F6F2EB | Page background |
+| `--band` | #EDE7DD | Alternate sections and quiet fills |
+| `--field` | #FFFDF9 | Form inputs and calculator panels |
+| `--ink` | #1D2225 | Headings, outlines, dark surfaces |
+| `--ink-2` | #3A4145 | Body copy |
+| `--ink-3` | #5A6367 | Labels and secondary text (5.5:1 on paper) |
+| `--line` / `--line-2` | #DDD7CC / #CBC4B7 | Hairlines and stronger dividers |
+| `--line-strong` | #7C8083 | Input borders (3.5:1 on paper) |
+| `--gold` | #C0A082 | Primary button fill, accents on dark |
+| `--gold-ink` | #6E5230 | Small gold text on paper (6.4:1) |
+| `--gold-deep` | #8F7355 | Underlines and borders on paper |
+| `--gold-light` | #D3B898 | Gold text on charcoal |
+| `--sage` / `--clay` | #3F6B4B / #9A4A38 | Yes and no marks, form errors |
+
+Alternating `paper` and `band` sections give long pages their rhythm and mark
+where one subject ends and the next begins.
+
+## Type
+
+One family: **Instrument Sans** (variable), embedded in the build.
+
+- Headings are weight 500 with tight tracking (about -0.04em at display
+  sizes). Line breaks are controlled with `text-wrap: balance` and a `ch`
+  based maximum width, so a heading breaks where the sentence does.
+- Labels are small, uppercase, weight 600, tracked 0.09em, in `--ink-3`. They
+  sit above a hairline and name the job of the section.
+- Scale (fluid): display 2.7 to 5.25 rem, h1 2.4 to 4.4 rem, h2 1.85 to
+  2.95 rem, h3 1.3 to 1.6 rem, lead 1.1 to 1.3 rem, body 1.0625 rem
+  (1 rem on phones), small 0.9375 rem, label 0.75 rem. Body line height 1.62.
+- Body text is 16 px or larger. Running text is held to about 65 characters.
+- A second clause of a heading (for example the service area on the contact
+  page) stays inside the `h1`, set smaller and lighter with `.h1-sub`.
+
+## Layout
+
+- Container 1240 px, gutter 20 to 48 px, section spacing 64 to 120 px. The home
+  page sets a tighter value (`--section-y` in `home.css`): about 100 px between
+  sections on a wide desktop, easing to 72 px on a phone.
+- **Section head:** label over a rule, a large quiet title, an optional side
+  action or intro. `solo` removes the side column.
+- **Page hero:** breadcrumb, label, heading on the left; the page's own lead
+  and actions on the right; one photograph below when the page has one.
+  One or two actions are buttons. Three or more are links to parts of the same
+  page (the calculators hub), so they render as a ruled list of jump links
+  instead of a ragged row of buttons of different widths.
+- **Rows, not cards:** lists of services, calculators, FAQs and people are
+  hairline rows with a title, a short description and an arrow. Where a card
+  is the right shape (blog articles, team members) it has no border or shadow,
+  only a photograph and text.
+- **Home page order:** hero (one photograph band that carries the headline,
+  lead and actions); the starting point chooser (buying,
+  refinancing, investing) with a compact index of every loan under it; how we
+  work; a repayment calculator in the middle of the page; lenders with three
+  Google reviews; about us with a strip of the team; FAQs; latest articles and
+  Instagram posts (six, with the other six behind a "More posts" toggle);
+  enquiry form. Anything that is not part of the three starting points is a
+  short teaser that links to its full page, and sections alternate between the
+  paper and band colours so the page has a rhythm. Nothing was removed from the
+  site: the loan descriptions sit behind an "About each loan" disclosure, and
+  the full review wall, team roster, FAQ list and article list stay on their
+  own pages.
+- **Header and footer:** charcoal, with a gold underline for the current page.
+  The full navigation starts at 1280 px; below that a menu button opens a
+  drawer. The phone number is an icon button in the header and plain text in
+  the hero, the footer and the mobile action bar.
+
+## Shape and depth
+
+3 px radius everywhere. Borders are 1 px hairlines. Shadow exists only on
+overlays (menus, search palette, toast). Buttons are rectangles: gold fill
+with charcoal text for the main action, a charcoal outline for secondary
+actions, and an underlined text link for tertiary ones.
+
+## Imagery
+
+- Photographs use the single `.photo` frame and the one grade from `--grade`.
+  The hero, the chooser banners, blog thumbnails and the team group photo are
+  the live site's own images, stored in `assets/img`. The home hero is
+  re-encoded from the live site's original JPEG at quality 88 because it now
+  fills the width of the screen.
+- Articles that have no image on the live site show the brand mark on the
+  band colour instead of a blank box.
+- Lender and charity logos sit on a white tile, or on a charcoal tile when the
+  logo is pale (`scripts/logo-tones.mjs` measures each logo and records which).
+  The tile clips its logo, so a wide or heavily padded logo never spills out of
+  it.
+- People without a photograph show their initials on a tile with a hairline
+  ring. It takes the paper colour on band sections, so it stays visible on
+  both backgrounds.
+- Decorative emoji that the live copy uses as heading and list markers are kept
+  as text but muted to greyscale (`.emj`).
+
+## Components worth knowing
+
+- **Hero (home page):** the photograph and the words are one block. From
+  721 px up it is a full-width photograph band 520 to 620 px tall, with the
+  label, headline, lead and buttons on a soft dark gradient at the left and the
+  office and service area lines along the bottom edge. It is about 595 px tall
+  on a 1440 px screen. The headline, lead, both buttons and the phone number sit
+  inside the first screen of a 1366 x 650 laptop, with the photograph running on
+  a little below the fold. On a phone the photograph comes first,
+  edge to edge and cropped on the convention centre and tower, with the
+  headline over its lower edge. Below it sit the lead, one gold Get Started
+  button, Ask a question as an underlined link, the phone number, and the
+  service area as fine print. The words and links are the live site's own. Text
+  on the photograph was measured against the rendered pixels behind each line
+  at 13 widths from 320 to 2560 px: at least 4.5:1 behind 98 per cent of the
+  pixels for small text and at least 3:1 for large text. The live site's hero
+  image is a 1440 x 380 strip, so a full-width band enlarges it about 1.4 to
+  1.8 times. The sky and the gradient hide most of that, but a production build
+  should use the original photograph file from the company.
+- **Starting point chooser (home page):** three tabs over three panels. Each
+  tab shows its number and name. Each panel has a banner photograph with the
+  opening question of the live service page set on its calm wall (hidden on
+  phones, where the tab name already says it; buying merges the first home and
+  next home wording), the live site's own loan links and blurbs, a short list
+  of related calculators and a Get Started button. Only the active panel takes
+  up space (the others are `display: none` and `inert`), so each tab is as tall
+  as its own content and a short path is not followed by empty space. A path
+  with one loan shows it in larger type. The tabs follow the ARIA tabs pattern
+  (arrow keys, Home and End, one tab stop).
+- **Loan index:** every loan as a two column ruled list under the chooser, in
+  the live site's two groups. Each group ends with an "All ..." row that fills
+  the last cell, or spans both columns when the loans divide evenly, so no
+  ruled cell is left empty, and on a desktop the two groups end on the same
+  line. The live site's twelve loan descriptions stay on
+  the page behind an "About each loan" disclosure. The two loan hubs list
+  services as ruled rows with a photograph, and the bottom of each loan page
+  lists sibling loans as ruled rows with that page's own lead text.
+- **Calculators:** inputs on a field-coloured panel, results on a sticky
+  charcoal panel. Figures use tabular numerals. Option toggles stretch to fill
+  the width of their field, so no empty stretch of box is left after the last
+  option. A toggle that sits beside a select takes the select's height and
+  both rest on one line. The state revenue office table on the stamp duty
+  calculator stacks to one number per line below about 390 px, so nothing is
+  clipped on small phones.
+- **Reviews:** a stationary multi-column wall showing the full text of every
+  review, with a link to the Google page. Nothing scrolls or rotates. The home
+  page shows three of them as a ruled list, each fully readable, and links to
+  the rest on Google.
+- **Enquiry form:** a short notice above the fields says the concept form checks
+  entries but sends nothing, and gives the phone number and email to use
+  instead. Validation and the thank-you message still work.
+- **Comparison table:** ticks and crosses carry hidden Yes and No text, and the
+  table scrolls inside a labelled, keyboard-focusable region on small screens.
+- **404:** a left aligned message and a short list of popular pages.
+
+## Motion
+
+Content fades up once as it enters the viewport (it starts a little before it
+reaches the edge of the screen); the hero photograph settles once from a slight
+zoom when the page loads; links underline on hover; menus and accordions open
+with a short transition; the home page chooser crossfades its photograph once
+when the tab changes; the route change shows a thin progress line. There are no
+looping animations. Everything stops when the visitor prefers reduced motion.
+Photographs that are embedded in the single file are not lazy loaded and are
+decoded in idle time, so they are ready before they scroll into view.
+
+## Accessibility
+
+- axe-core (WCAG 2.0, 2.1 and 2.2 AA tags) reports no violations on all 54
+  pages (53 routes plus the 404) at 1440 and at 390 px wide.
+- A contrast scan of every route at 1440 px finds one failing text node: the
+  disabled "Previous" button on the first blog page, which is exempt.
+- Keyboard: skip link first, a visible 2 px focus ring on every stop, menus
+  and the drawer open and close with the keyboard and return focus to their
+  trigger, the drawer keeps focus inside while open. The home page chooser is
+  one tab stop and moves between tabs with the arrow keys, Home and End.
+- No horizontal overflow on any of the 53 routes at 320, 340, 360, 390, 414,
+  600, 768, 1024, 1180, 1280 or 1440 px, and the header bar fits its container
+  from 1100 to 1920 px.
+- The home hero keeps its headline and its Get Started button inside the first
+  screen from a 320 x 568 phone to a 2560 x 1300 monitor.
+- Reduced motion is respected throughout.
