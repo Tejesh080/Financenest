@@ -7,7 +7,6 @@ import { build, transform } from 'esbuild';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { COLOURWAYS } from './colourways.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'src');
@@ -60,12 +59,6 @@ async function css(fontMode) {
   }
   let body = '';
   for (const f of CSS_FILES) body += `${await fs.readFile(path.join(SRC, 'styles', f), 'utf8')}\n`;
-  // Comparison builds only: ACCENT=cobalt swaps the five accent tokens. Unset, the tokens file decides.
-  if (process.env.ACCENT) {
-    const way = COLOURWAYS[process.env.ACCENT];
-    if (!way) throw new Error(`Unknown ACCENT "${process.env.ACCENT}". Use one of: ${Object.keys(COLOURWAYS).join(', ')}`);
-    body += `:root{${Object.entries(way).map(([k, v]) => `--${k}:${v}`).join(';')}}\n`;
-  }
   const out = await transform(faces.join('\n') + body, { loader: 'css', minify: true, target: TARGET });
   return out.code;
 }

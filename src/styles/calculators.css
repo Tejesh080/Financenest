@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Calculators: light inputs beside a charcoal results panel.
+   Calculators: light inputs beside an indigo results panel.
    Flat surfaces, hairlines, one typeface.
    ========================================================================== */
 .calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); overflow: clip; background: var(--field); border-radius: var(--r-l); }

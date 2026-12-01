@@ -50,9 +50,9 @@ export function initGlobal({ navigate, isSpa }) {
   const header = $('[data-c="header"]');
   const mcta = $('[data-c="mobile-cta"]');
   const toTop = $('[data-c="to-top"]');
-  // One main action per screen. Gold fills a single button at a time: the first gold
-  // button properly in view, else the sticky bar button, else the header button. The
-  // class on <html> is set only here, so without script every gold button keeps its fill.
+  // One main action per screen. Coral (.btn-gold) fills a single button at a time: the first
+  // such button properly in view, else the sticky bar button, else the header button. The
+  // class on <html> is set only here, so without script every one keeps its fill.
   const arbiter = (() => {
     let raf = 0;
     const inView = (el) => {

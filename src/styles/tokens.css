@@ -33,7 +33,7 @@
      It is never used for success or error, which have their own colours below. */
   --accent: #F0574A;         /* button fill (indigo text 5.2:1), graphics on cream (3.2:1) and on indigo (4.9:1) */
   --accent-hi: #FF6A5C;      /* button hover (indigo text 6.3:1) */
-  --accent-deep: #BB2F22;    /* coral text on cream, white, tints and bands (4.8:1 or better) */
+  --accent-deep: #BB2F22;    /* coral text on cream, white, tints and bands (4.7:1 or better) */
   --accent-soft: #FFE1DB;    /* label and chip fill */
   --accent-on-dark: #FF8272; /* coral words and marks on indigo (6.9:1) */
 

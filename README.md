@@ -2,10 +2,13 @@
 
 A complete redesign of [financenest.au](https://www.financenest.au) built from the
 live site's own content. Every page of the current site is rebuilt in one design
-system ("Quiet ledger": warm off-white, charcoal, the brand gold on the one main
-button only, one typeface, photography and few lines), with the same text, team details,
-reviews, calculators and compliance information. It is a concept: enquiry forms
-validate and confirm, and say so above the fields, but send nothing.
+system ("Indigo and cream": a warm cream page, deep indigo for the header, hero
+and footer, one coral main button, periwinkle pills, pastel tiles, round shapes,
+Outfit headings and Instrument Sans running text), with the same text, team
+details, reviews, calculators and compliance information. The look takes
+patterns, not branding, from four lender and broker sites (see "Where it came
+from" in `docs/DESIGN.md`). It is a concept: enquiry forms validate and confirm,
+and say so above the fields, but send nothing.
 
 ## What is in the package
 
@@ -15,7 +18,7 @@ validate and confirm, and say so above the fields, but send nothing.
 | `dist/site/` | Pre-rendered static export: one real HTML page per route, for hosting and for reviewing SEO markup. Serve the folder with any static server, for example `npx serve dist/site`. |
 | `src/` | Source code (see structure below). |
 | `docs/AUDIT.md` | Findings from the analysis of the live site. |
-| `docs/DESIGN.md` | Design system: principles, colour, type, layout, components, motion, accessibility. |
+| `docs/DESIGN.md` | Design system: where the look came from, principles, colour, type, layout, components, motion, accessibility. |
 
 Every image ships inside the build, so the concept works offline and in previews
 that block outside sites. A dismissible notice at the top of every page says it
@@ -60,30 +63,30 @@ and a 404 page.
 
 ## Design notes
 
-- Home page: a hero that is one photograph band with the headline and actions on
-  it (photograph first on a phone), a chooser for the three starting points
-  (buying, refinancing, investing) with a compact index of every loan, how we
-  work, a
-  repayment calculator in the middle of the page, one client quote with the
-  lenders under it, about us with a strip of the team, FAQs, articles and Instagram
-  posts, enquiry form. Sections that are not part of the three starting points
-  are short teasers that link to their full pages, and nothing was removed from
-  the site.
-- Every photograph carries one warm grade (`--grade` in `src/styles/tokens.css`)
-  and one 3 px corner radius, so the hero, the chooser banners, the team photo
-  and the article thumbnails read as one set. Instagram tiles keep their own
-  colours.
+- Home page: a centred hero on indigo (label, headline, the live site's own
+  lead, the main button and three quick starts for buying, refinancing and
+  investing, then the photograph in a rounded card), a chooser for those three
+  starting points with a compact index of every loan on a section that arches
+  over the hero, how we work, a repayment calculator in the middle of the page,
+  one client quote with the lenders under it, about us with a strip of the team,
+  FAQs, articles and Instagram posts, enquiry form. Sections that are not part
+  of the three starting points are short teasers that link to their full pages,
+  and nothing was removed from the site.
+- Every photograph carries one light grade (`--grade` in `src/styles/tokens.css`)
+  and the same 20 px corner radius (36 px on the home hero card), so the hero,
+  the chooser banners, the team photo and the article thumbnails read as one
+  set. Instagram tiles keep their own colours.
 - Resources (blog, FAQs, podcast, Q & A) sit in their own navigation group.
 - Reviews are a stationary wall: every review is fully readable and nothing
   scrolls on its own.
-- Calculator results sit on a sticky charcoal panel beside the inputs.
-- Lender and charity logos sit on a white or charcoal tile, chosen per logo by
+- Calculator results sit on a sticky indigo panel beside the inputs.
+- Lender and charity logos sit on a white or indigo tile, chosen per logo by
   `scripts/logo-tones.mjs` so pale logos stay visible.
 - The header phone is an icon button; the number is written out in the hero,
   the footer, the call-to-action band and the mobile action bar. Phone numbers
   never break across lines.
-- The full navigation starts at 1280 px. Below that, a menu button opens a
-  drawer.
+- The header is a floating indigo pill. The full navigation starts at 1280 px;
+  below that, a round menu button opens a drawer.
 
 ## Source structure
 
@@ -99,7 +102,7 @@ src/
   styles/         tokens, base, ui, pages, inner, calculators, home (later files override earlier)
 scripts/
   build.mjs       builds the single file and the static export
-  logo-tones.mjs  measures each logo and records whether it needs a white or charcoal tile
+  logo-tones.mjs  measures each logo and records whether it needs a white or indigo tile
   assets.mjs      one-off helper that made the images in assets/img from the original captures.
                   The results are already in the package, so the build does not need it.
 ```
@@ -126,21 +129,39 @@ npm install
 npm run build
 ```
 
-Requires Node 18 or later. Output goes to `dist/`. The type is Instrument Sans
-only, bundled from the `@fontsource-variable/instrument-sans` package; `sharp`
-is a dev dependency used only by the two helper scripts in `scripts/`.
+Requires Node 18 or later. Output goes to `dist/`. The type is Outfit (headings,
+buttons, labels and figures) and Instrument Sans (running text, forms and
+tables), bundled from the `@fontsource-variable/outfit` and
+`@fontsource-variable/instrument-sans` packages; `sharp` is a dev dependency
+used only by the helper scripts in `scripts/`.
 
 ## Checks run on this build
 
-- All 53 routes render without script errors, and every image loads.
+- All 53 routes render without script errors, and every image loads: 425 images
+  on 53 pages, checked with the network blocked, none broken and none fetched
+  from another site.
 - No horizontal overflow on any route at 320, 340, 360, 390, 414, 600, 768,
   1024, 1180, 1280 and 1440 px.
-- Text on the hero photograph measured against the rendered pixels at 13 widths
-  from 320 to 2560 px: at least 4.5:1 for small text and 3:1 for large text.
+- No text cut off by its container on any route at 320, 340, 350, 360, 390, 768
+  and 1440 px.
+- Hero text measured on the rendered pixels at 23 viewport sizes from 320 to
+  2560 px. Behind every pixel of the headline the background is flat indigo:
+  13.12:1 for the white words and 5.72:1 for the coral word. The rest of the
+  hero text is at least 6.14:1 (photo caption), 6.63:1 (label), 8.87:1
+  (intro paragraph) and 13.12:1 (phone number and second button).
 - axe-core (WCAG 2.0, 2.1 and 2.2 AA) reports no violations on all 54 pages
   at 1440 and 390 px.
-- Keyboard use of the skip link, menus, drawer, search, accordions, forms and
-  calculators, with a visible focus ring on every stop.
+- A contrast scan of every text node on all 53 routes at 1440 and 390 px finds
+  one item under 4.5:1, the disabled "Previous" button on the blog index
+  (2.54:1; disabled controls are exempt).
+- Keyboard walk of the home page: the skip link is the first stop and all 60
+  tab stops have a focus ring. The Home Loans menu closes on Escape and hands
+  focus back to its button, the mobile drawer keeps focus inside and gives it
+  back on Escape, the loan tabs answer to the arrow, Home and End keys, and the
+  section rail links land each section below the header.
+- First screen: at the 14 sizes tried, from 320 x 568 to 2560 x 1300, the
+  headline and the main button are visible without scrolling, and from 360 x 640
+  up so are the second button and the phone number.
 - Text parity against the captured live pages: remaining differences are
   scraper noise (embedded player controls, video titles, anchor ids) and the
   blog index, which is paginated at 12 articles a page instead of 30.
@@ -162,8 +183,8 @@ is a dev dependency used only by the two helper scripts in `scripts/`.
 
 - Home hero: `assets/img/adelaide-riverbank.webp`, the live home page's own
   1440 x 380 photograph, re-encoded at quality 88 by `scripts/assets.mjs`. It
-  now fills the width of the screen, so a production build should use the
-  original photograph file from the company.
+  sits in a rounded card up to 1240 px wide, so a production build should use
+  the original photograph file from the company.
 - Service hero banners and the lender panel: captured from financenest.au in a
   browser, saved to `assets/img/m/hero-*.webp` and `lender-panel.webp`.
 - Blog thumbnails (279 of 283): cropped from a full-page capture of the live

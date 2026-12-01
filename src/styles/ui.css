@@ -24,8 +24,8 @@
 /* Periwinkle pill for quiet choices on indigo */
 .btn-peri { --bg: var(--peri); --fg: var(--ink); --bd: var(--peri); }
 .btn-peri:hover { --bg: var(--peri-soft); --bd: var(--peri-soft); }
-/* One main action per screen. The script marks one gold button as the main one;
-   any other gold button in view rests as an outline until it becomes the main one. */
+/* One main action per screen. The coral button is .btn-gold (the class name is kept so no markup changed).
+   The script marks one of them as the main one; any other in view rests as an outline until it becomes the main one. */
 .has-main-cta .btn-gold:not(.is-main) { --bg: transparent; --fg: var(--ink); --bd: var(--ink); }
 .has-main-cta .btn-gold:not(.is-main):hover { --bg: var(--ink); --fg: var(--paper); --bd: var(--ink); box-shadow: none; }
 .has-main-cta :is(.site-header, .calc-results, .on-dark, .bg-ink) .btn-gold:not(.is-main) { --fg: var(--on-dark); --bd: var(--on-dark-3); }
