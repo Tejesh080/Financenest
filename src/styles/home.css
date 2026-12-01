@@ -4,72 +4,68 @@
 /* Spacing on this page: about 100px between sections on a desktop, set once here. */
 .home { --section-y: clamp(3.75rem, 2rem + 3.6vw, 5.2rem); }
 
-/* ---------- 1. Hero: the photograph and the words are one block ----------
-   Phones: the photo comes first, edge to edge, with the headline over its lower edge,
-   then the lead, one gold button and two quiet links.
-   Wider screens: one full-width photograph with the words on a soft dark gradient. */
-.hero { --hm: clamp(268px, 47vh, 400px); position: relative; isolation: isolate; padding-bottom: 5rem; }
-@supports (height: 1svh) { .hero { --hm: clamp(268px, 47svh, 400px); } }
-.hero-media { margin: 0; overflow: hidden; }
-.hero-media img { display: block; width: 100%; height: var(--hm); object-fit: cover; object-position: 51% 50%; filter: var(--grade); animation: settle 1600ms var(--ease) both; }
-@keyframes settle { from { transform: scale(1.05); } to { transform: none; } }
-.hero-cap { position: absolute; z-index: 1; inset: auto var(--gutter) 1.4rem; padding: 0.85rem 0 0; font-size: 0.8125rem; line-height: 1.4; }
-/* On phones the first caption repeats the line above the headline, so it is read by screen readers and not drawn twice. */
-.hero-cap span:first-child { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.hero-inner { display: contents; }
-/* The words sit on the lower edge of the photograph. The dark gradient belongs to the words, not to a share of the photo's height,
-   so the label and headline have the same dark ground on a short phone and a tall one. */
-.hero-head { position: absolute; inset: auto 0 calc(100% - var(--hm)) 0; z-index: 1; display: flex; flex-direction: column; padding: 5.5rem var(--gutter) 1.4rem; background: linear-gradient(180deg, rgba(20, 24, 26, 0) 0, rgba(20, 24, 26, 0.08) 18px, rgba(20, 24, 26, 0.3) 44px, rgba(20, 24, 26, 0.6) 68px, rgba(20, 24, 26, 0.82) 88px, rgba(20, 24, 26, 0.93) 100%); }
-.hero-head .eyebrow { margin-bottom: 0.85rem; padding: 0; background: none; color: var(--on-dark); }
-.hero-head .eyebrow::before { background: var(--accent-on-dark); }
+/* ---------- 1. Hero: words first, centred, on indigo ----------
+   The page slides under the floating header, so the indigo runs up behind the pill.
+   Order: label, headline, lead, the main action with two quiet links, three quick starts, then the photograph as a rounded card.
+   The next section curls over the bottom edge with a rounded top (see .paths-sec). */
+.hero { position: relative; isolation: isolate; margin-top: calc(var(--header-h) * -1); padding: calc(var(--header-h) + clamp(1.25rem, 0.4rem + 3.2vw, 3.5rem)) 0 calc(var(--r-xl) + clamp(1.5rem, 0.8rem + 2.4vw, 3rem)); background: var(--dark-2); color: var(--on-dark-2); text-align: center; }
+.hero-inner { display: grid; justify-items: center; }
+.hero-head { display: grid; justify-items: center; max-width: 100%; }
+.hero-head .eyebrow { margin-bottom: clamp(1rem, 0.7rem + 1vw, 1.5rem); }
 .hero-head .eyebrow .sep { color: var(--on-dark-3); }
 /* On the narrowest phones the label runs on as one line of text and wraps at a space, not as two columns. */
 @media (max-width: 359px) {
-  .hero-head .eyebrow { display: block; line-height: 1.5; }
+  .hero-head .eyebrow { display: block; line-height: 1.5; text-align: center; }
   .hero-head .eyebrow .sep { margin-inline: 0.6em; }
   .hero-head .eyebrow::before { display: inline-block; margin-right: 0.55em; vertical-align: 0.04em; }
 }
-.hero .display { color: var(--on-dark); font-size: clamp(2.2rem, 0.2rem + 11vw, 3.6rem); line-height: 0.98; letter-spacing: -0.045em; }
-.hero .display .ln { display: block; overflow: hidden; padding: 0.05em 0.08em 0.14em 0.06em; margin: -0.05em -0.08em -0.14em -0.06em; }
+.hero .display { color: var(--on-dark); font-size: clamp(2.3rem, 11.5vw, 3.7rem); line-height: 1.04; letter-spacing: -0.03em; }
+.hero .display .ln { display: block; overflow: hidden; padding: 0.06em 0.1em 0.16em; margin: -0.06em -0.1em -0.16em; }
 /* Each line rises out of its own mask, one after the other. It plays once. */
 .hero .display .ln-in { display: block; animation: line-up 900ms var(--ease) backwards; animation-delay: var(--d, 0ms); }
 @keyframes line-up { from { transform: translateY(108%); } to { transform: none; } }
 .no-js .hero .display .ln-in { animation: none; }
-/* The headline leading is too tight for an underline, so the accent word is carried by the italic and the colour alone. */
-.hero .mk::after { display: none; }
-.hero-side { display: grid; gap: 1.25rem; padding: 1.5rem var(--gutter) 0; }
-.hero-sub { margin: 0; max-width: 34ch; font-size: var(--fs-lead); line-height: 1.45; color: var(--ink-2); }
-.hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.35rem 1.25rem; }
-.hero-actions .btn-gold { flex: 1 1 100%; }
-.hero-ask { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); text-decoration: underline; text-decoration-color: var(--ul); text-decoration-thickness: 1px; text-underline-offset: 6px; }
-.hero-ask:hover { text-decoration-thickness: 2px; }
+/* The accent word is underlined by hand, once, after the lines have risen. */
+.hero .mk::after { bottom: 0.02em; height: 0.16em; clip-path: inset(0); transition: none; animation: mk-draw 900ms var(--ease) 800ms backwards; }
+@keyframes mk-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.no-js .hero .mk::after { animation: none; }
+.hero-side { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.85rem 1.25rem; width: 100%; max-width: 42rem; padding-top: clamp(1.1rem, 0.7rem + 1.2vw, 1.9rem); }
+.hero-sub { flex: 1 1 100%; max-width: 34ch; margin: 0 auto 0.4rem; font-size: var(--fs-lead); line-height: 1.5; color: var(--on-dark-2); }
+/* Phones: the main button, the three quick starts, then the two quiet links. On wider screens the wrapper comes back as one row. */
+.hero-actions { display: contents; }
+.hero-actions .btn-gold { order: 1; flex: 1 1 100%; max-width: 24rem; }
+.hero-starts { order: 2; flex: 1 1 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.hero-start { min-height: 46px; padding: 0 1.2rem; font-size: 0.9375rem; }
+.hero-ask { order: 3; min-height: 44px; padding: 0 0.15rem; border-color: transparent; font-size: 0.9375rem; text-decoration: underline; text-decoration-color: var(--on-dark-3); text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.on-dark .hero-ask:hover { --bg: transparent; --fg: var(--on-dark); --bd: transparent; text-decoration-thickness: 2px; }
 .hero-phone { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 44px; font-size: 0.9375rem; font-weight: 500; color: var(--ink); }
 .hero-phone .i { width: 16px; height: 16px; color: var(--ink-3); }
 .hero-phone span { text-decoration: underline; text-decoration-color: var(--ul); text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .hero-phone:hover span { text-decoration-thickness: 2px; }
+/* .hero-phone is shared with the page heroes on inner pages, so the colours for the indigo stay under .hero. */
+.hero .hero-phone { order: 3; color: var(--on-dark); }
+.hero .hero-phone .i { color: var(--on-dark-2); }
+.hero .hero-phone span { text-decoration-color: var(--on-dark-3); }
+/* The photograph is a rounded card under the words. */
+.hero-media { margin: clamp(2rem, 1.2rem + 2.6vw, 3.5rem) auto 0; }
+.hero-card { overflow: hidden; border-radius: var(--r-xl); background: var(--dark); box-shadow: 0 30px 60px -34px rgba(8, 6, 40, 0.7); }
+.hero-card img { display: block; width: 100%; height: clamp(190px, 31vw, 380px); object-fit: cover; object-position: 51% 50%; filter: var(--grade); animation: settle 1600ms var(--ease) both; }
+@keyframes settle { from { transform: scale(1.05); } to { transform: none; } }
+/* The first caption repeats the label above the headline, so it is read by screen readers and not drawn twice. */
+.hero-cap { justify-content: center; text-align: center; padding-top: 0.9rem; color: var(--on-dark-3); }
+.hero-cap span:first-child { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (min-width: 721px) {
-  .hero { --hd: clamp(520px, 40vw, 620px); display: grid; align-items: center; min-height: var(--hd); padding-bottom: 0; background: var(--dark); }
-  .hero-media { position: absolute; inset: 0; }
-  .hero-media img { height: 100%; object-position: clamp(0%, calc(62% - 4.3vw), 40%) 40%; }
-  .hero-media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(20, 24, 26, 0.86) 0%, rgba(20, 24, 26, 0.76) 34%, rgba(20, 24, 26, 0.46) 58%, rgba(20, 24, 26, 0.12) 78%, rgba(20, 24, 26, 0) 90%), linear-gradient(0deg, rgba(20, 24, 26, 0.5) 0%, rgba(20, 24, 26, 0) 28%); }
-  .hero-cap { inset: auto 0 0 0; justify-content: flex-start; gap: 0.3rem 1.75rem; padding: 0 max(var(--gutter), calc((100% - var(--container)) / 2)) 1.15rem; border-top: 0; color: rgba(243, 238, 230, 0.9); }
-  .hero-cap span:first-child { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; }
-  .hero-inner { display: block; position: relative; z-index: 1; padding-block: clamp(3rem, 1.5rem + 3.4vw, 4.5rem) clamp(3.5rem, 2rem + 3.4vw, 5rem); }
-  .hero-head { position: static; display: block; height: auto; padding: 0; background: none; }
-  .hero-head .eyebrow { margin-bottom: clamp(1rem, 0.6rem + 1vw, 1.6rem); }
-  .hero .display { font-size: clamp(2.8rem, 0.9rem + 5.2vw, 5rem); }
-  .hero-side { gap: 1.6rem; max-width: 34rem; padding: clamp(1.5rem, 1rem + 1.4vw, 2.25rem) 0 0; }
-  .hero-sub { max-width: 32ch; color: rgba(243, 238, 230, 0.92); }
-  .hero-actions { justify-content: flex-start; gap: 0.75rem; }
-  .hero-actions .btn-gold { flex: none; }
-  .hero-ask { min-height: 56px; padding: 0 1.7rem; border: 1px solid var(--on-dark-3); background: rgba(20, 24, 26, 0.4); color: var(--on-dark); text-decoration: none; }
-  .hero-ask:hover { background: var(--on-dark); border-color: var(--on-dark); color: var(--ink); }
-  /* .hero-phone is shared with the page heroes on inner pages, so the dark-photo colours stay under .hero. */
-  .hero .hero-phone { flex: 1 1 100%; margin-top: 0.4rem; color: var(--on-dark); }
-  .hero .hero-phone .i { color: var(--on-dark-2); }
-  .hero .hero-phone span { text-decoration-color: var(--on-dark-3); }
-  .hero :focus-visible { outline-color: var(--on-dark); }
+  .hero .display { font-size: clamp(3.6rem, 1.4rem + 5.2vw, 5.6rem); }
+  .hero-sub { max-width: 40ch; }
+  .hero-actions { order: 1; flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem 1rem; }
+  .hero-actions .btn-gold { order: 0; flex: none; max-width: none; }
+  .hero-ask { order: 0; min-height: 58px; padding: 0 1.7rem; border-color: var(--on-dark-3); font-size: 1.0625rem; text-decoration: none; }
+  .on-dark .hero-ask:hover { --bg: var(--on-dark); --fg: var(--ink); --bd: var(--on-dark); text-decoration-thickness: 1px; }
+  .hero .hero-phone { order: 0; }
 }
+
+/* The first section after the hero curls over its bottom edge. */
+.paths-sec { position: relative; z-index: 1; margin-top: calc(var(--r-xl) * -1); padding-top: calc(var(--section-y) * 0.6 + var(--r-xl) * 0.4); background: var(--paper); border-radius: var(--r-xl) var(--r-xl) 0 0; }
 
 /* ---------- 2. Starting points: three tabs, a photograph, the loans and tools for that path ---------- */
 .pc { background: var(--field); border-radius: var(--r-l); overflow: hidden; }

@@ -31,13 +31,9 @@ function hero() {
   const b = block('hero');
   const words = b.h1.split(' ');
   const lines = [words.slice(0, 2).join(' '), words.slice(2).join(' ')];
-  // One block: the photograph, the headline over it, then the lead and the actions.
-  // Phones show the photo first with the headline over its lower edge. Wider screens show one full-width band.
-  return html`<section class="hero" id="hero" aria-labelledby="hero-title">
-    <figure class="hero-media">
-      <img src="${asset('adelaide-riverbank')}" alt="Mortgage and Finance Brokers in Ashford" width="1440" height="380" fetchpriority="high" decoding="async">
-      <figcaption class="figcap hero-cap"><span>${SITE.office.label}</span><span>${SITE.serviceAreas}</span></figcaption>
-    </figure>
+  // Words first, centred on indigo: label, headline, lead, the main action, then three quick starts that open the matching
+  // loan tab further down. The photograph follows as a rounded card. The floating header sits over the top of the indigo.
+  return html`<section class="hero on-dark" id="hero" aria-labelledby="hero-title">
     <div class="hero-inner container">
       <div class="hero-head">
         <p class="eyebrow fade-up">${SITE.local}<span class="sep" aria-hidden="true">/</span>${SITE.office.label}</p>
@@ -50,8 +46,15 @@ function hero() {
           ${b.buttons.map((x) => btn({ label: x.label, to: x.href, variant: 'ghost', size: 'lg', ico: false, cls: 'hero-ask' }))}
           <a class="hero-phone" href="${SITE.phone.tel}">${icon('phone')}<span>Or call ${SITE.phone.display}</span></a>
         </div>
+        <div class="hero-starts" role="group" aria-label="Jump to our loans">
+          ${STARTS.map((st, i) => btn({ label: st.label, to: '/~loans', variant: 'peri', ico: false, cls: 'hero-start', attrs: ` data-anchor="loans" data-start="${i}"` }))}
+        </div>
       </div>
     </div>
+    <figure class="hero-media container">
+      <div class="hero-card"><img src="${asset('adelaide-riverbank')}" alt="Mortgage and Finance Brokers in Ashford" width="1440" height="380" fetchpriority="high" decoding="async"></div>
+      <figcaption class="figcap hero-cap"><span>${SITE.office.label}</span><span>${SITE.serviceAreas}</span></figcaption>
+    </figure>
   </section>`;
 }
 

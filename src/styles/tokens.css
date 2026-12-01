@@ -99,7 +99,9 @@
   --gutter: clamp(1.25rem, 0.6rem + 3vw, 3rem);
   --container: 1240px;
   --container-narrow: 820px;
-  --header-h: 76px;
+  --pill-h: 62px;            /* the floating header bar */
+  --pill-gap: 12px;          /* clear space above and below the bar */
+  --header-h: calc(var(--pill-h) + var(--pill-gap) * 2);
   --concept-h: 0px;
 
   /* Shape and depth: round everything that can be touched */
@@ -123,5 +125,5 @@
 }
 
 @media (max-width: 720px) {
-  :root { --header-h: 64px; --fs-body: 1rem; }
+  :root { --pill-h: 54px; --pill-gap: 10px; --fs-body: 1rem; }
 }

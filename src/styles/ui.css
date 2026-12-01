@@ -72,38 +72,42 @@
 .concept-bar button .i { width: 14px; height: 14px; }
 @media (max-width: 720px) { .concept-bar .hide-sm { display: none; } }
 
-/* ---------- Header ---------- */
-.site-header { position: sticky; top: 0; z-index: 100; background: var(--dark); color: var(--on-dark); border-bottom: 1px solid var(--dark-line); }
-.site-header.is-scrolled { border-bottom-color: rgba(255, 255, 255, 0.26); }
+/* ---------- Header: a floating pill ----------
+   The sticky wrapper is see-through and lets the pointer through; the bar inside it is the pill.
+   The page slides up under the wrapper, so the pill floats over the first section. */
+.site-header { position: sticky; top: 0; z-index: 100; padding: var(--pill-gap) var(--gutter); color: var(--on-dark); pointer-events: none; }
 .site-header :focus-visible, .drawer-head :focus-visible { outline-color: var(--on-dark); }
-.site-header .bar { position: relative; }
-.site-header .bar > .container { display: flex; align-items: center; gap: clamp(1rem, 2.2vw, 2.5rem); height: var(--header-h); }
+.site-header .bar { position: relative; max-width: var(--container); margin-inline: auto; pointer-events: auto; background: var(--dark); border: 1px solid var(--dark-line); border-radius: var(--r-pill); box-shadow: var(--lift); transition: box-shadow var(--t-med) var(--ease), border-color var(--t-med) var(--ease); }
+.site-header.is-scrolled .bar { border-color: rgba(255, 255, 255, 0.26); box-shadow: 0 12px 26px -14px rgba(15, 13, 51, 0.55); }
+.site-header .bar > .container { display: flex; align-items: center; gap: clamp(0.5rem, 1.4vw, 1.25rem); height: var(--pill-h); max-width: none; padding-inline: clamp(1rem, 0.6rem + 1vw, 1.5rem) 0.55rem; }
 .brand { display: inline-flex; align-items: center; flex: none; }
-.brand img { height: 46px; width: auto; }
-@media (max-width: 720px) { .brand img { height: 38px; } }
-.nav { display: flex; align-items: center; gap: 0.1rem; margin-left: clamp(0rem, 1vw, 1rem); }
+.brand img { height: 38px; width: auto; }
+@media (max-width: 720px) { .brand img { height: 32px; } }
+.nav { display: flex; align-items: center; gap: 0.1rem; margin-left: clamp(0rem, 0.8vw, 0.75rem); }
 .nav-item { position: relative; }
 .nav-link {
-  position: relative; display: inline-flex; align-items: center; gap: 0.35rem; height: 44px; padding: 0 0.7rem;
-  font-size: 0.9375rem; font-weight: 500; color: var(--on-dark); white-space: nowrap;
+  position: relative; display: inline-flex; align-items: center; gap: 0.35rem; height: 42px; padding: 0 0.85rem; border-radius: var(--r-pill);
+  font-size: 0.9375rem; font-weight: var(--w-ui); color: var(--on-dark); white-space: nowrap;
+  transition: background-color var(--t-fast) var(--ease);
 }
-.nav-link::after { content: ""; position: absolute; left: 0.7rem; right: 0.7rem; bottom: 6px; height: 2px; background: var(--accent-on-dark); transform: scaleX(0); transform-origin: left; transition: transform var(--t-med) var(--ease); }
-.nav-link:hover::after, .nav-link[aria-expanded="true"]::after, .nav-link.is-current::after { transform: scaleX(1); }
+.nav-link:hover, .nav-link[aria-expanded="true"] { background: rgba(255, 255, 255, 0.12); }
+.nav-link.is-current { background: rgba(255, 255, 255, 0.16); }
 .nav-link .i { width: 13px; height: 13px; transition: transform var(--t-fast); }
 .nav-link[aria-expanded="true"] .i { transform: rotate(180deg); }
-.header-actions { display: flex; align-items: center; gap: 0.35rem; margin-left: auto; flex: none; }
+.header-actions { display: flex; align-items: center; gap: 0.25rem; margin-left: auto; flex: none; }
 .header-phone { display: grid; place-items: center; width: 44px; height: 44px; color: var(--on-dark); border-radius: 50%; transition: background-color var(--t-fast); }
 .header-phone:hover { background: rgba(255, 255, 255, 0.12); }
 .header-phone .i { width: 17px; height: 17px; color: var(--on-dark-2); }
 .icon-btn { display: grid; place-items: center; width: 44px; height: 44px; color: var(--on-dark); border-radius: 50%; transition: background-color var(--t-fast); }
 .icon-btn:hover { background: rgba(255, 255, 255, 0.12); }
-.search-trigger { display: grid; place-items: center; width: 44px; height: 44px; color: var(--on-dark); border-radius: 50%; }
+.search-trigger { display: grid; place-items: center; width: 44px; height: 44px; color: var(--on-dark); border-radius: 50%; transition: background-color var(--t-fast); }
 .search-trigger:hover { background: rgba(255, 255, 255, 0.12); }
 .search-trigger .i { width: 19px; height: 19px; }
 .search-trigger .label, .search-trigger .kbd { display: none; }
 .header-actions .btn { margin-left: 0.4rem; }
-.menu-toggle { display: none; }
-/* The full navigation needs about 1170px; below 1280px the menu button takes over. */
+.menu-toggle { display: none; background: rgba(255, 255, 255, 0.1); }
+.menu-toggle:hover { background: rgba(255, 255, 255, 0.18); }
+/* The full navigation needs about 1170px inside the bar; below that the menu button takes over. */
 @media (max-width: 1279px) {
   .nav { display: none; }
   .menu-toggle { display: grid; }
@@ -111,9 +115,11 @@
 @media (max-width: 520px) { .header-actions .btn { display: none; } }
 
 /* ---------- Mega menus ---------- */
-.mega { color: var(--ink-2); position: absolute; left: 0; right: 0; top: 100%; z-index: 90; background: var(--paper); box-shadow: var(--pop); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity var(--t-med) var(--ease), transform var(--t-med) var(--ease), visibility 0s linear var(--t-med); }
+.mega { color: var(--ink-2); position: absolute; left: 0; right: 0; top: calc(100% + 10px); z-index: 90; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-l); box-shadow: var(--pop); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity var(--t-med) var(--ease), transform var(--t-med) var(--ease), visibility 0s linear var(--t-med); }
 .mega.is-open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-.mega .container { display: grid; grid-template-columns: 280px minmax(0, 1fr) 300px; gap: clamp(2rem, 3.5vw, 4rem); padding-block: 2.5rem 2.75rem; }
+/* A clear strip over the gap, so the pointer can travel from the pill to the card without leaving the menu. */
+.mega::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+.mega .container { display: grid; grid-template-columns: 280px minmax(0, 1fr) 300px; gap: clamp(2rem, 3.5vw, 4rem); max-width: none; padding: 2.25rem clamp(1.5rem, 3vw, 2.75rem) 2.5rem; }
 .mega-intro .h3 { margin: 0.75rem 0 0.7rem; font-size: 1.5rem; }
 .mega-intro p { color: var(--ink-2); font-size: 0.9375rem; }
 .mega-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; align-content: start; }
@@ -148,9 +154,9 @@
 .drawer.is-open { visibility: visible; transition-delay: 0s; }
 .drawer .scrim { position: absolute; inset: 0; background: rgba(21, 18, 58, 0.55); opacity: 0; transition: opacity var(--t-med); }
 .drawer.is-open .scrim { opacity: 1; }
-.drawer .panel { position: absolute; inset: 0 0 0 auto; width: min(440px, 100%); background: var(--paper); transform: translateX(100%); transition: transform var(--t-med) var(--ease); display: flex; flex-direction: column; overflow-y: auto; }
+.drawer .panel { position: absolute; inset: var(--pill-gap) var(--pill-gap) var(--pill-gap) auto; width: min(420px, calc(100% - var(--pill-gap) * 2)); border-radius: var(--r-l); background: var(--paper); transform: translateX(calc(100% + var(--pill-gap) * 2)); transition: transform var(--t-med) var(--ease); display: flex; flex-direction: column; overflow-y: auto; }
 .drawer.is-open .panel { transform: none; }
-.drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--gutter); height: var(--header-h); flex: none; background: var(--dark); color: var(--on-dark); }
+.drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 0 0.75rem 0 var(--gutter); height: calc(var(--pill-h) + var(--pill-gap)); flex: none; background: var(--dark); color: var(--on-dark); }
 .drawer-head img { height: 36px; width: auto; }
 .drawer-body { padding: 0.25rem var(--gutter) 2rem; flex: 1; }
 .drawer-group + .drawer-group { border-top: 1px solid var(--line); }

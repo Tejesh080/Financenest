@@ -405,6 +405,13 @@ function paths(el) {
       show(to, true);
     });
   });
+  // The quick starts in the hero open the matching tab. This runs in the capture phase, so the tab is set before the page scrolls down to the loans.
+  const onStart = (e) => {
+    const a = e.target.closest && e.target.closest('a[data-start]');
+    if (a) show(Number(a.dataset.start) || 0);
+  };
+  document.addEventListener('click', onStart, true);
+  onCleanup(() => document.removeEventListener('click', onStart, true));
   // Fetch the other photographs once the page is idle, so a tab change never waits for one.
   const warm = () => $$('.pc-photo img', el).forEach((im) => { im.loading = 'eager'; });
   const idle = 'requestIdleCallback' in window ? window.requestIdleCallback(warm, { timeout: 3000 }) : window.setTimeout(warm, 1500);
