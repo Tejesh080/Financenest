@@ -106,11 +106,11 @@ function loanIndex() {
     const list = SERVICES.filter((s) => s.group === key);
     // The link to the whole group is the last cell. When the loans fill whole rows it gets a row of its own,
     // so the two lists end together and no cell is left empty.
-    const all = html`<li class="${cx('lx-all', list.length % 2 === 0 && 'lx-all-wide')}"><a class="lx-row"${linkAttrs(g.path)}><span>All ${g.title.toLowerCase()}</span>${icon('arrow')}</a></li>`;
+    const all = html`<li class="${cx('lx-all', list.length % 2 === 0 && 'lx-all-wide')}"><a class="lx-row"${linkAttrs(g.path)}><span class="ico" aria-hidden="true">${icon('grid')}</span><span class="lx-t">All ${g.title.toLowerCase()}</span>${icon('arrow')}</a></li>`;
     return html`<section aria-labelledby="lx-${key}">
       <header class="lx-head"><h3 id="lx-${key}">${g.title}</h3></header>
       <ul class="lx-list">
-        ${list.map((s) => html`<li><a class="lx-row"${linkAttrs(s.path)}><span>${s.title}</span>${icon('arrow')}</a></li>`)}
+        ${list.map((s) => html`<li><a class="lx-row"${linkAttrs(s.path)}><span class="ico" aria-hidden="true">${icon(s.icon)}</span><span class="lx-t">${s.title}</span>${icon('arrow')}</a></li>`)}
         ${all}
       </ul>
     </section>`;
@@ -152,7 +152,7 @@ function process() {
       ${sectionHead({ eyebrow: 'How we work', titleHtml: `<span id="px-h">${b.heading}</span>`, leadHtml: b.html })}
       <ol class="steps">
         ${b.items.map((it, i) => html`<li class="step reveal" style="--d:${i * 80}ms">
-          <span class="n">${pad(i + 1)}</span>
+          <span class="n"><span class="num">${pad(i + 1)}</span></span>
           <h3>${it.title}${i === 3 ? html`<sup>2</sup>` : ''}</h3>
           <div class="prose">${fixHtml(it.html.replace(/^<li>\s*|\s*<\/li>$/g, ''))}</div>
         </li>`)}

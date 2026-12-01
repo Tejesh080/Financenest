@@ -3,7 +3,7 @@ import { html, raw, cx, esc, href, linkAttrs, fixHtml, isExternal, strip } from 
 import { icon } from './icons.js';
 import { asset } from '../lib/assets.js';
 import { media, ytThumb } from '../lib/media.js';
-import { SITE } from '../content/site.js';
+import { SITE, CALCULATORS } from '../content/site.js';
 import { REVIEWS } from '../content/reviews.generated.js';
 import { COUNTRIES } from '../content/countries.generated.js';
 
@@ -234,9 +234,15 @@ export const personPhoto = (m, cls = '') => (m.photo ? html`<img class="${cls}" 
 export const teamFaces = (team) => team.filter((m) => m.photo).slice(0, 5).map((m) => asset(m.photo));
 
 /** One tool or calculator as a flat row: title, one line of text, arrow. */
+const calcIcon = (p) => (CALCULATORS.find((c) => p && (p.endsWith(c.slug) || p.endsWith(c.slug + '/'))) || {}).icon;
+
 export function toolCard(it) {
   const cta = it.cta || (it.isCalc === false ? 'Learn more' : 'Open calculator');
-  return html`<a class="tool-card reveal"${linkAttrs(it.href || it.path)}>
+  const to = it.href || it.path;
+  // A calculator shows its own icon; anything else shows the icon it was given, or a plain document.
+  const ic = (it.icon && it.icon !== 'arrow' ? it.icon : calcIcon(to)) || 'doc';
+  return html`<a class="tool-card reveal"${linkAttrs(to)}>
+    <span class="ico" aria-hidden="true">${icon(ic)}</span>
     <span class="t">${it.title}</span>
     <span class="d">${it.text}</span>
     <span class="go"><span>${cta}</span>${icon('arrow')}</span>
