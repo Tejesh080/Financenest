@@ -2,8 +2,9 @@
 
 A restrained system for a mortgage broker. Warm off-white paper, charcoal ink,
 and the brand gold used for one thing only: the one main button in view. One
-typeface, flat surfaces, few lines and real photography. Nothing glows, spins,
-shimmers or follows the pointer.
+cool teal accent adds a little life to labels, one phrase per section, numerals
+and controls. One typeface, flat surfaces, few lines and real photography.
+Nothing glows, spins, shimmers or follows the pointer.
 
 The same system runs across the home page, every service page, the
 calculators and the contact journey. Tokens live in `src/styles/tokens.css`;
@@ -36,6 +37,13 @@ nothing in the page styles uses a raw colour or size that is not a token.
    tiles that need it.
 6. **Everything is readable at rest.** No marquees and no auto-advancing
    carousels. Reviews, articles and services are all on the page at once.
+7. **One accent, small and on purpose.** Teal marks what to look at (a label, one
+   italic phrase, a numeral, a slider, a chart line) and never what to press: the
+   main action stays gold. It is a second voice, so it is rationed: at most one
+   accented phrase in a heading, and one tinted band on the home page (how we
+   work).
+8. **Motion happens once.** Things arrive as they scroll into view or answer a
+   click or a tap. Nothing loops, shimmers or follows the pointer.
 
 ## Colour
 
@@ -52,9 +60,19 @@ nothing in the page styles uses a raw colour or size that is not a token.
 | `--gold` | #C0A082 | Fill of the one main button |
 | `--gold-deep` | #8F7355 | Border of the main button |
 | `--sage` / `--clay` | #3F6B4B / #9A4A38 | Yes and no marks, form errors |
+| `--accent` | #17808A | Graphics on paper: the chooser's tab bar, label dots, the underline of the accent phrase, step connector rules, the section rail dot (4.2:1 on paper, above the 3:1 that graphics need) |
+| `--accent-deep` | #0C5C64 | Teal text and small marks on paper and bands: labels, the accent phrase, step numerals, open accordions, slider fills, the focused field's label and ring (6.1:1 or better) |
+| `--accent-soft` | #D6EAE7 | Fill of the label chips |
+| `--accent-wash` | #E3EEEA | One quiet full-width band (how we work) |
+| `--accent-on-dark` | #5FD0CB | Dots, lines, the quote mark and the chart line on charcoal (8.7:1) |
 
 Alternating `paper` and `band` sections give long pages their rhythm and mark
 where one subject ends and the next begins.
+
+The accent is a lagoon teal. Two comparison colourways, cobalt and plum, keep
+the same five roles and the same contrast targets (`scripts/colourways.mjs`);
+build one with `ACCENT=cobalt node scripts/build.mjs`. Nothing else changes
+between them.
 
 ## Type
 
@@ -67,9 +85,20 @@ One family: **Instrument Sans** (variable), embedded in the build.
 - Three weights only: 400 for body copy and large headings, 500 for labels,
   buttons, row titles and h3 to h6, and 560 for bold inside a sentence
   (`--w-strong`). Nothing is heavier.
-- Labels are small (0.8125 rem), sentence case, weight 500, in `--ink-3`. They
-  sit above the heading and name the job of the section. Nothing is set in
-  capitals except text that is already capitalised in the live site's own copy.
+- Labels (`.eyebrow`) are small (0.8125 rem), sentence case, weight 500, set as
+  a quiet chip: `--accent-deep` on `--accent-soft` with a small teal dot (pale
+  on charcoal). They sit above the heading and name the job of the section.
+  Nothing is set in capitals except text that is already capitalised in the live
+  site's own copy.
+- **Accent phrase (`.mk`):** one word or phrase of a heading in true italic and
+  `--accent-deep`, with a hand-drawn underline that draws itself once as the
+  heading scrolls into view (no underline in the hero, where the leading is too
+  tight). `mark(text, phrase)` in `src/components/ui.js` applies it to words that
+  are already there, so the text itself is never changed. The home page uses it
+  four times.
+- **Step numerals:** the four numerals in how we work are large and narrow (the
+  width axis of Instrument Sans at 78 per cent, so there is no second
+  typeface) in `--accent-deep`.
 - Scale (fluid): display 2.7 to 5.25 rem, h1 2.4 to 4.4 rem, h2 1.85 to
   2.95 rem, h3 1.3 to 1.6 rem, lead 1.1 to 1.3 rem, body 1.0625 rem
   (1 rem on phones), small 0.9375 rem, label 0.8125 rem. Body line height 1.62.
@@ -193,21 +222,51 @@ text link for tertiary ones.
   their own colours. The other reviews stay on the About and Our team pages.
 - **Enquiry form:** a short notice above the fields says the concept form checks
   entries but sends nothing, and gives the phone number and email to use
-  instead. Validation and the thank-you message still work.
+  instead. Validation and the thank-you message still work. The label of the
+  field you are in turns teal.
+- **Section rail (home page):** a small column of nine dots at the right edge,
+  one per section (Top, Our loans, How we work, Calculator, Lenders, About us,
+  FAQs, News and insights, Ask a question). The section under a line a third of
+  the way down the screen gets the filled teal dot and `aria-current="location"`.
+  Hovering or tabbing to a dot names it, and each dot is a link that scrolls to
+  its section and moves focus there. It appears only from 1400 px up on a device
+  with a pointer that can hover, and only once the opening photograph has
+  scrolled away, so phones and tablets never see it and it never sits on the
+  hero.
 - **Comparison table:** ticks and crosses carry hidden Yes and No text, and the
   table scrolls inside a labelled, keyboard-focusable region on small screens.
 - **404:** a left aligned message and a short list of popular pages.
 
 ## Motion
 
-Content fades up once as it enters the viewport (it starts a little before it
-reaches the edge of the screen); the hero photograph settles once from a slight
-zoom when the page loads; links underline on hover; menus and accordions open
-with a short transition; the home page chooser crossfades its photograph once
-when the tab changes; the route change shows a thin progress line. There are no
-looping animations. Everything stops when the visitor prefers reduced motion.
-Photographs that are embedded in the single file are not lazy loaded and are
-decoded in idle time, so they are ready before they scroll into view.
+Motion happens once, as something scrolls into view or in answer to a click or a
+tap. Nothing loops, shimmers, pulses or follows the pointer, and only transform,
+opacity and clip-path are animated.
+
+- Content fades up once as it enters the viewport (it starts a little before it
+  reaches the edge of the screen); the hero photograph settles once from a slight
+  zoom when the page loads; the route change shows a thin progress line.
+- The home headline's two lines rise out of their own masks, one after the other.
+- The chooser's teal tab bar slides to the tab you pick. The loans and tools in
+  the new panel arrive one after another, the banner question wipes in, and the
+  photograph crossfades once.
+- The four steps of how we work are joined by thin teal rules that draw
+  themselves from left to right.
+- The calculator on the home page counts its three results up once, the first
+  time it is mostly on screen. Touch a slider and the count stops at once and the
+  figures follow your hand. Its live region stays quiet during the count, so a
+  screen reader is not read a run of changing numbers.
+- Link rows underline in teal with a short sweep on hover; the team and board
+  photographs reveal with a curtain wipe as they enter; the tick on the form's
+  thank-you message draws itself.
+- In the mobile menu the group you open turns teal and its links arrive one
+  after another.
+- Menus and accordions open with a short transition.
+
+With reduced motion set, or without script, all of this is off and the final
+state shows, so text is never hidden waiting for an animation. Photographs that
+are embedded in the single file are not lazy loaded and are decoded in idle time,
+so they are ready before they scroll into view.
 
 ## Accessibility
 
@@ -224,4 +283,8 @@ decoded in idle time, so they are ready before they scroll into view.
   from 1100 to 1920 px.
 - The home hero keeps its headline and its Get Started button inside the first
   screen from a 320 x 568 phone to a 2560 x 1300 monitor.
+- The section rail is a labelled `nav` ("On this page"). Every dot is a link
+  with a text name, the current one carries `aria-current="location"`, the name
+  shows on keyboard focus as well as on hover, and the whole rail is removed
+  (`display: none`) on phones, tablets and any touch device.
 - Reduced motion is respected throughout.
