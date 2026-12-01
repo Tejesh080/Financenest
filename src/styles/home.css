@@ -202,6 +202,8 @@
 }
 
 /* ---------- 5. Calculator (dark panel 2 of 2) ---------- */
+/* The charcoal quote band follows, so the card gets a full section of paper below it, not a sliver. */
+.calc-sec { padding-bottom: var(--section-y); }
 .mini-calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: var(--r); overflow: hidden; }
 .mc-in { display: grid; gap: 1.9rem; align-content: start; padding: clamp(1.5rem, 1rem + 2.6vw, 3.25rem); background: var(--field); }
 .mc-top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.55rem; }
