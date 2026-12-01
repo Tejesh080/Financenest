@@ -268,6 +268,7 @@ export function hydrate(root) {
   $$('[data-c="toc"]', root).forEach(toc);
   $$('[data-c="podcast"]', root).forEach(podcast);
   $$('[data-c="mini-calc"]', root).forEach(miniCalc);
+  $$('[data-c="rail"]', root).forEach(homeRail);
 }
 
 // ------------------------------------------------------------------ reveal on scroll
@@ -357,6 +358,26 @@ function explorer(el) {
     });
   });
   $$('[data-step]', el).forEach((b) => b.addEventListener('click', () => show(cur + Number(b.dataset.step))));
+}
+
+// ------------------------------------------------------------------ home page: where you are
+// The section under a line a third of the way down the screen is the one you are in, so a link you have just used always lights its own dot, even for a short section. The column stays hidden while the opening photograph is.
+function homeRail(el) {
+  const links = $$('a[data-anchor]', el);
+  const ids = links.map((a) => a.dataset.anchor);
+  const secs = ids.map((id) => document.getElementById(id)).filter(Boolean);
+  if (!secs.length || !('IntersectionObserver' in window)) return;
+  const set = (id) => {
+    links.forEach((a) => {
+      const on = a.dataset.anchor === id;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
+    el.classList.toggle('is-on', id !== ids[0]);
+  };
+  const obs = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) set(en.target.id); }), { rootMargin: '-30% 0px -69% 0px' });
+  secs.forEach((s) => obs.observe(s));
+  onCleanup(() => obs.disconnect());
 }
 
 // ------------------------------------------------------------------ home page: three starting points

@@ -346,3 +346,18 @@ html:not(.no-js) .about-grid.is-in .team-photo img, html:not(.no-js) .board.is-i
   html:not(.no-js) .about-grid .team-photo img, html:not(.no-js) .board img { clip-path: none; transition: none; }
   .step .n::after { transform: none; transition: none; }
 }
+
+/* ---------- Where you are: a column of dots at the right edge, wide screens with a pointer only ---------- */
+.rail { display: none; }
+@media (min-width: 1400px) and (hover: hover) and (pointer: fine) {
+  .rail { position: fixed; z-index: 80; right: 14px; top: 50%; display: block; padding: 8px 4px; background: var(--field); border: 1px solid var(--line-2); border-radius: 999px; opacity: 0; visibility: hidden; transform: translate(8px, -50%); transition: opacity var(--t-med), transform 360ms var(--ease), visibility 0s linear var(--t-med); }
+  .rail.is-on { opacity: 1; visibility: visible; transform: translate(0, -50%); transition-delay: 0s; }
+  .rail ol { list-style: none; display: grid; }
+  .rail a { position: relative; display: grid; place-items: center; width: 24px; height: 24px; }
+  .rail a::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--line-strong); transition: transform 300ms var(--ease), background-color var(--t-fast); }
+  .rail a:hover::before { background: var(--ink); }
+  .rail a.is-active::before { background: var(--accent); transform: scale(1.55); }
+  .rail a span { position: absolute; right: calc(100% + 10px); top: 50%; transform: translate(6px, -50%); padding: 0.4rem 0.7rem; white-space: nowrap; font-size: 0.8125rem; font-weight: 500; line-height: 1.2; color: var(--ink); background: var(--field); border: 1px solid var(--line-2); border-radius: var(--r); opacity: 0; pointer-events: none; transition: opacity var(--t-fast), transform 240ms var(--ease); }
+  .rail a:hover span, .rail a:focus-visible span { opacity: 1; transform: translate(0, -50%); }
+  .rail a:focus-visible { outline-offset: -2px; border-radius: 50%; }
+}

@@ -5,7 +5,7 @@
 // All copy comes from the live home page blocks or the live service pages. The parts that are
 // shortened here (full roster, ten reviews, loan descriptions, Instagram grid) stay in full
 // on their own pages.
-import { html, raw, cx, linkAttrs, fixHtml, strip } from '../lib/html.js';
+import { html, raw, cx, linkAttrs, fixHtml, strip, href } from '../lib/html.js';
 import { icon } from '../components/icons.js';
 import { asset } from '../lib/assets.js';
 import { media } from '../lib/media.js';
@@ -33,7 +33,7 @@ function hero() {
   const lines = [words.slice(0, 2).join(' '), words.slice(2).join(' ')];
   // One block: the photograph, the headline over it, then the lead and the actions.
   // Phones show the photo first with the headline over its lower edge. Wider screens show one full-width band.
-  return html`<section class="hero" aria-labelledby="hero-title">
+  return html`<section class="hero" id="hero" aria-labelledby="hero-title">
     <figure class="hero-media">
       <img src="${asset('adelaide-riverbank')}" alt="Mortgage and Finance Brokers in Ashford" width="1440" height="380" fetchpriority="high" decoding="async">
       <figcaption class="figcap hero-cap"><span>${SITE.office.label}</span><span>${SITE.serviceAreas}</span></figcaption>
@@ -144,7 +144,7 @@ function paths() {
 // ---------------------------------------------------------------- 3. process
 function process() {
   const b = block('process');
-  return html`<section class="section-tight bg-accent process" aria-labelledby="px-h">
+  return html`<section class="section-tight bg-accent process" id="how" aria-labelledby="px-h">
     <div class="container">
       ${sectionHead({ eyebrow: 'How we work', titleHtml: `<span id="px-h">${b.heading}</span>`, leadHtml: b.html })}
       <ol class="steps">
@@ -168,7 +168,7 @@ function miniCalc() {
     <div class="mc-top"><label for="mc-${key}">${label}</label><output data-out="${key}" for="mc-${key}">${shown}</output></div>
     <input class="range" type="range" id="mc-${key}" data-key="${key}" min="${min}" max="${max}" step="${step}" value="${v}" style="--p:${((v - min) / (max - min)) * 100}%">
   </div>`;
-  return html`<section class="section-tight calc-sec" aria-labelledby="mc-h">
+  return html`<section class="section-tight calc-sec" id="calc" aria-labelledby="mc-h">
     <div class="container">
       ${sectionHead({
         eyebrow: 'Calculator',
@@ -277,7 +277,7 @@ function people() {
 function faq() {
   const b = block('faq');
   const more = (b.buttons && b.buttons[0]) || { label: 'View more FAQs', href: '#/frequently-asked-questions' };
-  return html`<section class="section-tight bg-band faq-sec" aria-labelledby="fq-h">
+  return html`<section class="section-tight bg-band faq-sec" id="faqs" aria-labelledby="fq-h">
     <div class="container">
       <div class="faq-grid reveal">
         <header class="faq-head">
@@ -307,7 +307,7 @@ function latest() {
     <span class="kind" aria-hidden="true">${icon(p.kind === 'video' ? 'play' : 'instagram')}</span>
     <span class="cap" aria-hidden="true">${p.caption}</span>
   </a></li>`;
-  return html`<section class="section-tight latest" aria-labelledby="ar-h">
+  return html`<section class="section-tight latest" id="latest" aria-labelledby="ar-h">
     <div class="container">
       <div class="latest-grid">
         <div>
@@ -333,6 +333,13 @@ function latest() {
   </section>`;
 }
 
+// ---------------------------------------------------------------- where you are (wide screens with a pointer only)
+// A small column of dots at the right edge. The one you are in is filled; hover or focus names it. Out of sight over the opening photograph.
+const RAIL = [['hero', 'Top'], ['loans', 'Our loans'], ['how', 'How we work'], ['calc', 'Calculator'], ['lenders', 'Lenders'], ['about', 'About us'], ['faqs', 'FAQs'], ['latest', 'News and insights'], ['questionform', 'Ask a question']];
+function rail() {
+  return html`<nav class="rail" aria-label="On this page" data-c="rail"><ol>${RAIL.map(([id, label]) => html`<li><a href="${href('/~' + id)}" data-anchor="${id}"><span>${label}</span></a></li>`)}</ol></nav>`;
+}
+
 export function homePage() {
   const form = block('form');
   return html`<div class="home">
@@ -345,6 +352,7 @@ export function homePage() {
     ${faq()}
     ${latest()}
     ${enquiryForm({ heading: form.heading, sub: form.sub, anchor: 'questionform', faces: teamFaces(TEAM), bg: 'bg-band', markWord: 'question' })}
+    ${rail()}
   </div>`;
 }
 

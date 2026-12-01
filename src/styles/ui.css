@@ -151,8 +151,20 @@
 .drawer-body { padding: 0.25rem var(--gutter) 2rem; flex: 1; }
 .drawer-group + .drawer-group { border-top: 1px solid var(--line); }
 .drawer-group > button, .drawer-group > a { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 0; text-align: left; font-size: 1.125rem; font-weight: 500; color: var(--ink); }
-.drawer-group > button .i, .drawer-group > a .i { width: 18px; height: 18px; color: var(--ink-3); transition: transform var(--t-fast); }
+.drawer-group > button .i, .drawer-group > a .i { width: 18px; height: 18px; color: var(--ink-3); transition: transform var(--t-fast), color var(--t-fast); }
 .drawer-group > button[aria-expanded="true"] .i { transform: rotate(45deg); }
+/* The open group takes the accent, and its links arrive one after another. */
+.drawer-group > button { transition: color var(--t-fast); }
+.drawer-group > button[aria-expanded="true"], .drawer-group > button[aria-expanded="true"] .i { color: var(--accent-deep); }
+@keyframes drawer-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.drawer-group > button[aria-expanded="true"] + .drawer-sub a { animation: drawer-in 440ms var(--ease) backwards; }
+.drawer-group > button[aria-expanded="true"] + .drawer-sub a:nth-child(1) { animation-delay: 60ms; }
+.drawer-group > button[aria-expanded="true"] + .drawer-sub a:nth-child(2) { animation-delay: 100ms; }
+.drawer-group > button[aria-expanded="true"] + .drawer-sub a:nth-child(3) { animation-delay: 140ms; }
+.drawer-group > button[aria-expanded="true"] + .drawer-sub a:nth-child(4) { animation-delay: 180ms; }
+.drawer-group > button[aria-expanded="true"] + .drawer-sub a:nth-child(5) { animation-delay: 220ms; }
+.drawer-group > button[aria-expanded="true"] + .drawer-sub a:nth-child(n + 6) { animation-delay: 260ms; }
+@media (prefers-reduced-motion: reduce) { .drawer-group > button[aria-expanded="true"] + .drawer-sub a { animation: none; } }
 .drawer-sub { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--t-med) var(--ease); }
 .drawer-sub > div { overflow: hidden; }
 .drawer-group > button[aria-expanded="true"] + .drawer-sub { grid-template-rows: 1fr; }
@@ -199,7 +211,8 @@ figure { margin: 0; }
 
 /* ---------- Forms ---------- */
 .field { display: grid; gap: 0.45rem; }
-.field label { font-size: 0.875rem; font-weight: 500; color: var(--ink); }
+.field label { font-size: 0.875rem; font-weight: 500; color: var(--ink); transition: color var(--t-fast); }
+.field:focus-within label { color: var(--accent-deep); }
 .field .req { color: var(--clay); }
 .input, .select, .textarea {
   width: 100%; min-height: 52px; padding: 0 0.95rem; background: var(--field); color: var(--ink);
