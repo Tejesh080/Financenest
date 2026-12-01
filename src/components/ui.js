@@ -78,6 +78,17 @@ export function reviewCard(r) {
   </article>`;
 }
 
+/** One Google review set large, in full, as a pull quote. The text is the live review, unaltered. */
+export function reviewFeature(r) {
+  return html`<figure class="pull-fig">
+    <blockquote class="pull-q">${r.text}</blockquote>
+    <figcaption>
+      <div class="who">${stars()}<b>${r.name}</b></div>
+      <a class="link-arrow" href="${SITE.googleReviews}" target="_blank" rel="noopener">Read all our reviews on Google ${icon('arrowUpRight')}</a>
+    </figcaption>
+  </figure>`;
+}
+
 export function reviewsSection({ eyebrow = 'Client stories', title = 'Google reviews', bg = 'bg-band' } = {}) {
   return html`<section class="${cx('section reviews', bg)}" aria-label="Google reviews">
     <div class="container">

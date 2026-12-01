@@ -1,7 +1,7 @@
 // Home page, "Quiet ledger" direction.
 // A short page built around three starting points (Buying, Refinancing, Investing).
 // Order: hero, starting points with a compact loan index, how we work, calculator,
-// trust (lenders and three reviews), about us with the team, FAQs, latest, contact.
+// trust (one client quote, then the lenders), about us with the team, FAQs, latest, contact.
 // All copy comes from the live home page blocks or the live service pages. The parts that are
 // shortened here (full roster, ten reviews, loan descriptions, Instagram grid) stay in full
 // on their own pages.
@@ -13,7 +13,7 @@ import { SITE, SERVICES, GROUPS, CALCULATORS } from '../content/site.js';
 import { PAGES } from '../content/pages.generated.js';
 import { TEAM } from '../content/team.generated.js';
 import { REVIEWS } from '../content/reviews.generated.js';
-import { getStarted, btn, sectionHead, reviewCard, enquiryForm, accordion, teamFaces } from '../components/ui.js';
+import { getStarted, btn, sectionHead, reviewFeature, enquiryForm, accordion, teamFaces } from '../components/ui.js';
 import { miniModel, MC_W, MC_H } from '../lib/minichart.js';
 import { BLOG } from '../content/blog.generated.js';
 import { INSTAGRAM } from '../content/instagram.js';
@@ -204,15 +204,19 @@ function miniCalc() {
   </section>`;
 }
 
-// ---------------------------------------------------------------- 5. trust: lenders, then three Google reviews
-// Three of the ten live reviews are shown in full. All ten are on the About and Our team pages.
-const SHOWN_REVIEWS = ['Naresh Gajavalli', 'Om Kafley', 'Patrick Strolz'];
+// ---------------------------------------------------------------- 5. trust: one client quote, then the lenders
+// One of the ten live Google reviews is set large, in full and unaltered. All ten are on the About and Our team pages.
+const QUOTE_BY = 'Patrick Strolz';
 
 function trust() {
   const b = block('lenders');
-  const picks = SHOWN_REVIEWS.map((n) => REVIEWS.find((r) => r.name === n)).filter(Boolean);
-  return html`<section class="section-tight bg-band trust" id="lenders" aria-labelledby="lenders-h">
+  const r = REVIEWS.find((x) => x.name === QUOTE_BY);
+  return html`<section class="section bg-ink on-dark trust" id="lenders" aria-labelledby="lenders-h">
     <div class="container">
+      ${r ? html`<div class="pull reveal">
+        <p class="eyebrow">Client stories</p>
+        ${reviewFeature(r)}
+      </div>` : ''}
       <div class="lenders-grid">
         <div class="lenders-copy reveal">
           <p class="eyebrow">Choice</p>
@@ -224,13 +228,6 @@ function trust() {
           <img src="${media(b.img)}" alt="Logos of lenders on the Loan Market panel" width="1000" height="500" loading="lazy" decoding="async" data-fallback>
           <p class="fallback">The lender panel image loads from financenest.au when you are online.</p>
         </figure>
-      </div>
-      <div class="tr-reviews" aria-labelledby="tr-h">
-        <header class="tr-head reveal">
-          <div><p class="eyebrow">Client stories</p><h3 class="h3" id="tr-h">Google reviews</h3></div>
-          <a class="link-arrow" href="${SITE.googleReviews}" target="_blank" rel="noopener">Read all our reviews on Google ${icon('arrowUpRight')}</a>
-        </header>
-        <div class="tr-grid">${picks.map((r, i) => html`<div class="tr-item reveal" style="--d:${i * 70}ms">${reviewCard(r)}</div>`)}</div>
       </div>
     </div>
   </section>`;

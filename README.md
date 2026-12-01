@@ -64,8 +64,8 @@ and a 404 page.
   it (photograph first on a phone), a chooser for the three starting points
   (buying, refinancing, investing) with a compact index of every loan, how we
   work, a
-  repayment calculator in the middle of the page, lenders with three Google
-  reviews, about us with a strip of the team, FAQs, articles and Instagram
+  repayment calculator in the middle of the page, one client quote with the
+  lenders under it, about us with a strip of the team, FAQs, articles and Instagram
   posts, enquiry form. Sections that are not part of the three starting points
   are short teasers that link to their full pages, and nothing was removed from
   the site.

@@ -31,8 +31,9 @@ nothing in the page styles uses a raw colour or size that is not a token.
    strip and the review wall are all built from the same label, heading and
    row pieces, so sections differ in shape but not in voice.
 5. **Dark is a place, not a mood.** Charcoal appears only on the header, the
-   footer, the home page hero photograph band, the calculator results panel,
-   the podcast player bar and the lender logo tiles that need it.
+   footer, the home page hero photograph band, the home page client quote band,
+   the calculator results panel, the podcast player bar and the lender logo
+   tiles that need it.
 6. **Everything is readable at rest.** No marquees and no auto-advancing
    carousels. Reviews, articles and services are all on the page at once.
 
@@ -96,8 +97,8 @@ One family: **Instrument Sans** (variable), embedded in the build.
 - **Home page order:** hero (one photograph band that carries the headline,
   lead and actions); the starting point chooser (buying,
   refinancing, investing) with a compact index of every loan under it; how we
-  work; a repayment calculator in the middle of the page; lenders with three
-  Google reviews; about us with a strip of the team; FAQs; latest articles and
+  work; a repayment calculator in the middle of the page; one client quote on a
+  charcoal band with the lenders under it; about us with a strip of the team; FAQs; latest articles and
   Instagram posts (six, with the other six behind a "More posts" toggle);
   enquiry form. Anything that is not part of the three starting points is a
   short teaser that links to its full page, and sections alternate between the
@@ -185,8 +186,11 @@ text link for tertiary ones.
   clipped on small phones.
 - **Reviews:** a stationary multi-column wall showing the full text of every
   review, with a link to the Google page. Nothing scrolls or rotates. The home
-  page shows three of them as a ruled list, each fully readable, and links to
-  the rest on Google.
+  page sets one review large, in full and unaltered, on a charcoal band (the
+  existing review from Patrick Strolz, chosen by one constant, `QUOTE_BY` in
+  `home.js`), with its stars, the reviewer's name and a link to all reviews on
+  Google. The lender panel sits under it, on a white board so the logos keep
+  their own colours. The other reviews stay on the About and Our team pages.
 - **Enquiry form:** a short notice above the fields says the concept form checks
   entries but sends nothing, and gives the phone number and email to use
   instead. Validation and the thank-you message still work.

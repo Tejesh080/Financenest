@@ -158,7 +158,19 @@
 .lx-notes-list p { margin: 0; max-width: 58ch; font-size: 0.9375rem; line-height: 1.58; color: var(--ink-2); }
 @media (max-width: 860px) { .lx-notes-list { grid-template-columns: minmax(0, 1fr); } }
 
-/* ---------- 3. Trust: lenders, then three Google reviews ---------- */
+/* ---------- 3. Trust: one client quote, then the lenders, on charcoal ---------- */
+.trust { padding-block: calc(var(--section-y) * 1.25); }
+.trust .eyebrow { color: var(--on-dark-3); }
+.trust .fine { margin: 0; color: var(--on-dark-3); }
+.pull { display: grid; gap: 1.5rem; margin-bottom: clamp(3.5rem, 2rem + 6vw, 7.5rem); }
+.pull-fig { display: grid; gap: clamp(1.5rem, 1rem + 1.6vw, 2.5rem); margin: 0; }
+.pull-q { position: relative; max-width: 22em; margin: 0; font-size: clamp(1.75rem, 1.05rem + 2.7vw, 3.25rem); line-height: 1.14; letter-spacing: -0.026em; color: var(--on-dark); text-wrap: balance; quotes: "\201C" "\201D"; }
+.pull-q::before { content: open-quote; }
+.pull-q::after { content: close-quote; }
+@media (min-width: 761px) { .pull-q::before { position: absolute; right: 100%; margin-right: 0.08em; } }
+.pull-fig figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2.5rem; }
+.pull-fig .who { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; font-size: 1.0625rem; }
+.pull-fig .stars { color: var(--on-dark); }
 .lenders-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem clamp(2rem, 6vw, 7rem); align-items: center; }
 .lenders-copy { display: grid; gap: 1.6rem; justify-items: start; }
 .lenders-copy h2 { max-width: 13ch; font-size: clamp(2.1rem, 1.2rem + 2.8vw, 3.7rem); line-height: 1.02; letter-spacing: -0.035em; }
@@ -168,12 +180,6 @@
 .board .fallback { display: none; margin: 0; padding: 3.5rem 1rem; text-align: center; color: var(--ink-3); }
 .board.no-img .fallback { display: block; }
 @media (max-width: 960px) { .lenders-grid { grid-template-columns: minmax(0, 1fr); } }
-.tr-reviews { margin-top: clamp(2.75rem, 1.75rem + 3.5vw, 5rem); }
-.tr-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem 2rem; margin-bottom: clamp(1.25rem, 1rem + 1vw, 2rem); }
-.tr-head .eyebrow { margin-bottom: 0.5rem; }
-.tr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem clamp(1.75rem, 3.4vw, 3.5rem); align-items: start; }
-.tr-item .review { margin: 0; }
-@media (max-width: 860px) { .tr-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- 4. Process ---------- */
 .steps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem 0; }
