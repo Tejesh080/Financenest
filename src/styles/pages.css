@@ -94,7 +94,7 @@
 .know-h { margin: 2.5rem 0 1rem; }
 .side-actions { margin-top: 1.75rem; }
 .sticky > .h2 + .lead, .sticky > .h2 + .prose, .sticky > .h3 + .lead, .sticky > .h3 + .prose { margin-top: 1.25rem; }
-.sticky > .eyebrow { display: block; margin-bottom: 1rem; }
+.sticky > .eyebrow { margin-bottom: 1rem; }
 .video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 3vw, 3rem); align-items: start; }
 .video-grid.one { grid-template-columns: minmax(0, 720px); }
 .video-h { margin-bottom: 1rem; }

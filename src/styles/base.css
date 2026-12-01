@@ -47,6 +47,12 @@ b.gold, .gold { color: inherit; }
   font-size: var(--fs-xs); line-height: 1.3; font-weight: var(--w-ui); letter-spacing: 0.005em; color: var(--ink-3);
 }
 .tag { padding: 0.35em 0.7em; border: 1px solid var(--line-2); border-radius: var(--r); }
+/* Section labels are small tinted tags with a dot. The tint and the dot carry the accent; the words stay dark enough to read on their own. */
+.eyebrow { width: fit-content; max-width: 100%; padding: 0.38em 0.75em 0.38em 0.65em; background: var(--accent-soft); color: var(--accent-deep); border-radius: var(--r); }
+.eyebrow::before { content: ""; flex: none; width: 0.5em; height: 0.5em; border-radius: 50%; background: var(--accent); }
+.bg-accent .eyebrow { background: var(--field); }
+.on-dark .eyebrow, .bg-ink .eyebrow, .site-footer .eyebrow { background: rgba(243, 238, 230, 0.09); color: var(--on-dark-2); }
+.on-dark .eyebrow::before, .bg-ink .eyebrow::before, .site-footer .eyebrow::before { background: var(--accent-on-dark); }
 
 .skip-link { position: absolute; left: 16px; top: -64px; z-index: 500; padding: 10px 16px; background: var(--ink); color: var(--on-dark); border-radius: var(--r); }
 .skip-link:focus { top: 12px; }
@@ -65,6 +71,7 @@ h1[tabindex="-1"]:focus-visible { outline: none; }
 .section-tight { padding-block: calc(var(--section-y) * 0.6); position: relative; }
 .bg-paper, .bg-ivory { background: var(--paper); }
 .bg-band { background: var(--band); }
+.bg-accent { background: var(--accent-wash); }
 .bg-ink { background: var(--dark); color: var(--on-dark-2); }
 .bg-ink h1, .bg-ink h2, .bg-ink h3, .bg-ink h4, .bg-ink b, .bg-ink strong { color: var(--on-dark); }
 .on-dark b, .on-dark strong, .calc-results b, .calc-results strong, .mc-out b, .mc-out strong { color: var(--on-dark); }

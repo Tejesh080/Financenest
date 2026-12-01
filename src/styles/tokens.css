@@ -28,6 +28,15 @@
   --gold: #C0A082;           /* main button fill */
   --gold-deep: #8F7355;      /* main button border */
 
+  /* Accent: one colour for the small things that should catch the eye (section labels, numerals, active states,
+     sliders, one tinted band). Gold stays on the one main button. It is never used for success or error, which have
+     their own colours below. To try another colourway, change these five values and nothing else. */
+  --accent: #17808A;         /* fills and graphics on paper: bars, dots, slider fill (4.2:1 on paper) */
+  --accent-deep: #0C5C64;    /* text and small marks on paper, bands and tints (6.2:1 or better) */
+  --accent-soft: #D6EAE7;    /* label and chip fill */
+  --accent-wash: #E3EEEA;    /* quiet full-width band */
+  --accent-on-dark: #5FD0CB; /* dots, lines and marks on charcoal (8.7:1) */
+
   /* Dark surfaces: header, footer, calculator results, podcast bar, lender tiles, home hero */
   --dark: #1D2225;
   --dark-2: #252B2E;

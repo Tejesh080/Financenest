@@ -83,7 +83,7 @@
   position: relative; display: inline-flex; align-items: center; gap: 0.35rem; height: 44px; padding: 0 0.7rem;
   font-size: 0.9375rem; font-weight: 500; color: var(--on-dark); white-space: nowrap;
 }
-.nav-link::after { content: ""; position: absolute; left: 0.7rem; right: 0.7rem; bottom: 6px; height: 2px; background: var(--on-dark); transform: scaleX(0); transform-origin: left; transition: transform var(--t-med) var(--ease); }
+.nav-link::after { content: ""; position: absolute; left: 0.7rem; right: 0.7rem; bottom: 6px; height: 2px; background: var(--accent-on-dark); transform: scaleX(0); transform-origin: left; transition: transform var(--t-med) var(--ease); }
 .nav-link:hover::after, .nav-link[aria-expanded="true"]::after, .nav-link.is-current::after { transform: scaleX(1); }
 .nav-link .i { width: 13px; height: 13px; transition: transform var(--t-fast); }
 .nav-link[aria-expanded="true"] .i { transform: rotate(180deg); }
@@ -210,7 +210,7 @@ figure { margin: 0; }
 .textarea { padding: 0.85rem 0.95rem; min-height: 132px; resize: vertical; }
 .select { padding-right: 2.6rem; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231D2225' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.95rem center; }
 .input:hover, .select:hover, .textarea:hover { border-color: var(--ink-3); }
-.input:focus-visible, .select:focus-visible, .textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; border-color: var(--ink); }
+.input:focus-visible, .select:focus-visible, .textarea:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 0; border-color: var(--accent-deep); box-shadow: 0 0 0 5px var(--accent-soft); }
 .field .error { display: none; font-size: 0.8125rem; color: var(--clay); font-weight: 500; }
 .field.has-error .error { display: block; }
 .field.has-error .input, .field.has-error .select, .field.has-error .textarea { border-color: var(--clay); }
@@ -240,21 +240,21 @@ p.demo-note { display: flex; gap: 0.8rem; align-items: flex-start; padding: 0.95
 .switch input { position: absolute; opacity: 0; }
 .switch .track { width: 44px; height: 26px; position: relative; flex: none; background: var(--field); border: 1px solid var(--line-strong); border-radius: 13px; transition: background-color var(--t-fast); }
 .switch .track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--ink-3); transition: transform var(--t-fast) var(--ease), background-color var(--t-fast); }
-.switch input:checked + .track { background: var(--ink); border-color: var(--ink); }
+.switch input:checked + .track { background: var(--accent-deep); border-color: var(--accent-deep); }
 .switch input:checked + .track::after { transform: translateX(18px); background: var(--paper); }
 .switch input:focus-visible + .track { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 /* ---------- Range slider (calculators and the home mini calculator) ---------- */
 .range { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; cursor: pointer; --p: 50%; }
-.range::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--ink) 0 var(--p), var(--line-strong) var(--p) 100%); }
+.range::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--accent-deep) 0 var(--p), var(--line-strong) var(--p) 100%); }
 .range::-moz-range-track { height: 3px; border-radius: 2px; background: var(--line-strong); }
-.range::-moz-range-progress { height: 3px; border-radius: 2px; background: var(--ink); }
-.range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -9.5px; border-radius: 50%; background: var(--ink); border: 2px solid var(--field); }
-.range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--ink); border: 2px solid var(--field); }
+.range::-moz-range-progress { height: 3px; border-radius: 2px; background: var(--accent-deep); }
+.range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -9.5px; border-radius: 50%; background: var(--accent-deep); border: 2px solid var(--field); }
+.range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--accent-deep); border: 2px solid var(--field); }
 .range:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 2px; }
-.on-dark .range::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--on-dark) 0 var(--p), var(--on-dark-3) var(--p) 100%); }
+.on-dark .range::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--accent-on-dark) 0 var(--p), var(--on-dark-3) var(--p) 100%); }
 .on-dark .range::-moz-range-track { background: var(--on-dark-3); }
-.on-dark .range::-moz-range-progress { background: var(--on-dark); }
+.on-dark .range::-moz-range-progress { background: var(--accent-on-dark); }
 .on-dark .range::-webkit-slider-thumb, .on-dark .range::-moz-range-thumb { background: var(--on-dark); border-color: var(--dark); }
 .on-dark .range:focus-visible { outline-color: var(--on-dark); }
 
@@ -267,6 +267,7 @@ p.demo-note { display: flex; gap: 0.8rem; align-items: flex-start; padding: 0.95
 .acc-btn .pm::before, .acc-btn .pm::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 1.5px; background: var(--ink); transform: translate(-50%, -50%); transition: transform var(--t-med) var(--ease); }
 .acc-btn .pm::after { transform: translate(-50%, -50%) rotate(90deg); }
 .acc-btn[aria-expanded="true"] .pm::after { transform: translate(-50%, -50%) rotate(0deg); }
+.acc-btn[aria-expanded="true"] .pm::before, .acc-btn[aria-expanded="true"] .pm::after { background: var(--accent-deep); }
 .acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--t-med) var(--ease); }
 .acc-panel > div { overflow: hidden; }
 .acc-btn[aria-expanded="true"] + .acc-panel, .acc-item.is-open > .acc-panel { grid-template-rows: 1fr; }

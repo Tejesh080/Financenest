@@ -144,7 +144,7 @@ function paths() {
 // ---------------------------------------------------------------- 3. process
 function process() {
   const b = block('process');
-  return html`<section class="section-tight bg-band process" aria-labelledby="px-h">
+  return html`<section class="section-tight bg-accent process" aria-labelledby="px-h">
     <div class="container">
       ${sectionHead({ eyebrow: 'How we work', titleHtml: `<span id="px-h">${b.heading}</span>`, leadHtml: b.html })}
       <ol class="steps">

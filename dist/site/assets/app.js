@@ -352,7 +352,7 @@ Thanks Jen!!`,source:"Google",url:"https://search.google.com/local/reviews?place
       ${Bn()}
       ${Cn()}
     </div>
-  </section>`}function jn(){let e=Te("process");return r`<section class="section-tight bg-band process" aria-labelledby="px-h">
+  </section>`}function jn(){let e=Te("process");return r`<section class="section-tight bg-accent process" aria-labelledby="px-h">
     <div class="container">
       ${W({eyebrow:"How we work",titleHtml:`<span id="px-h">${e.heading}</span>`,leadHtml:e.html})}
       <ol class="steps">

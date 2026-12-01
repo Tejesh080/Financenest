@@ -20,12 +20,14 @@
 /* The words sit on the lower edge of the photograph. The dark gradient belongs to the words, not to a share of the photo's height,
    so the label and headline have the same dark ground on a short phone and a tall one. */
 .hero-head { position: absolute; inset: auto 0 calc(100% - var(--hm)) 0; z-index: 1; display: flex; flex-direction: column; padding: 5.5rem var(--gutter) 1.4rem; background: linear-gradient(180deg, rgba(20, 24, 26, 0) 0, rgba(20, 24, 26, 0.08) 18px, rgba(20, 24, 26, 0.3) 44px, rgba(20, 24, 26, 0.6) 68px, rgba(20, 24, 26, 0.82) 88px, rgba(20, 24, 26, 0.93) 100%); }
-.hero-head .eyebrow { margin-bottom: 0.85rem; color: var(--on-dark); }
+.hero-head .eyebrow { margin-bottom: 0.85rem; padding: 0; background: none; color: var(--on-dark); }
+.hero-head .eyebrow::before { background: var(--accent-on-dark); }
 .hero-head .eyebrow .sep { color: var(--on-dark-3); }
 /* On the narrowest phones the label runs on as one line of text and wraps at a space, not as two columns. */
 @media (max-width: 359px) {
   .hero-head .eyebrow { display: block; line-height: 1.5; }
   .hero-head .eyebrow .sep { margin-inline: 0.6em; }
+  .hero-head .eyebrow::before { display: inline-block; margin-right: 0.55em; vertical-align: 0.04em; }
 }
 .hero .display { color: var(--on-dark); font-size: clamp(2.2rem, 0.2rem + 11vw, 3.6rem); line-height: 0.98; letter-spacing: -0.045em; }
 .hero .display .ln { display: block; }
@@ -67,7 +69,7 @@
 .pc { background: var(--field); border-radius: var(--r); overflow: hidden; }
 .pc-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--band); }
 .pc-tab { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) 22px; grid-template-areas: "n tt go"; align-items: baseline; column-gap: 0.9rem; padding: clamp(0.95rem, 0.6rem + 1.1vw, 1.4rem) clamp(1rem, 0.4rem + 2.2vw, 2.1rem); text-align: left; color: var(--ink-3); transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
-.pc-tab::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform 420ms var(--ease); }
+.pc-tab::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 420ms var(--ease); }
 .pc-tab:focus-visible { outline-offset: -4px; }
 .pc-tab .n { grid-area: n; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
 .pc-tab .tt { grid-area: tt; font-size: clamp(1.2rem, 0.9rem + 1.2vw, 1.85rem); font-weight: 500; letter-spacing: -0.028em; line-height: 1.1; }
@@ -76,7 +78,7 @@
 .pc-tab:hover { background: var(--paper); color: var(--ink); }
 .pc-tab[aria-selected="true"] { background: var(--field); color: var(--ink); }
 .pc-tab[aria-selected="true"]::before { transform: none; }
-.pc-tab[aria-selected="true"] .n { color: var(--ink); }
+.pc-tab[aria-selected="true"] .n { color: var(--accent-deep); }
 .pc-tab[aria-selected="true"] .go { opacity: 1; transform: none; }
 
 /* Each panel is as tall as its own content, so a short path is not followed by empty space. */
@@ -160,12 +162,11 @@
 
 /* ---------- 3. Trust: one client quote, then the lenders, on charcoal ---------- */
 .trust { padding-block: calc(var(--section-y) * 1.25); }
-.trust .eyebrow { color: var(--on-dark-3); }
 .trust .fine { margin: 0; color: var(--on-dark-3); }
 .pull { display: grid; gap: 1.5rem; margin-bottom: clamp(3.5rem, 2rem + 6vw, 7.5rem); }
 .pull-fig { display: grid; gap: clamp(1.5rem, 1rem + 1.6vw, 2.5rem); margin: 0; }
 .pull-q { position: relative; max-width: 22em; margin: 0; font-size: clamp(1.75rem, 1.05rem + 2.7vw, 3.25rem); line-height: 1.14; letter-spacing: -0.026em; color: var(--on-dark); text-wrap: balance; quotes: "\201C" "\201D"; }
-.pull-q::before { content: open-quote; }
+.pull-q::before { content: open-quote; color: var(--accent-on-dark); }
 .pull-q::after { content: close-quote; }
 @media (min-width: 761px) { .pull-q::before { position: absolute; right: 100%; margin-right: 0.08em; } }
 .pull-fig figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2.5rem; }
@@ -185,7 +186,7 @@
 .steps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem 0; }
 .step { position: relative; padding: 0 clamp(1rem, 2.2vw, 2.25rem) 0 0; }
 .step + .step { padding-left: clamp(1rem, 2.2vw, 2.25rem); }
-.step .n { display: block; margin-bottom: clamp(1.25rem, 0.7rem + 2.2vw, 2.5rem); font-size: 2.25rem; line-height: 1; font-weight: 400; letter-spacing: -0.03em; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.step .n { display: block; margin-bottom: clamp(1.25rem, 0.7rem + 2.2vw, 2.5rem); font-size: 2.25rem; line-height: 1; font-weight: 400; letter-spacing: -0.03em; color: var(--accent-deep); font-variant-numeric: tabular-nums; }
 .step h3 { margin: 0 0 0.7rem; font-size: 1.3rem; letter-spacing: -0.02em; }
 .step .prose { font-size: 0.9375rem; line-height: 1.6; color: var(--ink-2); }
 .process .fine { margin-top: clamp(2rem, 1.5rem + 1.5vw, 3rem); }
@@ -217,8 +218,8 @@
 .stats dt { font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.005em; color: var(--on-dark-3); }
 .stats dd { margin: 0.35rem 0 0; font-size: 1.3rem; font-weight: 500; letter-spacing: -0.02em; color: var(--on-dark); font-variant-numeric: tabular-nums; }
 .mc-chart svg { width: 100%; height: 112px; }
-.mc-chart [data-area] { fill: rgba(243, 238, 230, 0.08); }
-.mc-chart [data-line] { stroke: var(--on-dark); stroke-width: 2; }
+.mc-chart [data-area] { fill: var(--accent-on-dark); fill-opacity: 0.14; }
+.mc-chart [data-line] { stroke: var(--accent-on-dark); stroke-width: 2; }
 .mc-chart figcaption { display: flex; justify-content: space-between; gap: 1rem; padding-top: 0.6rem; font-size: 0.75rem; color: var(--on-dark-3); }
 .mc-out .btn { --fg: var(--on-dark); --bd: var(--on-dark-3); }
 .mc-out .btn:hover { --bg: var(--on-dark); --fg: var(--ink); --bd: var(--on-dark); }
