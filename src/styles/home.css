@@ -31,6 +31,8 @@
 }
 .hero .display { color: var(--on-dark); font-size: clamp(2.2rem, 0.2rem + 11vw, 3.6rem); line-height: 0.98; letter-spacing: -0.045em; }
 .hero .display .ln { display: block; }
+/* The headline leading is too tight for an underline, so the accent word is carried by the italic and the colour alone. */
+.hero .mk::after { display: none; }
 .hero-side { display: grid; gap: 1.25rem; padding: 1.5rem var(--gutter) 0; }
 .hero-sub { margin: 0; max-width: 34ch; font-size: var(--fs-lead); line-height: 1.45; color: var(--ink-2); }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.35rem 1.25rem; }
@@ -186,7 +188,8 @@
 .steps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem 0; }
 .step { position: relative; padding: 0 clamp(1rem, 2.2vw, 2.25rem) 0 0; }
 .step + .step { padding-left: clamp(1rem, 2.2vw, 2.25rem); }
-.step .n { display: block; margin-bottom: clamp(1.25rem, 0.7rem + 2.2vw, 2.5rem); font-size: 2.25rem; line-height: 1; font-weight: 400; letter-spacing: -0.03em; color: var(--accent-deep); font-variant-numeric: tabular-nums; }
+/* Large, narrow numerals: the width axis of the one typeface, so there is no second font. */
+.step .n { display: block; margin-bottom: clamp(1rem, 0.6rem + 1.6vw, 1.75rem); font-size: clamp(3.5rem, 2.4rem + 3.6vw, 5.25rem); line-height: 0.86; font-weight: 400; font-stretch: 78%; letter-spacing: -0.01em; color: var(--accent-deep); font-variant-numeric: tabular-nums; }
 .step h3 { margin: 0 0 0.7rem; font-size: 1.3rem; letter-spacing: -0.02em; }
 .step .prose { font-size: 0.9375rem; line-height: 1.6; color: var(--ink-2); }
 .process .fine { margin-top: clamp(2rem, 1.5rem + 1.5vw, 3rem); }

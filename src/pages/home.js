@@ -13,7 +13,7 @@ import { SITE, SERVICES, GROUPS, CALCULATORS } from '../content/site.js';
 import { PAGES } from '../content/pages.generated.js';
 import { TEAM } from '../content/team.generated.js';
 import { REVIEWS } from '../content/reviews.generated.js';
-import { getStarted, btn, sectionHead, reviewFeature, enquiryForm, accordion, teamFaces } from '../components/ui.js';
+import { getStarted, btn, sectionHead, reviewFeature, enquiryForm, accordion, teamFaces, mark } from '../components/ui.js';
 import { miniModel, MC_W, MC_H } from '../lib/minichart.js';
 import { BLOG } from '../content/blog.generated.js';
 import { INSTAGRAM } from '../content/instagram.js';
@@ -41,7 +41,7 @@ function hero() {
     <div class="hero-inner container">
       <div class="hero-head">
         <p class="eyebrow fade-up">${SITE.local}<span class="sep" aria-hidden="true">/</span>${SITE.office.label}</p>
-        <h1 class="display" id="hero-title"><span class="ln fade-up" style="--d:80ms">${lines[0]}</span> <span class="ln fade-up" style="--d:160ms">${lines[1]}</span></h1>
+        <h1 class="display" id="hero-title"><span class="ln fade-up" style="--d:80ms">${mark(lines[0], 'Trusted')}</span> <span class="ln fade-up" style="--d:160ms">${lines[1]}</span></h1>
       </div>
       <div class="hero-side fade-up" style="--d:240ms">
         <p class="hero-sub">${b.sub}</p>
@@ -130,7 +130,7 @@ function loanNotes() {
 function paths() {
   return html`<section class="section-tight paths-sec" id="loans" aria-labelledby="loans-h">
     <div class="container">
-      ${sectionHead({ eyebrow: 'Our loans', titleHtml: '<span id="loans-h">Like the homes on your wishlist, no two loans are the same.</span>' })}
+      ${sectionHead({ eyebrow: 'Our loans', titleHtml: '<span id="loans-h">Like the homes on your wishlist, <em class="mk">no two loans</em> are the same.</span>' })}
       <div class="pc reveal" data-c="paths">
         <div class="pc-tabs" role="tablist" aria-label="Choose where you are starting">${STARTS.map(startTab)}</div>
         <div class="pc-stage">${STARTS.map(startPanel)}</div>
@@ -220,7 +220,7 @@ function trust() {
       <div class="lenders-grid">
         <div class="lenders-copy reveal">
           <p class="eyebrow">Choice</p>
-          <h2 class="h2" id="lenders-h">Access over 100 lenders in one place.<sup>1</sup></h2>
+          <h2 class="h2" id="lenders-h">Access over <em class="mk">100 lenders</em> in one place.<sup>1</sup></h2>
           <div class="cluster">${btn({ label: 'Compare rates', to: '/calculators-tools/compare-rates', variant: 'ghost', size: 'lg' })}</div>
           <p class="fine"><sup>1</sup>${FOOTNOTES[0].replace(/^1\s*/, '')}</p>
         </div>
@@ -344,7 +344,7 @@ export function homePage() {
     ${people()}
     ${faq()}
     ${latest()}
-    ${enquiryForm({ heading: form.heading, sub: form.sub, anchor: 'questionform', faces: teamFaces(TEAM), bg: 'bg-band' })}
+    ${enquiryForm({ heading: form.heading, sub: form.sub, anchor: 'questionform', faces: teamFaces(TEAM), bg: 'bg-band', markWord: 'question' })}
   </div>`;
 }
 

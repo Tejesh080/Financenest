@@ -13,6 +13,15 @@ export function accent(text) {
   return html`${String(text || '').trim()}`;
 }
 
+/** Set one phrase of a heading as the accent word: true italic, accent colour, and an underline drawn once as it arrives.
+ *  The text itself is unchanged; the phrase is only wrapped. If the phrase is not in the text, nothing is marked. */
+export function mark(text, phrase) {
+  const t = String(text || '').trim();
+  const i = phrase ? t.indexOf(phrase) : -1;
+  if (i < 0) return html`${t}`;
+  return html`${t.slice(0, i)}<em class="mk">${phrase}</em>${t.slice(i + phrase.length)}`;
+}
+
 export function btn({ label, to, variant = '', size = '', ico, attrs = '', cls = '' }) {
   const ext = isExternal(to);
   const i = ico === false ? '' : ico || (ext ? 'external' : 'arrow');
@@ -159,7 +168,7 @@ let formCount = 0;
 /** Plain notice shown above every form so the demo behaviour is clear before anything is typed. */
 export const demoNote = (what = 'form') => html`<p class="demo-note" role="note"><span><b>Demonstration only.</b> This concept ${what} checks your entries but does not send them anywhere. To reach the team now, call <a href="${SITE.phone.tel}">${SITE.phone.display}</a> or email <a href="mailto:${SITE.email}">${SITE.email}</a>.</span></p>`;
 
-export function enquiryForm({ heading = 'Ask us a question', sub = "We're here to help", anchor = '', faces = [], bg = 'bg-paper' } = {}) {
+export function enquiryForm({ heading = 'Ask us a question', sub = "We're here to help", anchor = '', faces = [], bg = 'bg-paper', markWord = '' } = {}) {
   const id = `f${++formCount}`;
   const fld = (name, label, type = 'text', extra = '', full = false) => html`<div class="${cx('field', full && 'full')}">
     <label for="${id}-${name}">${label} <span class="req" aria-hidden="true">*</span></label>
@@ -172,7 +181,7 @@ export function enquiryForm({ heading = 'Ask us a question', sub = "We're here t
         <div class="aside reveal">
           ${faces.length ? html`<div class="faces" aria-hidden="true">${faces.map((f) => (f ? html`<img src="${f}" alt="">` : ''))}</div>` : ''}
           <p class="eyebrow">Your local brokers</p>
-          <h2 class="h2" id="${id}-h">${accent(heading)}</h2>
+          <h2 class="h2" id="${id}-h">${markWord ? mark(heading, markWord) : accent(heading)}</h2>
           ${sub ? html`<p class="lead">${sub}</p>` : ''}
           <div class="callout">
             <div class="row">${icon('phone')}<div><small>Want to speak with someone right now?</small><a href="${SITE.phone.tel}">Call ${SITE.phone.display}</a></div></div>
