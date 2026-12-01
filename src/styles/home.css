@@ -72,7 +72,7 @@
 }
 
 /* ---------- 2. Starting points: three tabs, a photograph, the loans and tools for that path ---------- */
-.pc { background: var(--field); border-radius: var(--r); overflow: hidden; }
+.pc { background: var(--field); border-radius: var(--r-l); overflow: hidden; }
 .pc-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--band); }
 .pc-tab { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) 22px; grid-template-areas: "n tt go"; align-items: baseline; column-gap: 0.9rem; padding: clamp(0.95rem, 0.6rem + 1.1vw, 1.4rem) clamp(1rem, 0.4rem + 2.2vw, 2.1rem); text-align: left; color: var(--ink-3); transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
 .pc-tabs { position: relative; }
@@ -190,8 +190,8 @@
 .lenders-copy { display: grid; gap: 1.6rem; justify-items: start; }
 .lenders-copy h2 { max-width: 13ch; font-size: clamp(2.1rem, 1.2rem + 2.8vw, 3.7rem); line-height: 1.02; letter-spacing: -0.035em; }
 .lenders-copy h2 sup { font-size: 0.4em; vertical-align: super; margin-left: 0.1em; }
-.board { position: relative; padding: clamp(0.6rem, 1.6vw, 1.25rem); background: var(--field); border-radius: var(--r); }
-.board img { width: 100%; height: auto; border-radius: 2px; }
+.board { position: relative; padding: clamp(0.6rem, 1.6vw, 1.25rem); background: var(--field); border-radius: var(--r-m); }
+.board img { width: 100%; height: auto; border-radius: var(--r-s); }
 .board .fallback { display: none; margin: 0; padding: 3.5rem 1rem; text-align: center; color: var(--ink-3); }
 .board.no-img .fallback { display: block; }
 @media (max-width: 960px) { .lenders-grid { grid-template-columns: minmax(0, 1fr); } }
@@ -228,7 +228,7 @@
 /* ---------- 5. Calculator (dark panel 2 of 2) ---------- */
 /* The charcoal quote band follows, so the card gets a full section of paper below it, not a sliver. */
 .calc-sec { padding-bottom: var(--section-y); }
-.mini-calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: var(--r); overflow: hidden; }
+.mini-calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: var(--r-l); overflow: hidden; }
 .mc-in { display: grid; gap: 1.9rem; align-content: start; padding: clamp(1.5rem, 1rem + 2.6vw, 3.25rem); background: var(--field); }
 .mc-top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.55rem; }
 .mc-top label { font-size: 0.9375rem; font-weight: 500; color: var(--ink); }
@@ -299,7 +299,7 @@
 .article a:hover .t { text-decoration: underline; text-decoration-color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .article a:hover .m .i { transform: translate(2px, -2px); }
 .ig-grid { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.5rem, 1vw, 0.8rem); }
-.ig-tile { position: relative; display: block; aspect-ratio: 432 / 498; overflow: hidden; background: var(--line); border-radius: var(--r); }
+.ig-tile { position: relative; display: block; aspect-ratio: 432 / 498; overflow: hidden; background: var(--line); border-radius: var(--r-m); }
 .ig-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease); }
 .ig-tile:hover img { transform: scale(1.05); }
 .ig-tile .kind { position: absolute; top: 0.5rem; right: 0.5rem; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--on-dark); }

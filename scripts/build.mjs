@@ -18,6 +18,8 @@ const FONT_DIR = path.join(ROOT, 'node_modules', '@fontsource-variable');
 const FONTS = [
   { family: 'Instrument Sans Variable', style: 'normal', weight: '400 700', stretch: '75% 100%', file: path.join(FONT_DIR, 'instrument-sans/files/instrument-sans-latin-standard-normal.woff2') },
   { family: 'Instrument Sans Variable', style: 'italic', weight: '400 700', stretch: '75% 100%', file: path.join(FONT_DIR, 'instrument-sans/files/instrument-sans-latin-standard-italic.woff2') },
+  // Outfit carries headings, buttons, labels and figures. It has a weight axis only, so no stretch range.
+  { family: 'Outfit Variable', style: 'normal', weight: '100 900', file: path.join(FONT_DIR, 'outfit/files/outfit-latin-wght-normal.woff2') },
 ];
 const CSS_FILES = ['tokens.css', 'base.css', 'ui.css', 'pages.css', 'inner.css', 'calculators.css', 'home.css'];
 const MIME = { '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg' };
@@ -54,7 +56,7 @@ async function css(fontMode) {
     const src = fontMode === 'inline'
       ? `url(data:font/woff2;base64,${(await fs.readFile(f.file)).toString('base64')}) format("woff2")`
       : `url(/assets/fonts/${path.basename(f.file)}) format("woff2")`;
-    faces.push(`@font-face{font-family:"${f.family}";font-style:${f.style};font-display:swap;font-weight:${f.weight};font-stretch:${f.stretch};src:${src};unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}`);
+    faces.push(`@font-face{font-family:"${f.family}";font-style:${f.style};font-display:swap;font-weight:${f.weight};${f.stretch ? `font-stretch:${f.stretch};` : ''}src:${src};unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}`);
   }
   let body = '';
   for (const f of CSS_FILES) body += `${await fs.readFile(path.join(SRC, 'styles', f), 'utf8')}\n`;

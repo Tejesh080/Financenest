@@ -26,7 +26,7 @@
 .member .foot { display: grid; gap: 0.9rem; margin-top: 1.4rem; }
 .foot-actions { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 .soc { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.soc a { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--line-strong); border-radius: var(--r); color: var(--ink); transition: background-color var(--t-fast), color var(--t-fast); }
+.soc a { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--line-strong); border-radius: 50%; color: var(--ink); transition: background-color var(--t-fast), color var(--t-fast); }
 .soc a:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .soc a .i { width: 16px; height: 16px; }
 @media (max-width: 960px) { .team-grid { grid-template-columns: minmax(0, 1fr); } }
@@ -46,7 +46,7 @@
 .charities { list-style: none; }
 .charity:first-child { border-top-color: transparent; }
 .charity { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) auto; gap: 1.25rem clamp(1.5rem, 4vw, 4rem); align-items: start; padding: 1.75rem 0; border-top: 1px solid var(--line-2); }
-.charity .logo { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; height: 112px; padding: 1rem; background: var(--field); border-radius: var(--r); overflow: hidden; }
+.charity .logo { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; height: 112px; padding: 1rem; background: var(--field); border-radius: var(--r-m); overflow: hidden; }
 .charity .logo img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
 .charity .c-name { margin-bottom: 0.65rem; font-size: 1.25rem; font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
 .charity .prose { font-size: 0.9375rem; }
@@ -77,7 +77,7 @@
 .player .bar { display: flex; align-items: center; gap: 0.75rem; font-size: 0.75rem; color: var(--on-dark-3); font-variant-numeric: tabular-nums; }
 .player .bar input { flex: 1; min-width: 0; accent-color: var(--on-dark); }
 .player .ctrl { display: flex; gap: 0.25rem; }
-.player .ctrl button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r); color: var(--on-dark); }
+.player .ctrl button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--on-dark); }
 .player .ctrl button:hover { background: var(--dark-2); }
 .player .ctrl .pp { background: var(--on-dark); color: var(--ink); }
 .player .ctrl .pp:hover { background: var(--on-dark-2); }
@@ -87,7 +87,7 @@ body:has(.player.is-on) .mobile-cta { display: none; }
 @media (max-width: 560px) { .player { grid-template-columns: 44px minmax(0, 1fr); } .player .art { width: 44px; height: 44px; } .player .ctrl { grid-column: 1 / -1; justify-content: flex-end; } }
 
 /* ---------- Compare rates ---------- */
-.snapshot-note { display: flex; align-items: flex-start; gap: 0.9rem; max-width: 82ch; padding: 1rem 1.25rem; background: var(--band); border-radius: var(--r); font-size: 0.9375rem; color: var(--ink-2); }
+.snapshot-note { display: flex; align-items: flex-start; gap: 0.9rem; max-width: 82ch; padding: 1rem 1.25rem; background: var(--band); border-radius: var(--r-m); font-size: 0.9375rem; color: var(--ink-2); }
 .snapshot-note .i { flex: none; width: 20px; height: 20px; margin-top: 0.15em; color: var(--ink-3); }
 .snapshot-note p { margin: 0; }
 .criteria { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
@@ -110,7 +110,7 @@ body:has(.player.is-on) .mobile-cta { display: none; }
 .rate .fig b { display: block; font-size: 1.3rem; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--ink); }
 .rate .fig.main b { font-size: 1.7rem; letter-spacing: -0.03em; }
 .rate .fig span { font-size: 0.75rem; color: var(--ink-3); }
-.rate .toggle { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: var(--r); color: var(--ink); }
+.rate .toggle { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 50%; color: var(--ink); }
 .rate .toggle:hover { border-color: var(--ink); }
 .rate .toggle .i { width: 18px; height: 18px; transition: transform var(--t-fast) var(--ease); }
 .rate .toggle[aria-expanded="true"] .i { transform: rotate(180deg); }

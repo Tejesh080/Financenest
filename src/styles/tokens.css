@@ -1,64 +1,78 @@
-/* Design tokens: "Quiet ledger" direction.
-   Warm off-white paper, charcoal ink, brand gold on the one main button only.
-   One typeface (Instrument Sans). Flat surfaces, few lines. */
+/* Design tokens: "Indigo and cream" direction.
+   Patterns taken from four reference sites (see DESIGN.md): a warm cream page, a deep indigo for the header, hero and footer,
+   one coral action colour, periwinkle pills on indigo, pastel tiles, round shapes, a heavy geometric heading face.
+   Outfit for headings, buttons and figures; Instrument Sans for running text and forms. */
 :root {
   /* Surfaces */
-  --paper: #F6F2EB;          /* page */
-  --band: #EDE7DD;           /* alternate sections, quiet fills */
-  --field: #FFFDF9;          /* form inputs */
-  --white: #FFFDF9;          /* legacy alias */
-  --ivory: #F6F2EB;          /* legacy alias */
+  --paper: #FFF6E6;          /* page: warm cream */
+  --band: #FBEBCF;           /* alternate sections, quiet fills */
+  --field: #FFFFFF;          /* cards and form inputs */
+  --white: #FFFFFF;          /* legacy alias */
+  --ivory: #FFF6E6;          /* legacy alias */
 
-  /* Ink */
-  --ink: #1D2225;            /* text, outlines, dark surfaces */
-  --ink-2: #3A4145;          /* body copy */
-  --ink-3: #5A6367;          /* secondary text, labels (5.5:1 on paper) */
+  /* Ink: indigo-black */
+  --ink: #15123A;            /* headings, outlines (16.6:1 on paper) */
+  --ink-2: #36335E;          /* body copy (10.9:1) */
+  --ink-3: #55527A;          /* secondary text, labels (6.2:1 on the cream band, 6.8:1 on paper) */
   --text: var(--ink);
   --text-2: var(--ink-2);
   --text-3: var(--ink-3);
 
   /* Lines */
-  --line: #DDD7CC;           /* hairline dividers */
-  --line-2: #CBC4B7;         /* stronger divider */
-  --line-strong: #7C8083;    /* input borders (3.5:1 on paper) */
+  --line: #EBDDC3;           /* hairline dividers */
+  --line-2: #DCCBAA;         /* stronger divider */
+  --line-strong: #7A779A;    /* input borders (4.0:1 on paper, 4.3:1 on white) */
   --sand: var(--line);       /* legacy alias */
   --ul: var(--line-strong);  /* resting link underline; links darken to ink on hover */
 
-  /* Gold: the existing brand colour. It fills the one main button in view and nothing else. */
-  --gold: #C0A082;           /* main button fill */
-  --gold-deep: #8F7355;      /* main button border */
+  /* Gold: the brand colour of the logo. It is not used as a UI colour any more. */
+  --gold: #C0A082;
+  --gold-deep: #8F7355;
 
-  /* Accent: one colour for the small things that should catch the eye (section labels, numerals, active states,
-     sliders, one tinted band). Gold stays on the one main button. It is never used for success or error, which have
-     their own colours below. To try another colourway, change these five values and nothing else. */
-  --accent: #17808A;         /* fills and graphics on paper: bars, dots, slider fill (4.2:1 on paper) */
-  --accent-deep: #0C5C64;    /* text and small marks on paper, bands and tints (6.1:1 or better) */
-  --accent-soft: #D6EAE7;    /* label and chip fill */
-  --accent-wash: #E3EEEA;    /* quiet full-width band */
-  --accent-on-dark: #5FD0CB; /* dots, lines and marks on charcoal (8.7:1) */
+  /* Accent: coral. It fills the one main button and the small marks (bars, dots, slider, numerals).
+     It is never used for success or error, which have their own colours below. */
+  --accent: #F0574A;         /* button fill (indigo text 5.2:1), graphics on cream (3.2:1) and on indigo (4.9:1) */
+  --accent-hi: #FF6A5C;      /* button hover (indigo text 6.3:1) */
+  --accent-deep: #BB2F22;    /* coral text on cream, white, tints and bands (4.8:1 or better) */
+  --accent-soft: #FFE1DB;    /* label and chip fill */
+  --accent-on-dark: #FF8272; /* coral words and marks on indigo (6.9:1) */
 
-  /* Dark surfaces: header, footer, calculator results, podcast bar, lender tiles, home hero */
-  --dark: #1D2225;
-  --dark-2: #252B2E;
-  --dark-line: rgba(243, 238, 230, 0.16);
-  --on-dark: #F3EEE6;
-  --on-dark-2: #C9C2B6;
-  --on-dark-3: #A29B90;
+  /* Cool tints: periwinkle for pills on indigo, a pale wash for one quiet band */
+  --peri: #A9C8FF;           /* pill fill on indigo (indigo text 10.5:1) */
+  --peri-soft: #DCE7FF;
+  --wash: #E8EEFF;
+  --accent-wash: var(--wash); /* legacy name of the quiet band colour */
 
-  /* Status */
-  --sage: #3F6B4B;
-  --sage-soft: #E3EBE1;
-  --clay: #9A4A38;
-  --clay-soft: #F2E1DA;
+  /* Pastel tiles: each takes ink text at 14:1 or better */
+  --tint-sky: #D8F0FF;
+  --tint-lime: #E4F8C6;
+  --tint-peach: #FFE2D3;
+  --tint-lilac: #E7E1FF;
+  --tint-butter: #FFEDB5;
+  --tint-mint: #D5F4E4;
+
+  /* Dark surfaces: header pill, hero, footer, calculator results, lender band */
+  --dark: #1A1747;
+  --dark-2: #26226A;
+  --dark-line: rgba(255, 255, 255, 0.14);
+  --on-dark: #FAF8FF;
+  --on-dark-2: #CFCBF2;      /* 10.7:1 on indigo */
+  --on-dark-3: #AAA6D8;      /* 7.3:1 on indigo */
+
+  /* Status: success is green, errors are raspberry so they never read as the coral accent */
+  --sage: #2F6B45;
+  --sage-soft: #DDF0E2;
+  --clay: #A8123F;
+  --clay-soft: #FFE0E7;
 
   /* Type */
   --font: "Instrument Sans Variable", "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
-  --font-display: var(--font);
+  --font-display: "Outfit Variable", "Outfit", "Instrument Sans Variable", "Helvetica Neue", Arial, sans-serif;
   --font-sans: var(--font);
 
-  --fs-display: clamp(2.7rem, 1.7rem + 4.2vw, 5.25rem);
-  --fs-h1: clamp(2.4rem, 1.65rem + 3vw, 4.4rem);
-  --fs-h2: clamp(1.85rem, 1.4rem + 1.75vw, 2.95rem);
+  --fs-display: clamp(2.6rem, 1.5rem + 4.6vw, 5.4rem);
+  --fs-h1: clamp(2.3rem, 1.5rem + 3.2vw, 4.3rem);
+  --fs-h2: clamp(1.85rem, 1.35rem + 1.9vw, 3rem);
   --fs-h3: clamp(1.3rem, 1.15rem + 0.55vw, 1.6rem);
   --fs-h4: 1.125rem;
   --fs-lead: clamp(1.1rem, 1.03rem + 0.3vw, 1.3rem);
@@ -66,9 +80,11 @@
   --fs-small: 0.9375rem;
   --fs-xs: 0.8125rem;
   --lh-body: 1.62;
-  --w-text: 400;             /* body, display headings, large figures */
-  --w-ui: 500;               /* h3 to h6, labels, buttons, row titles */
-  --w-strong: 560;           /* strong and b: the heaviest weight in use */
+  --w-text: 400;             /* running text */
+  --w-ui: 500;               /* labels, links, row titles */
+  --w-strong: 560;           /* strong and b in running text */
+  --w-head: 600;             /* h3 to h6, buttons, tabs */
+  --w-display: 650;          /* h1, h2 and large figures */
 
   /* Space (4/8 scale) */
   --s-1: 0.25rem;
@@ -86,18 +102,19 @@
   --header-h: 76px;
   --concept-h: 0px;
 
-  /* Shape and depth */
-  --r: 3px;
-  --r-xs: 2px;
-  --r-s: 3px;
-  --r-m: 3px;
-  --r-l: 3px;
-  --r-xl: 4px;
-  --r-pill: 3px;
-  --pop: 0 18px 40px -22px rgba(29, 34, 37, 0.35); /* overlays only: menus, palette, toast */
+  /* Shape and depth: round everything that can be touched */
+  --r-xs: 8px;               /* keys, code, small marks */
+  --r-s: 12px;               /* list rows, small inputs */
+  --r: 14px;                 /* inputs, notes, small cards */
+  --r-m: 20px;               /* photographs, cards, tiles */
+  --r-l: 28px;               /* panels, the calculator, the footer card */
+  --r-xl: 36px;              /* hero card, section arcs */
+  --r-pill: 999px;           /* buttons, chips, tabs, labels */
+  --pop: 0 18px 44px -18px rgba(26, 23, 71, 0.4);                              /* menus, palette, toast */
+  --lift: 0 1px 2px rgba(26, 23, 71, 0.08), 0 12px 28px -16px rgba(26, 23, 71, 0.3); /* floating bars and cards */
 
-  /* Photography: one warm grade on every photograph, so stock and real photos sit together */
-  --grade: sepia(0.14) saturate(0.92) contrast(1.02);
+  /* Photography: one light grade on every photograph, so stock and real photos sit together */
+  --grade: saturate(1.04) contrast(1.03);
 
   /* Motion */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
