@@ -41,7 +41,7 @@ function select(key, label, options, v) {
 const group = (n, title, body) => html`<div class="group"><div class="group-title"><span class="n">${n}</span>${title}</div>${body}</div>`;
 
 // ---------------------------------------------------------------- charts
-const PALETTE = ['#c0a082', '#f3ede3', '#8d877e', '#a2783a', '#dcc29c'];
+const PALETTE = ['#f3eee6', '#a7a197', '#cfc9be', '#8a857b', '#e1dbcf'];
 export function lineChart({ series, height = 230, area = 0, xLabel = (i) => `${i}y` }) {
   const W = 640; const H = height; const pl = 52; const pr = 12; const pt = 14; const pb = 28;
   const n = Math.max(...series.map((s) => s.values.length));
@@ -248,7 +248,7 @@ export const CALCS = {
     results: (s) => {
       const items = s.items || BUDGET_DEFAULT;
       const r = F.budget(items);
-      const cats = Object.entries(r.byCat).map(([n, v], i) => ({ n, v, c: ['#c0a082', '#a2783a', '#dcc29c', '#8d877e', '#f3ede3', '#6f5126', '#e9d8bd', '#5e676d', '#bfb6a8'][i % 9] }));
+      const cats = Object.entries(r.byCat).map(([n, v], i) => ({ n, v, c: ['#f3eee6', '#8a857b', '#d4cec3', '#a09a90', '#e6e0d5', '#7a766d', '#bdb7ab', '#98938a', '#cdc7bb'][i % 9] }));
       return html`<span class="kicker">${r.surplus >= 0 ? 'Monthly surplus' : 'Monthly shortfall'}</span>
         <div class="${cx('big', r.surplus >= 0 && 'good')}">${money(Math.abs(r.surplus))}<small>per month</small></div>
         <div class="stats">${stat('Monthly income', money(r.income), true)}${stat('Monthly expenses', money(r.expenses))}</div>

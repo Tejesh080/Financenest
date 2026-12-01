@@ -1,9 +1,9 @@
 # Design system: Quiet ledger
 
 A restrained system for a mortgage broker. Warm off-white paper, charcoal ink,
-and the brand gold used for one thing only: the main action on a page. One
-typeface, flat surfaces, hairline dividers and real photography. Nothing
-glows, spins, shimmers or follows the pointer.
+and the brand gold used for one thing only: the one main button in view. One
+typeface, flat surfaces, few lines and real photography. Nothing glows, spins,
+shimmers or follows the pointer.
 
 The same system runs across the home page, every service page, the
 calculators and the contact journey. Tokens live in `src/styles/tokens.css`;
@@ -11,9 +11,16 @@ nothing in the page styles uses a raw colour or size that is not a token.
 
 ## Principles
 
-1. **Photography and text carry the page.** Decoration is limited to fine rules.
-2. **Gold is scarce.** It fills the primary button and underlines key links.
-   Small gold text uses a darker ink so it stays readable on paper.
+1. **Photography and text carry the page.** Decoration is limited to a few fine
+   lines between rows.
+2. **Gold is scarce.** It fills one button, the main action in view, and
+   nothing else: no gold text, icons, numerals, underlines or chart colours.
+   A small script (the main button arbiter in `src/app/behaviors.js`) picks that
+   button as the page scrolls: the first gold button properly in view, else the
+   sticky mobile bar button, else the header button. Any other button that is
+   gold in the markup rests as an outline until it becomes the main one, so
+   there is never more than one gold button on a screen. Without script every
+   gold button keeps its fill.
 3. **One image treatment.** Every photograph carries the same warm grade
    (`--grade` in `tokens.css`: a touch of sepia, slightly less saturation, a
    touch more contrast) and the same 3 px radius, with no borders or shadows.
@@ -21,8 +28,8 @@ nothing in the page styles uses a raw colour or size that is not a token.
    is the soft dark gradient behind the hero text. Instagram tiles keep their
    own colours because they are the live feed's own images.
 4. **Layouts vary, language does not.** Rows, split columns, ledgers, a photo
-   strip and the review wall are all built from the same label, heading, rule
-   and row pieces, so sections differ in shape but not in voice.
+   strip and the review wall are all built from the same label, heading and
+   row pieces, so sections differ in shape but not in voice.
 5. **Dark is a place, not a mood.** Charcoal appears only on the header, the
    footer, the home page hero photograph band, the calculator results panel,
    the podcast player bar and the lender logo tiles that need it.
@@ -39,12 +46,10 @@ nothing in the page styles uses a raw colour or size that is not a token.
 | `--ink` | #1D2225 | Headings, outlines, dark surfaces |
 | `--ink-2` | #3A4145 | Body copy |
 | `--ink-3` | #5A6367 | Labels and secondary text (5.5:1 on paper) |
-| `--line` / `--line-2` | #DDD7CC / #CBC4B7 | Hairlines and stronger dividers |
-| `--line-strong` | #7C8083 | Input borders (3.5:1 on paper) |
-| `--gold` | #C0A082 | Primary button fill, accents on dark |
-| `--gold-ink` | #6E5230 | Small gold text on paper (6.4:1) |
-| `--gold-deep` | #8F7355 | Underlines and borders on paper |
-| `--gold-light` | #D3B898 | Gold text on charcoal |
+| `--line` / `--line-2` | #DDD7CC / #CBC4B7 | Lines between rows |
+| `--line-strong` | #7C8083 | Input borders (3.5:1 on paper); `--ul` points at it for resting link underlines, which turn ink on hover |
+| `--gold` | #C0A082 | Fill of the one main button |
+| `--gold-deep` | #8F7355 | Border of the main button |
 | `--sage` / `--clay` | #3F6B4B / #9A4A38 | Yes and no marks, form errors |
 
 Alternating `paper` and `band` sections give long pages their rhythm and mark
@@ -54,14 +59,19 @@ where one subject ends and the next begins.
 
 One family: **Instrument Sans** (variable), embedded in the build.
 
-- Headings are weight 500 with tight tracking (about -0.04em at display
-  sizes). Line breaks are controlled with `text-wrap: balance` and a `ch`
-  based maximum width, so a heading breaks where the sentence does.
-- Labels are small, uppercase, weight 600, tracked 0.09em, in `--ink-3`. They
-  sit above a hairline and name the job of the section.
+- Display, h1 and h2 headings are regular weight (400) with tight tracking
+  (about -0.04em at display sizes); h3 and below are medium (500). Line breaks
+  are controlled with `text-wrap: balance` and a `ch` based maximum width, so a
+  heading breaks where the sentence does.
+- Three weights only: 400 for body copy and large headings, 500 for labels,
+  buttons, row titles and h3 to h6, and 560 for bold inside a sentence
+  (`--w-strong`). Nothing is heavier.
+- Labels are small (0.8125 rem), sentence case, weight 500, in `--ink-3`. They
+  sit above the heading and name the job of the section. Nothing is set in
+  capitals except text that is already capitalised in the live site's own copy.
 - Scale (fluid): display 2.7 to 5.25 rem, h1 2.4 to 4.4 rem, h2 1.85 to
   2.95 rem, h3 1.3 to 1.6 rem, lead 1.1 to 1.3 rem, body 1.0625 rem
-  (1 rem on phones), small 0.9375 rem, label 0.75 rem. Body line height 1.62.
+  (1 rem on phones), small 0.9375 rem, label 0.8125 rem. Body line height 1.62.
 - Body text is 16 px or larger. Running text is held to about 65 characters.
 - A second clause of a heading (for example the service area on the contact
   page) stays inside the `h1`, set smaller and lighter with `.h1-sub`.
@@ -71,17 +81,18 @@ One family: **Instrument Sans** (variable), embedded in the build.
 - Container 1240 px, gutter 20 to 48 px, section spacing 64 to 120 px. The home
   page sets a tighter value (`--section-y` in `home.css`): about 100 px between
   sections on a wide desktop, easing to 72 px on a phone.
-- **Section head:** label over a rule, a large quiet title, an optional side
-  action or intro. `solo` removes the side column.
+- **Section head:** a quiet label above a large title, with an optional side
+  action or intro. `solo` removes the side column. There is no rule above it.
 - **Page hero:** breadcrumb, label, heading on the left; the page's own lead
   and actions on the right; one photograph below when the page has one.
   One or two actions are buttons. Three or more are links to parts of the same
   page (the calculators hub), so they render as a ruled list of jump links
   instead of a ragged row of buttons of different widths.
 - **Rows, not cards:** lists of services, calculators, FAQs and people are
-  hairline rows with a title, a short description and an arrow. Where a card
-  is the right shape (blog articles, team members) it has no border or shadow,
-  only a photograph and text.
+  rows with a title, a short description and an arrow, separated by one fine
+  line between neighbours (none above the first row or below the last). Where a
+  card is the right shape (blog articles, team members) it has no border or
+  shadow, only a photograph and text.
 - **Home page order:** hero (one photograph band that carries the headline,
   lead and actions); the starting point chooser (buying,
   refinancing, investing) with a compact index of every loan under it; how we
@@ -94,17 +105,20 @@ One family: **Instrument Sans** (variable), embedded in the build.
   site: the loan descriptions sit behind an "About each loan" disclosure, and
   the full review wall, team roster, FAQ list and article list stay on their
   own pages.
-- **Header and footer:** charcoal, with a gold underline for the current page.
+- **Header and footer:** charcoal, with a light underline for the current page.
   The full navigation starts at 1280 px; below that a menu button opens a
   drawer. The phone number is an icon button in the header and plain text in
   the hero, the footer and the mobile action bar.
 
 ## Shape and depth
 
-3 px radius everywhere. Borders are 1 px hairlines. Shadow exists only on
-overlays (menus, search palette, toast). Buttons are rectangles: gold fill
-with charcoal text for the main action, a charcoal outline for secondary
-actions, and an underlined text link for tertiary ones.
+3 px radius everywhere. Lines are 1 px hairlines used between rows and around
+inputs; panels, notices and cards are marked by a fill, not an outline. Shadow
+exists only on overlays (menus, search palette, toast) and on the mobile action
+bar while it is showing. Buttons are rectangles: gold fill with charcoal text
+for the one main action in view, a charcoal outline for every other action
+(including a gold button that is not the main one right now), and an underlined
+text link for tertiary ones.
 
 ## Imagery
 

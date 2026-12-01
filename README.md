@@ -2,8 +2,8 @@
 
 A complete redesign of [financenest.au](https://www.financenest.au) built from the
 live site's own content. Every page of the current site is rebuilt in one design
-system ("Quiet ledger": warm off-white, charcoal, the brand gold used sparingly,
-one typeface, photography and fine dividers), with the same text, team details,
+system ("Quiet ledger": warm off-white, charcoal, the brand gold on the one main
+button only, one typeface, photography and few lines), with the same text, team details,
 reviews, calculators and compliance information. It is a concept: enquiry forms
 validate and confirm, and say so above the fields, but send nothing.
 

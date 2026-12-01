@@ -50,6 +50,43 @@ export function initGlobal({ navigate, isSpa }) {
   const header = $('[data-c="header"]');
   const mcta = $('[data-c="mobile-cta"]');
   const toTop = $('[data-c="to-top"]');
+  // One main action per screen. Gold fills a single button at a time: the first gold
+  // button properly in view, else the sticky bar button, else the header button. The
+  // class on <html> is set only here, so without script every gold button keeps its fill.
+  const arbiter = (() => {
+    let raf = 0;
+    const inView = (el) => {
+      const r = el.getBoundingClientRect();
+      const top = header ? Math.max(header.getBoundingClientRect().bottom, 0) : 0;
+      const bar = mcta && mcta.classList.contains('is-on') ? mcta.offsetHeight : 0;
+      return Math.min(r.bottom, window.innerHeight - bar) - Math.max(r.top, top) >= r.height * 0.6;
+    };
+    const run = () => {
+      raf = 0;
+      if (!$('#app-main')?.firstElementChild) return;
+      const drawerEl = $('[data-c="drawer"]');
+      const shown = $$('.btn-gold').filter((el) => el.getClientRects().length);
+      let pick = null;
+      if (drawerEl?.classList.contains('is-open')) pick = shown.find((el) => drawerEl.contains(el)) || null;
+      else {
+        pick = shown.find((el) => !el.closest('.site-header, .mobile-cta, .drawer, .reveal:not(.is-in)') && inView(el))
+          || shown.find((el) => mcta?.classList.contains('is-on') && mcta.contains(el))
+          || shown.find((el) => header?.contains(el))
+          || null;
+      }
+      shown.forEach((el) => el.classList.toggle('is-main', el === pick));
+      document.documentElement.classList.add('has-main-cta');
+      watcher.takeRecords();
+    };
+    const schedule = () => { if (!raf) raf = requestAnimationFrame(run); };
+    const watcher = new MutationObserver(schedule);
+    const content = $('#app-main');
+    if (content) watcher.observe(content, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+    const drawerNode = $('[data-c="drawer"]');
+    if (drawerNode) watcher.observe(drawerNode, { attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('resize', schedule, { passive: true });
+    return { run };
+  })();
   let ticking = false;
   const onScroll = () => {
     ticking = false;
@@ -58,6 +95,7 @@ export function initGlobal({ navigate, isSpa }) {
     const nearEnd = window.innerHeight + y > document.documentElement.scrollHeight - 420;
     mcta?.classList.toggle('is-on', y > 560 && !nearEnd);
     toTop?.classList.toggle('is-on', y > 900);
+    arbiter.run();
   };
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();

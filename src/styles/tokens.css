@@ -1,6 +1,6 @@
 /* Design tokens: "Quiet ledger" direction.
-   Warm off-white paper, charcoal ink, brand gold used sparingly.
-   One typeface (Instrument Sans). Flat surfaces, hairline dividers. */
+   Warm off-white paper, charcoal ink, brand gold on the one main button only.
+   One typeface (Instrument Sans). Flat surfaces, few lines. */
 :root {
   /* Surfaces */
   --paper: #F6F2EB;          /* page */
@@ -22,14 +22,13 @@
   --line-2: #CBC4B7;         /* stronger divider */
   --line-strong: #7C8083;    /* input borders (3.5:1 on paper) */
   --sand: var(--line);       /* legacy alias */
+  --ul: var(--line-strong);  /* resting link underline; links darken to ink on hover */
 
-  /* Gold: the existing brand colour, used sparingly */
-  --gold: #C0A082;           /* primary button fill, accents on dark */
-  --gold-deep: #8F7355;      /* borders and underline accents on light */
-  --gold-ink: #6E5230;       /* small gold text on paper (6.4:1) */
-  --gold-light: #D3B898;     /* gold text on charcoal */
+  /* Gold: the existing brand colour. It fills the one main button in view and nothing else. */
+  --gold: #C0A082;           /* main button fill */
+  --gold-deep: #8F7355;      /* main button border */
 
-  /* Dark surfaces: footer and calculator results only */
+  /* Dark surfaces: header, footer, calculator results, podcast bar, lender tiles, home hero */
   --dark: #1D2225;
   --dark-2: #252B2E;
   --dark-line: rgba(243, 238, 230, 0.16);
@@ -57,8 +56,10 @@
   --fs-body: 1.0625rem;
   --fs-small: 0.9375rem;
   --fs-xs: 0.8125rem;
-  --fs-label: 0.75rem;
   --lh-body: 1.62;
+  --w-text: 400;             /* body, display headings, large figures */
+  --w-ui: 500;               /* h3 to h6, labels, buttons, row titles */
+  --w-strong: 560;           /* strong and b: the heaviest weight in use */
 
   /* Space (4/8 scale) */
   --s-1: 0.25rem;
