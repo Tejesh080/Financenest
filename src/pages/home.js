@@ -41,9 +41,9 @@ function hero() {
     <div class="hero-inner container">
       <div class="hero-head">
         <p class="eyebrow fade-up">${SITE.local}<span class="sep" aria-hidden="true">/</span>${SITE.office.label}</p>
-        <h1 class="display" id="hero-title"><span class="ln fade-up" style="--d:80ms">${mark(lines[0], 'Trusted')}</span> <span class="ln fade-up" style="--d:160ms">${lines[1]}</span></h1>
+        <h1 class="display" id="hero-title"><span class="ln"><span class="ln-in" style="--d:90ms">${mark(lines[0], 'Trusted')}</span></span> <span class="ln"><span class="ln-in" style="--d:200ms">${lines[1]}</span></span></h1>
       </div>
-      <div class="hero-side fade-up" style="--d:240ms">
+      <div class="hero-side fade-up" style="--d:340ms">
         <p class="hero-sub">${b.sub}</p>
         <div class="hero-actions">
           ${getStarted('gold', 'lg')}

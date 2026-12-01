@@ -366,8 +366,11 @@ function paths(el) {
   const tabs = $$('.pc-tab', el);
   const panels = $$('.pc-panel', el);
   let cur = Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true'));
+  const bar = $('.pc-tabs', el);
+  bar?.style.setProperty('--i', String(cur));
   const show = (i, focus = false) => {
     cur = (i + tabs.length) % tabs.length;
+    bar?.style.setProperty('--i', String(cur));
     tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === cur)); t.tabIndex = k === cur ? 0 : -1; });
     panels.forEach((p, k) => { p.dataset.on = String(k === cur); p.toggleAttribute('inert', k !== cur); });
     if (focus) tabs[cur].focus();
@@ -671,6 +674,45 @@ function miniCalc(el) {
   const area = el.querySelector('[data-area]');
   fig.dataset.v = String(miniModel(st).payment);
   let raf = 0;
+  let touched = false;
+  // The first time the card scrolls into view, the three figures count up from zero once. The live region is muted
+  // while that runs, so a screen reader hears the final figure and not every step. Reduced motion skips all of it,
+  // and if the person moves a slider mid-count they take over and the count stops.
+  if (!reduced() && 'IntersectionObserver' in window) {
+    const outs = [[fig, miniModel(st).payment], [el.querySelector('[data-res="interest"]'), miniModel(st).totalInterest], [el.querySelector('[data-res="total"]'), miniModel(st).total]];
+    const live = (v) => fig.setAttribute('aria-live', v);
+    const run = () => {
+      const t0 = performance.now();
+      const frame = (t) => {
+        if (touched) { live('polite'); return; }
+        const k = Math.min(1, (t - t0) / 1300);
+        const e = 1 - Math.pow(1 - k, 3);
+        outs.forEach(([n, v]) => { n.textContent = money0(v * e); n.dataset.v = String(v * e); });
+        if (k < 1) requestAnimationFrame(frame); else live('polite');
+      };
+      requestAnimationFrame(frame);
+    };
+    // The figures are zeroed only while the card is about to arrive, and put back if it leaves again before it was seen,
+    // so a page that is printed or captured without being scrolled to the card always carries the real numbers.
+    const show = (k) => outs.forEach(([n, v]) => { n.textContent = money0(v * k); n.dataset.v = String(v * k); });
+    let phase = 'idle'; // idle, zeroed, counting
+    const ready = new IntersectionObserver((es) => {
+      if (phase === 'counting' || touched) return;
+      const near = es[es.length - 1].isIntersecting;
+      if (near && phase === 'idle') { live('off'); show(0); phase = 'zeroed'; }
+      else if (!near && phase === 'zeroed') { show(1); live('polite'); phase = 'idle'; }
+    }, { rootMargin: '0px 0px 25% 0px' });
+    const seen = new IntersectionObserver((es) => {
+      if (!es.some((x) => x.isIntersecting)) return;
+      seen.disconnect();
+      ready.disconnect();
+      phase = 'counting';
+      run();
+    }, { threshold: 0.4 });
+    ready.observe(el);
+    seen.observe(el);
+    onCleanup(() => { ready.disconnect(); seen.disconnect(); });
+  }
   const update = () => {
     const m = miniModel(st);
     tween(fig, m.payment, money0, 420);
@@ -684,6 +726,8 @@ function miniCalc(el) {
     const t = e.target;
     if (!t.dataset.key) return;
     const v = Number(t.value);
+    touched = true;
+    fig.setAttribute('aria-live', 'polite');
     st[t.dataset.key] = v;
     t.style.setProperty('--p', `${((v - t.min) / (t.max - t.min)) * 100}%`);
     const out = el.querySelector(`[data-out="${t.dataset.key}"]`);

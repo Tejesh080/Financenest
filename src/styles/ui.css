@@ -227,6 +227,15 @@ p.demo-note { display: flex; gap: 0.8rem; align-items: flex-start; padding: 0.95
 .form-success { display: none; padding: 2rem 0; }
 .form-success .tick { width: 48px; height: 48px; margin-bottom: 1.25rem; display: grid; place-items: center; border: 1px solid var(--sage); color: var(--sage); border-radius: 50%; }
 .form-success .tick .i { width: 22px; height: 22px; }
+.form-success .tick .i path { stroke-dasharray: 30; stroke-dashoffset: 31; }
+.is-sent .form-success .tick { animation: tick-pop 460ms var(--ease) backwards; }
+.is-sent .form-success .tick .i path { animation: tick-draw 520ms var(--ease) 220ms forwards; }
+@keyframes tick-pop { from { transform: scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes tick-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .form-success .tick .i path { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
+  .is-sent .form-success .tick { animation: none; }
+}
 .form-success .lead { max-width: 44ch; margin-top: 0.75rem; }
 .is-sent .form-body { display: none; }
 .is-sent .form-success { display: block; }
