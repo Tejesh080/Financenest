@@ -1,14 +1,69 @@
 # The Finance Nest: website redesign concept
 
-A complete redesign of [financenest.au](https://www.financenest.au) built from the
-live site's own content. Every page of the current site is rebuilt in one design
-system ("Indigo and cream": a warm cream page, deep indigo for the header, hero
-and footer, one coral main button, periwinkle pills, pastel tiles, round shapes,
-Outfit headings and Instrument Sans running text), with the same text, team
-details, reviews, calculators and compliance information. The look takes
-patterns, not branding, from four lender and broker sites (see "Where it came
-from" in `docs/DESIGN.md`). It is a concept: enquiry forms validate and confirm,
-and say so above the fields, but send nothing.
+<p align="center">
+  <img src="docs/media/home-motion.gif" width="820" alt="The redesigned home page loading: the headline rises line by line while fine lines drift slowly behind the indigo hero">
+</p>
+
+A complete redesign of [financenest.au](https://www.financenest.au), an Adelaide
+mortgage and finance broker, built from the live site's own content. Every page
+of the current site is rebuilt in one design system, with the same text, team
+details, reviews, calculators and compliance information.
+
+> **This is a concept, not the live website.** A notice at the top of every page
+> says so and links to the live site. The enquiry forms check what you type and
+> show a thank-you panel, which says that nothing was sent. Search engines are
+> told not to index it.
+
+**Quick links:** [26 second clip of the home page (MP4, 3.7 MB)](docs/media/finance-nest-home-motion-desktop.mp4) ·
+[Design system](docs/DESIGN.md) ·
+[Audit of the live site](docs/AUDIT.md) ·
+[Checks run on this build](#checks-run-on-this-build)
+
+## At a glance
+
+| | |
+| --- | --- |
+| **Pages** | 53 routes and a 404 page: home, 13 loan pages, 16 calculators, Compare Rates, team and six broker profiles, podcast, blog, FAQs, contact and the policy pages |
+| **Content** | Reproduced from the live site as captured on 1 December 2026. Nothing invented: no testimonials, figures, lender relationships or credentials were added |
+| **Calculators** | All 16 rebuilt natively with the same formulas and defaults as the live widgets |
+| **Search** | 283 blog articles and 42 FAQs, searchable |
+| **Look** | "Indigo and cream": a warm cream page, deep indigo for the header, hero and footer, one coral main button, periwinkle pills, pastel tiles, round shapes, Outfit headings and Instrument Sans running text |
+| **Motion** | Home page only: fine lines drift slowly behind the indigo bands, and content arrives once as it scrolls into view. Still with reduced motion |
+| **Accessibility** | axe-core (WCAG 2.0, 2.1 and 2.2 AA) reports no violations on all 54 pages at 1440 and 390 px |
+| **Offline** | Every image, font, style and script ships inside the build |
+
+## See it
+
+- **One file.** Download [`dist/the-finance-nest-redesign.html`](dist/the-finance-nest-redesign.html)
+  and open it in any modern browser. Fonts, logo, photographs, styles and
+  scripts are inside the file, so it works offline and is the easiest way to
+  present the concept.
+- **As a website.** `dist/site/` is a pre-rendered static export with one real
+  HTML page per route. Serve the folder with any static server, for example
+  `npx serve dist/site`.
+- **As a clip.** [`docs/media/finance-nest-home-motion-desktop.mp4`](docs/media/finance-nest-home-motion-desktop.mp4)
+  walks down the home page: the hero, the loan chooser, the calculator and the
+  quote band.
+
+## Screens
+
+<p align="center">
+  <img src="docs/media/home-hero-strands-desktop.png" width="900" alt="Home page hero on a desktop: the headline Your Trusted Finance Partners on indigo, with fine woven lines to either side and the Adelaide riverbank photograph below">
+</p>
+
+<p align="center">
+  <img src="docs/media/home-phone.jpg" width="900" alt="Four phone screens of the home page: the hero, the loan chooser, the repayment calculator and the client quote band">
+</p>
+
+| | |
+| :---: | :---: |
+| <img src="docs/media/home-loans.jpg" width="430" alt="Home page loan chooser with Buying, Refinancing and Investing tabs"><br>Home: the loan chooser | <img src="docs/media/home-how-we-work.jpg" width="430" alt="Home page section showing the four steps of how the brokers work"><br>Home: how we work |
+| <img src="docs/media/home-calculator.jpg" width="430" alt="Home page repayment calculator with three sliders and the result on an indigo panel"><br>Home: the repayment calculator | <img src="docs/media/home-quote-band.jpg" width="430" alt="Home page indigo band with a client quote and the lender panel"><br>Home: client quote and lenders |
+| <img src="docs/media/page-first-home-loans.jpg" width="430" alt="First Home Loans service page"><br>A loan page: First Home Loans | <img src="docs/media/page-repayment-calculator.jpg" width="430" alt="Loan repayment calculator page with inputs beside the results panel"><br>A calculator: loan repayments |
+| <img src="docs/media/page-compare-rates.jpg" width="430" alt="Compare home loan rates page with filters above the results"><br>Compare Rates | <img src="docs/media/page-our-team.jpg" width="430" alt="Our team page with the group photograph of the brokers"><br>Our team |
+
+All of these are captures of this build. The words and pictures in them are the
+live site's own; where each picture came from is listed under [Images](#images).
 
 ## What is in the package
 
@@ -19,6 +74,7 @@ and say so above the fields, but send nothing.
 | `src/` | Source code (see structure below). |
 | `docs/AUDIT.md` | Findings from the analysis of the live site. |
 | `docs/DESIGN.md` | Design system: where the look came from, principles, colour, type, layout, components, motion, accessibility. |
+| `docs/media/` | The screenshots and the clip shown on this page. They are not part of the build. |
 
 Every image ships inside the build, so the concept works offline and in previews
 that block outside sites. A dismissible notice at the top of every page says it
@@ -63,6 +119,9 @@ and a 404 page.
 
 ## Design notes
 
+The look takes patterns, not branding, from four lender and broker sites (see
+"Where it came from" in `docs/DESIGN.md`).
+
 - Home page: a centred hero on indigo (label, headline, the live site's own
   lead, the main button and three quick starts for buying, refinancing and
   investing, then the photograph in a rounded card), a chooser for those three
@@ -72,6 +131,12 @@ and a 404 page.
   FAQs, articles and Instagram posts, enquiry form. Sections that are not part
   of the three starting points are short teasers that link to their full pages,
   and nothing was removed from the site.
+- Motion on the home page only: fine lines (the strands) drift slowly behind
+  the indigo hero and the indigo quote band, held back behind the words. The
+  hero photograph eases a little deeper into its card as it scrolls past, the
+  loan tiles arrive one after another, and the calculator's chart draws itself
+  while its figures count up. With reduced motion set all of it is still. The
+  rules are under Motion in `docs/DESIGN.md`.
 - Every photograph carries one light grade (`--grade` in `src/styles/tokens.css`)
   and the same 20 px corner radius (36 px on the home hero card), so the hero,
   the chooser banners, the team photo and the article thumbnails read as one
@@ -135,6 +200,15 @@ tables), bundled from the `@fontsource-variable/outfit` and
 `@fontsource-variable/instrument-sans` packages; `sharp` is a dev dependency
 used only by the helper scripts in `scripts/`.
 
+## Branches
+
+| Branch | What it holds |
+| --- | --- |
+| `main` | This build: Indigo and cream with the home page motion. |
+| `inspired` | The build before the motion was added. Use it to compare or to go back. |
+| `funk` | An earlier direction with a teal accent. |
+| `items-4-5` | An earlier round of home page changes. |
+
 ## Checks run on this build
 
 - All 53 routes render without script errors, and every image loads: 425 images
@@ -144,11 +218,29 @@ used only by the helper scripts in `scripts/`.
   1024, 1180, 1280 and 1440 px.
 - No text cut off by its container on any route at 320, 340, 350, 360, 390, 768
   and 1440 px.
-- Hero text measured on the rendered pixels at 23 viewport sizes from 320 to
-  2560 px. Behind every pixel of the headline the background is flat indigo:
-  13.12:1 for the white words and 5.72:1 for the coral word. The rest of the
-  hero text is at least 6.14:1 (photo caption), 6.63:1 (label), 8.87:1
-  (intro paragraph) and 13.12:1 (phone number and second button).
+- Text over the moving strands, measured on the rendered pixels. The page clock
+  was stepped through 84 seconds, more than one full cycle of the slowest wave,
+  at 9 viewport sizes from 320 to 1920 px. At each of 12 stops every pixel of
+  every word in the hero and the quote band was compared with what is really
+  behind it (indigo, grain and lines), and again at double pixel density (6
+  stops). Nothing fell under its limit. Lowest contrast found behind any pixel:
+  in the hero 8.23:1 for the white headline words and 3.79:1 for the coral word
+  (large text, 3:1 needed; half of its pixels are at 5.81:1 or better), 5.65:1
+  for the label and intro paragraph, 6.75:1 for the photo caption and 9.27:1
+  for the phone number and second button; in the quote band 10.81:1 for the
+  quote, 5.00:1 for the coral words in the heading and 5.40:1 for the small
+  print.
+- Motion on the home page, 30 checks. The strands draw about 30 times a second
+  while their band is on screen, and not at all while it is off screen, while
+  the tab is hidden, after leaving the home page, or with reduced motion (one
+  still drawing; switching the setting mid-session takes effect at once). A
+  device slowed 40 times stops trying and keeps a still drawing. The hero
+  photograph covers its card at every scroll position while it drifts. The 15
+  loan tiles and the calculator chart always end fully shown. The strands also
+  draw on the static export. In a browser with no graphics card (software
+  rendering, the worst case) the main thread was busy 18.5% of the time with the
+  strands on screen at 1440 x 900 (1.9% of it script) and 15.6% on a 390 x 844
+  phone at triple density, against about 0% with the strands off screen.
 - axe-core (WCAG 2.0, 2.1 and 2.2 AA) reports no violations on all 54 pages
   at 1440 and 390 px.
 - A contrast scan of every text node on all 53 routes at 1440 and 390 px finds
