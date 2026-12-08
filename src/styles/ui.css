@@ -238,15 +238,14 @@ figure { margin: 0; }
 .field.has-error .error { display: block; }
 .field.has-error .input, .field.has-error .select, .field.has-error .textarea { border-color: var(--clay); }
 .phone { display: flex; align-items: stretch; gap: 0.5rem; }
-.phone .select { width: auto; max-width: 150px; flex: none; }
+/* Wide enough to show "Australia +61" in full. On small phones the code sits above the number so neither is squeezed. */
+.phone .select { width: 10.25rem; max-width: none; flex: none; }
+@media (max-width: 440px) { .phone { flex-direction: column; } .phone .select { width: 100%; } }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
 .form-grid .full { grid-column: 1 / -1; }
 @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
 .form-fineprint { font-size: 0.8125rem; color: var(--ink-3); }
 .form-fineprint a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--ul); text-underline-offset: 3px; }
-p.demo-note { display: flex; gap: 0.8rem; align-items: flex-start; padding: 1rem 1.2rem; margin-bottom: 1.5rem; background: var(--band); border-radius: var(--r-m); font-size: 0.9375rem; line-height: 1.5; color: var(--ink-2); }
-.demo-note b { color: var(--ink); }
-.demo-note a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--ul); text-underline-offset: 3px; white-space: nowrap; }
 .form-success { display: none; padding: 2rem 0; }
 .form-success .tick { width: 48px; height: 48px; margin-bottom: 1.25rem; display: grid; place-items: center; border: 1px solid var(--sage); color: var(--sage); border-radius: 50%; }
 .form-success .tick .i { width: 22px; height: 22px; }

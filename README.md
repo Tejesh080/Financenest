@@ -159,6 +159,10 @@ used only by the helper scripts in `scripts/`.
   focus back to its button, the mobile drawer keeps focus inside and gives it
   back on Escape, the loan tabs answer to the arrow, Home and End keys, and the
   section rail links land each section below the header.
+- Forms: on the home, contact and self-employed pages (single file and static
+  export) an empty submit shows the field errors, and a valid entry shows the
+  thank-you panel with focus moved to it. The country code reads in full
+  ("Australia +61") at the 12 widths tried from 320 to 1440 px.
 - First screen: at the 14 sizes tried, from 320 x 568 to 2560 x 1300, the
   headline and the main button are visible without scrolling, and from 360 x 640
   up so are the second button and the phone number.
@@ -168,9 +172,10 @@ used only by the helper scripts in `scripts/`.
 
 ## Notes for production
 
-- Forms: connect `data-c="form"` submissions to the CRM endpoint the live site
-  uses, then remove the demonstration notice. Validation and the success state
-  are already in place.
+- Forms: nothing is sent yet. Connect `data-c="form"` submissions to the CRM
+  endpoint the live site uses, then reword the thank-you panel, which still says
+  the concept sent nothing. Validation and the success state are already in
+  place.
 - Rates: replace the snapshot in `rates.generated.js` with a live call to the
   rates service, rendered server-side so search engines can read it.
 - Search engines: the concept sets `noindex` on purpose. Remove it for a live

@@ -6,7 +6,7 @@ import { media } from '../lib/media.js';
 import { asset } from '../lib/assets.js';
 import { SITE, CALCULATORS } from '../content/site.js';
 import { TEAM } from '../content/team.generated.js';
-import { btn, sectionHead, accordion, reviewsSection, enquiryForm, toolCard, img, teamFaces, demoNote } from './ui.js';
+import { btn, sectionHead, accordion, reviewsSection, enquiryForm, toolCard, img, teamFaces } from './ui.js';
 import { calcMount } from './calc-ui.js';
 
 const calcByPath = (p) => CALCULATORS.find((c) => p && (p.endsWith(c.slug) || p.endsWith(c.slug + '/')));
@@ -328,8 +328,7 @@ function ebook(b, bg) {
           <p class="lead">${text}</p>
         </div>
         <div class="form-card reveal" style="--d:120ms">
-          <form class="form-body" data-c="form" novalidate aria-describedby="eb-demo">
-            <div id="eb-demo">${demoNote('guide form')}</div>
+          <form class="form-body" data-c="form" novalidate aria-describedby="eb-fine">
             <p class="h4 form-title">5 steps to doing your first home loan right.</p>
             <p class="muted small form-sub">Download our Ultimate First Home Buyers Guide.</p>
             <div class="form-grid">
@@ -339,7 +338,7 @@ function ebook(b, bg) {
               <div class="field full"><label for="eb-phone">Phone <span class="req">*</span></label><input class="input" id="eb-phone" name="phone" type="tel" required autocomplete="tel"><span class="error">Please enter a valid phone number.</span></div>
             </div>
             <div class="form-actions">
-              <p class="form-fineprint">By submitting this form I am accepting the <a href="${SITE.legal.terms}" target="_blank" rel="noopener">Terms and Conditions</a> and <a href="${href('/franchise-privacy-policy')}">Privacy Policy</a></p>
+              <p class="form-fineprint" id="eb-fine">By submitting this form I am accepting the <a href="${SITE.legal.terms}" target="_blank" rel="noopener">Terms and Conditions</a> and <a href="${href('/franchise-privacy-policy')}">Privacy Policy</a></p>
               <button class="btn btn-gold btn-lg" type="submit"><span>Download your guide</span>${icon('download')}</button>
             </div>
           </form>

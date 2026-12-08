@@ -272,10 +272,10 @@ text link for tertiary ones.
   `home.js`), with its stars, the reviewer's name and a link to all reviews on
   Google. The lender panel sits under it, on a white board so the logos keep
   their own colours. The other reviews stay on the About and Our team pages.
-- **Enquiry form:** a short notice above the fields says the concept form checks
-  entries but sends nothing, and gives the phone number and email to use
-  instead. Validation and the thank-you message still work. The label of the
-  field you are in turns coral-deep.
+- **Enquiry form:** the fields sit straight on the white card with no notice
+  above them. Validation runs on submit, and the thank-you panel says plainly
+  that the concept sent nothing (the question form also shows the phone number).
+  The label of the field you are in turns coral-deep.
 - **Footer:** a deep indigo card that rises over the page on a 36 px arch. The
   phone number is set large with the email under it; then the logo and the two
   offices (Ashford and Kyabram) share a row, and the five link columns take the

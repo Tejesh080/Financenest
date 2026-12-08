@@ -445,7 +445,6 @@ function form(f) {
     card.classList.add('is-sent');
     card.querySelector('.form-success')?.setAttribute('tabindex', '-1');
     card.querySelector('.form-success')?.focus();
-    toast('Demo only: this concept does not send form data.');
   });
 }
 

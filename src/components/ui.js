@@ -165,9 +165,6 @@ export function ctaBand() {
 // Enquiry form (demo: validates and confirms, sends nothing) ------------------
 let formCount = 0;
 
-/** Plain notice shown above every form so the demo behaviour is clear before anything is typed. */
-export const demoNote = (what = 'form') => html`<p class="demo-note" role="note"><span><b>Demonstration only.</b> This concept ${what} checks your entries but does not send them anywhere. To reach the team now, call <a href="${SITE.phone.tel}">${SITE.phone.display}</a> or email <a href="mailto:${SITE.email}">${SITE.email}</a>.</span></p>`;
-
 export function enquiryForm({ heading = 'Ask us a question', sub = "We're here to help", anchor = '', faces = [], bg = 'bg-paper', markWord = '' } = {}) {
   const id = `f${++formCount}`;
   const fld = (name, label, type = 'text', extra = '', full = false) => html`<div class="${cx('field', full && 'full')}">
@@ -189,8 +186,7 @@ export function enquiryForm({ heading = 'Ask us a question', sub = "We're here t
           </div>
         </div>
         <div class="form-card reveal" style="--d:120ms">
-          <form class="form-body" data-c="form" novalidate aria-describedby="${id}-demo ${id}-fine">
-            <div id="${id}-demo">${demoNote()}</div>
+          <form class="form-body" data-c="form" novalidate aria-describedby="${id}-fine">
             <div class="form-grid">
               ${fld('first', 'First name', 'text', 'autocomplete="given-name"')}
               ${fld('surname', 'Surname', 'text', 'autocomplete="family-name"')}
