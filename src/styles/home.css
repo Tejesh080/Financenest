@@ -12,7 +12,8 @@
 .hero-inner { display: grid; justify-items: center; }
 .hero-head { display: grid; justify-items: center; max-width: 100%; }
 .hero-head .eyebrow { margin-bottom: clamp(1rem, 0.7rem + 1vw, 1.5rem); }
-.hero-head .eyebrow .sep { color: var(--on-dark-3); }
+/* The divider is as light as the label. A thread can pass behind it, and the dimmer tone had no contrast to spare on the pill. */
+.hero-head .eyebrow .sep { color: var(--on-dark-2); }
 /* On the narrowest phones the label runs on as one line of text and wraps at a space, not as two columns. */
 @media (max-width: 359px) {
   .hero-head .eyebrow { display: block; line-height: 1.5; text-align: center; }
@@ -51,6 +52,16 @@
 .hero-card { overflow: hidden; border-radius: var(--r-xl); background: var(--dark); box-shadow: 0 30px 60px -34px rgba(8, 6, 40, 0.7); }
 .hero-card img { display: block; width: 100%; height: clamp(190px, 31vw, 380px); object-fit: cover; object-position: 51% 50%; filter: var(--grade); animation: settle 1600ms var(--ease) both; }
 @keyframes settle { from { transform: scale(1.05); } to { transform: none; } }
+/* Where the browser can tie an animation to scrolling, the photograph eases a little deeper into its card as it passes:
+   it grows by a tenth and slips down by less than the room that makes, so no edge ever shows. */
+@keyframes hero-drift { from { scale: 1; translate: 0 0; } to { scale: 1.1; translate: 0 4%; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* The card is what is watched: it clips its photograph, so the photograph itself never leaves its own little window. */
+    .hero-card { view-timeline: --hero-card block; }
+    .hero-card img { animation: settle 1600ms var(--ease) both, hero-drift linear both; animation-timeline: auto, --hero-card; animation-range: normal, cover; }
+  }
+}
 /* The first caption repeats the label above the headline, so it is read by screen readers and not drawn twice. */
 .hero-cap { justify-content: center; text-align: center; padding-top: 0.9rem; color: var(--on-dark-3); }
 .hero-cap span:first-child { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -63,6 +74,33 @@
   .on-dark .hero-ask:hover { --bg: var(--on-dark); --fg: var(--ink); --bd: var(--on-dark); text-decoration-thickness: 1px; }
   .hero .hero-phone { order: 0; }
 }
+
+/* ---------- Atmosphere: the two indigo bands of this page ----------
+   Quiet layers under the words, none of them above the content and none of them following the pointer. From the back:
+   1. The hero falls away a little darker towards its edges. The middle keeps the flat indigo the text contrast is measured on.
+   2. A fine grain sits over the indigo, so the dark reads as a surface and not as a flat fill. The grain is darker than the
+      indigo, never lighter, so it cannot take contrast away from the light text.
+   3. The strands: loose ribbons of fine lines that drift slowly, drawn on a canvas by strands() in behaviors.js. They stop
+      when the band is off screen, and with reduced motion they are one still drawing.
+   4. The calm: a soft-edged patch of the band's own colour between the strands and the words. Behind the text the lines
+      keep about a quarter of their strength, so they never compete with it. */
+.hero { background: radial-gradient(125% 78% at 50% 26%, var(--dark-2) 0 44%, #1F1B59 100%); }
+.trust { isolation: isolate; }
+.hero::before, .trust::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.2; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E") 0 0 / 200px 200px; }
+.strands { position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 2000ms ease 350ms; }
+.strands.is-on { opacity: 1; }
+@media print { .strands { display: none; } }
+/* The calm behind the hero text. Phones and tablets: a band the full width of the screen, because the words are too.
+   Wide screens: an oval around the centred block, which leaves the ribbons at full strength out to the sides.
+   rgba(38, 34, 106) is --dark-2 and rgba(26, 23, 71) is --dark: the patch has to be the colour it sits on. */
+.hero-inner, .trust > .container { position: relative; }
+.hero-inner::before, .trust > .container::before { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+.hero-inner::before { inset: -4.5rem 0 -6.5rem; background: linear-gradient(rgba(38, 34, 106, 0), rgba(38, 34, 106, 0.76) 4rem, rgba(38, 34, 106, 0.76) calc(100% - 6rem), rgba(38, 34, 106, 0)); }
+@media (min-width: 1100px) {
+  .hero-inner::before { inset: -8rem auto; left: 50%; width: 1180px; max-width: 100%; translate: -50% 0; background: radial-gradient(closest-side, rgba(38, 34, 106, 0.76) 0 64%, rgba(38, 34, 106, 0)); }
+}
+/* The quote band: held back across the whole text column, full strength only in the margins of a wide screen. */
+.trust > .container::before { inset: calc(var(--section-y) * -1.25) 0; background: linear-gradient(90deg, rgba(26, 23, 71, 0), rgba(26, 23, 71, 0.76) var(--gutter), rgba(26, 23, 71, 0.76) calc(100% - var(--gutter)), rgba(26, 23, 71, 0)); }
 
 /* The first section after the hero curls over its bottom edge. */
 .paths-sec { position: relative; z-index: 1; margin-top: calc(var(--r-xl) * -1); padding-top: calc(var(--section-y) * 0.6 + var(--r-xl) * 0.4); background: var(--paper); border-radius: var(--r-xl) var(--r-xl) 0 0; }
@@ -350,6 +388,20 @@
 /* Rows draw their underline from the left in the accent colour instead of switching a grey one on. */
 .pc-item h3 a > span, .pc-tools a > span, .lx-row > span { padding-bottom: 2px; margin-bottom: -2px; background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 2px no-repeat; transition: background-size 380ms var(--ease); }
 .pc-item h3 a:hover > span, .pc-tools a:hover > span, .lx-row:hover > span { background-size: 100% 2px; text-decoration: none; }
+/* The loan tiles arrive one after another as the index scrolls into view. */
+html:not(.no-js) .lx:not(.is-in) .lx-list > li { opacity: 0; translate: 0 12px; }
+.lx-list > li { transition: opacity 520ms var(--ease), translate 520ms var(--ease); transition-delay: calc(var(--i, 0) * 38ms + 60ms); }
+.lx-list > li:nth-child(2) { --i: 1; }
+.lx-list > li:nth-child(3) { --i: 2; }
+.lx-list > li:nth-child(4) { --i: 3; }
+.lx-list > li:nth-child(5) { --i: 4; }
+.lx-list > li:nth-child(6) { --i: 5; }
+.lx-list > li:nth-child(7) { --i: 6; }
+.lx-list > li:nth-child(n + 8) { --i: 7; }
+/* The balance line in the calculator draws itself from the left while the figures count up (miniCalc in behaviors.js
+   sets .is-waiting only while the card is about to arrive, so a page captured without scrolling still shows the chart). */
+.mc-chart svg { clip-path: inset(0); transition: clip-path 1300ms var(--ease); }
+.mini-calc.is-waiting .mc-chart svg { clip-path: inset(0 100% 0 0); transition: none; }
 /* The team photograph and the lender panel are drawn in from the top as they arrive. */
 html:not(.no-js) .about-grid .team-photo img, html:not(.no-js) .board img { clip-path: inset(0 0 100% 0); transition: clip-path 1000ms cubic-bezier(0.65, 0, 0.2, 1) 180ms; }
 html:not(.no-js) .about-grid.is-in .team-photo img, html:not(.no-js) .board.is-in img { clip-path: inset(0); }
@@ -357,6 +409,10 @@ html:not(.no-js) .about-grid.is-in .team-photo img, html:not(.no-js) .board.is-i
   .hero .display .ln-in, .pc-panel[data-on="true"] .pc-item, .pc-panel[data-on="true"] .pc-aside > *, .pc-panel[data-on="true"] .pc-q { animation: none; }
   html:not(.no-js) .about-grid .team-photo img, html:not(.no-js) .board img { clip-path: none; transition: none; }
   .step .n::after { transform: none; transition: none; }
+  html:not(.no-js) .lx:not(.is-in) .lx-list > li { opacity: 1; translate: none; }
+  .lx-list > li, .mc-chart svg { transition: none; }
+  .mini-calc.is-waiting .mc-chart svg { clip-path: inset(0); }
+  .strands { transition: none; }
 }
 
 /* ---------- Where you are: a column of dots at the right edge, wide screens with a pointer only ---------- */

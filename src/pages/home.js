@@ -33,7 +33,10 @@ function hero() {
   const lines = [words.slice(0, 2).join(' '), words.slice(2).join(' ')];
   // Words first, centred on indigo: label, headline, lead, the main action, then three quick starts that open the matching
   // loan tab further down. The photograph follows as a rounded card. The floating header sits over the top of the indigo.
+  // The canvas behind it all carries the strands (see strands() in behaviors.js). It is decoration, so it is hidden from
+  // assistive technology and stays empty without script.
   return html`<section class="hero on-dark" id="hero" aria-labelledby="hero-title">
+    <canvas class="strands" data-c="strands" data-set="hero" aria-hidden="true"></canvas>
     <div class="hero-inner container">
       <div class="hero-head">
         <p class="eyebrow fade-up">${SITE.local}<span class="sep" aria-hidden="true">/</span>${SITE.office.label}</p>
@@ -215,6 +218,7 @@ function trust() {
   const b = block('lenders');
   const r = REVIEWS.find((x) => x.name === QUOTE_BY);
   return html`<section class="section bg-ink on-dark trust" id="lenders" aria-labelledby="lenders-h">
+    <canvas class="strands" data-c="strands" data-set="band" aria-hidden="true"></canvas>
     <div class="container">
       ${r ? html`<div class="pull reveal">
         <p class="eyebrow">Client stories</p>

@@ -269,6 +269,7 @@ export function hydrate(root) {
   $$('[data-c="podcast"]', root).forEach(podcast);
   $$('[data-c="mini-calc"]', root).forEach(miniCalc);
   $$('[data-c="rail"]', root).forEach(homeRail);
+  $$('[data-c="strands"]', root).forEach(strands);
 }
 
 // ------------------------------------------------------------------ reveal on scroll
@@ -678,6 +679,171 @@ function podcast(el) {
   });
 }
 
+// ------------------------------------------------------------------ home page: strands
+// Loose ribbons of fine lines drift behind the two indigo bands of the home page. This is the one thing on the site that
+// keeps moving, so it is held on a short lead: slow, faint, stopped while its band is off screen or the tab is hidden, and
+// one still drawing with reduced motion. Without script the canvas stays empty.
+//
+// Each ribbon is a family of lines that share one long wave. A second, shorter wave is shifted a little from line to line,
+// which is what makes them cross like woven threads, and the family opens and gathers along its length.
+// Numbers are fractions of the band's height unless noted. `tiers` are [share of the ribbon's width, opacity] from the
+// middle of the ribbon outwards.
+//
+// Every line is a plain stroke exactly one device pixel wide in one flat colour: the cheapest thing a canvas can draw, on
+// any graphics stack. Nothing is masked or blended here. The stylesheet lays a soft patch of the band's own colour between
+// this canvas and the words (see "Atmosphere" in home.css), which is what holds the lines back behind the text.
+// `floor` draws everything below the middle of one element at a fraction of its strength (the caption under the hero
+// photograph, which the patch does not reach).
+const STRAND_SETS = {
+  hero: {
+    floor: { sel: '.hero-card', keep: 0.24 },
+    ribbons: [
+      { n: 22, rgb: '198, 211, 255', c: 0.37, tilt: -0.33, a1: 0.07, fan: 0.24, p: 0.0, tiers: [[0.3, 0.36], [0.65, 0.24], [1, 0.13]] },
+      { n: 14, rgb: '198, 211, 255', c: 0.365, tilt: 0.37, a1: 0.05, fan: 0.16, p: 2.1, tiers: [[0.45, 0.2], [1, 0.1]] },
+      { n: 3, rgb: '255, 130, 114', c: 0.38, tilt: -0.33, a1: 0.07, fan: 0.08, p: 0.0, tiers: [[1, 0.4]] },
+    ],
+  },
+  band: {
+    ribbons: [
+      { n: 20, rgb: '198, 211, 255', c: 0.5, tilt: 0.3, a1: 0.07, fan: 0.24, p: 1.2, tiers: [[0.3, 0.32], [0.65, 0.22], [1, 0.12]] },
+      { n: 3, rgb: '255, 130, 114', c: 0.51, tilt: 0.3, a1: 0.07, fan: 0.08, p: 1.2, tiers: [[1, 0.36]] },
+    ],
+  },
+};
+const STRAND_STILL_T = 14; // the moment shown when nothing may move
+
+function strands(cv) {
+  const host = cv.parentElement;
+  const ctx = cv.getContext && cv.getContext('2d');
+  const set = STRAND_SETS[cv.dataset.set];
+  if (!ctx || !set || !host) return;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const TAU = Math.PI * 2;
+  let W = 0;
+  let H = 0;
+  let dpr = 1;
+  let raf = 0;
+  let last = 0;
+  let t = STRAND_STILL_T;
+  let onScreen = false;
+  let sizing = 0;
+  let cut = 0; // where the floor starts, 0 for none
+  let seenAt = 0; // time of the previous animation frame
+  let slow = 0; // a running count of late frames
+  let spent = false; // true once this device has shown it cannot keep up
+  const born = performance.now();
+
+  const pass = (y0, y1, k) => {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, y0, W, y1 - y0);
+    ctx.clip();
+    // The waves are laid out on a field at least 1100 px wide and centred on the band, so a phone shows the middle of the
+    // same broad curves instead of a squeezed copy of them.
+    const VW = Math.max(W, 1100);
+    const x0 = (W - VW) / 2;
+    const step = 28;
+    // A line one device pixel wide is finer on a sharp screen, so it is given a little more strength there.
+    const lift = 1 + (dpr - 1) * 0.35;
+    for (const rb of set.ribbons) {
+      const fan = Math.min(Math.max(H * rb.fan, 70), 300);
+      const a1 = Math.min(H * rb.a1, 110);
+      for (let i = 0; i < rb.n; i++) {
+        const u = rb.n > 1 ? i / (rb.n - 1) : 0.5;
+        const off = Math.abs(u - 0.5) * 2; // 0 in the middle of the ribbon, 1 at its edges
+        const tier = rb.tiers.find(([share]) => off <= share + 1e-6) || rb.tiers[rb.tiers.length - 1];
+        let px = 0;
+        let py = 0;
+        ctx.beginPath();
+        for (let x = -step, n = 0; x <= W + step * 2; x += step, n++) {
+          const X = (x - x0) / VW;
+          // The ribbon opens and gathers along its length, never to less than half its width, so it does not knot.
+          const open = 0.5 + 0.25 * (1 + Math.sin(TAU * (X * 1.2 + t / 61) + rb.p * 1.7));
+          const y = H * (rb.c + rb.tilt * (X - 0.5))
+            + a1 * Math.sin(TAU * (X * 0.85 + t / 74) + rb.p)
+            + fan * (u - 0.5) * open
+            + fan * 0.3 * Math.sin(TAU * (X * 1.6 - t / 43) + rb.p * 2.3 + u * 3.6);
+          if (n === 0) ctx.moveTo(x, y);
+          else ctx.quadraticCurveTo(px, py, (px + x) / 2, (py + y) / 2);
+          px = x;
+          py = y;
+        }
+        ctx.strokeStyle = `rgba(${rb.rgb}, ${Math.min(tier[1] * lift * k, 1).toFixed(3)})`;
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  };
+
+  const draw = () => {
+    if (!W || !H) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineWidth = 1 / dpr;
+    if (cut) { pass(0, cut, 1); pass(cut, H, set.floor.keep); } else pass(0, H, 1);
+  };
+
+  const size = () => {
+    sizing = 0;
+    const r = host.getBoundingClientRect();
+    W = Math.round(r.width);
+    H = Math.round(r.height);
+    if (!W || !H) return;
+    // Crisp on a phone, and never more than about three million pixels to repaint on a large screen.
+    dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(3.2e6 / (W * H)));
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    const fl = set.floor && $(set.floor.sel, host);
+    const q = fl && fl.getBoundingClientRect();
+    cut = q && q.height ? Math.min(Math.max(Math.round((q.top + q.bottom) / 2 - r.top), 0), H) : 0;
+    draw();
+    cv.classList.add('is-on');
+  };
+  const resize = () => { if (!sizing) sizing = requestAnimationFrame(size); };
+
+  const tick = (now) => {
+    raf = 0;
+    if (!onScreen || document.hidden || still.matches) return;
+    // A device that cannot keep up is not made to try. If frames keep arriving late (under about twenty a second for a
+    // couple of seconds on end) the strands settle where they are and stay a still drawing for the rest of this visit.
+    // The first four seconds do not count: a page that is still loading is busy for reasons that pass.
+    const gap = now - seenAt;
+    seenAt = now;
+    if (now - born > 4000) slow = gap > 50 && gap < 1000 ? slow + 1 : Math.max(0, slow - 2);
+    if (slow > 45) { spent = true; return; }
+    const dt = now - last;
+    // About thirty frames a second is plenty for something this slow. A long gap (a stalled tab) moves it one small step.
+    if (dt >= 32) { t += Math.min(dt, 80) / 1000; last = now; draw(); }
+    raf = requestAnimationFrame(tick);
+  };
+  const start = () => {
+    if (raf || spent || !onScreen || document.hidden || still.matches) return;
+    last = performance.now();
+    seenAt = last;
+    raf = requestAnimationFrame(tick);
+  };
+
+  const seen = 'IntersectionObserver' in window ? new IntersectionObserver((es) => { onScreen = es[es.length - 1].isIntersecting; start(); }) : null;
+  if (seen) seen.observe(host); else onScreen = true;
+  const ro = 'ResizeObserver' in window ? new ResizeObserver(resize) : null;
+  if (ro) ro.observe(host); else window.addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', start);
+  const onStill = () => { if (still.matches) { t = STRAND_STILL_T; draw(); } else start(); };
+  if (still.addEventListener) still.addEventListener('change', onStill);
+  size();
+  start();
+  onCleanup(() => {
+    cancelAnimationFrame(raf);
+    cancelAnimationFrame(sizing);
+    raf = -1; // nothing restarts it after the page has gone
+    sizing = -1;
+    if (seen) seen.disconnect();
+    if (ro) ro.disconnect(); else window.removeEventListener('resize', resize);
+    document.removeEventListener('visibilitychange', start);
+    if (still.removeEventListener) still.removeEventListener('change', onStill);
+  });
+}
+
 // ------------------------------------------------------------------ eased number change (home mini calculator)
 function tween(el, to, fmt, dur = 900) {
   if (reduced()) { el.textContent = fmt(to); return; }
@@ -726,14 +892,15 @@ function miniCalc(el) {
     const ready = new IntersectionObserver((es) => {
       if (phase === 'counting' || touched) return;
       const near = es[es.length - 1].isIntersecting;
-      if (near && phase === 'idle') { live('off'); show(0); phase = 'zeroed'; }
-      else if (!near && phase === 'zeroed') { show(1); live('polite'); phase = 'idle'; }
+      if (near && phase === 'idle') { live('off'); show(0); el.classList.add('is-waiting'); phase = 'zeroed'; }
+      else if (!near && phase === 'zeroed') { show(1); live('polite'); el.classList.remove('is-waiting'); phase = 'idle'; }
     }, { rootMargin: '0px 0px 25% 0px' });
     const seen = new IntersectionObserver((es) => {
       if (!es.some((x) => x.isIntersecting)) return;
       seen.disconnect();
       ready.disconnect();
       phase = 'counting';
+      el.classList.remove('is-waiting'); // the balance line draws itself from the left while the figures count
       run();
     }, { threshold: 0.4 });
     ready.observe(el);
@@ -754,6 +921,7 @@ function miniCalc(el) {
     if (!t.dataset.key) return;
     const v = Number(t.value);
     touched = true;
+    el.classList.remove('is-waiting');
     fig.setAttribute('aria-live', 'polite');
     st[t.dataset.key] = v;
     t.style.setProperty('--p', `${((v - t.min) / (t.max - t.min)) * 100}%`);

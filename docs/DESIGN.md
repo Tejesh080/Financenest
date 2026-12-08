@@ -5,8 +5,9 @@ indigo for the header, hero and footer, one coral action colour, periwinkle
 pills on indigo and soft pastel tiles. Headings are set in Outfit, a heavy
 geometric face; running text stays in Instrument Sans. The brand gold lives in
 the logo and nowhere else. Buttons, chips and tabs are pills and every card and
-panel has rounded corners. Nothing spins, shimmers, loops or follows the
-pointer.
+panel has rounded corners. Nothing spins, shimmers or follows the pointer. One
+thing moves on its own: fine lines that drift slowly behind the two indigo
+bands of the home page.
 
 The same system runs across the home page, every service page, the
 calculators and the contact journey. Tokens live in `src/styles/tokens.css`
@@ -77,8 +78,11 @@ this site is still The Finance Nest's own.
    tile pieces, so sections differ in shape but not in voice.
 8. **Everything is readable at rest.** No marquees and no auto-advancing
    carousels. Reviews, articles and services are all on the page at once.
-9. **Motion happens once.** Things arrive as they scroll into view or answer a
-   click or a tap. Nothing loops, shimmers or follows the pointer.
+9. **Motion happens once, with one exception.** Things arrive as they scroll
+   into view or answer a click or a tap. Nothing shimmers, pulses or follows the
+   pointer. The exception is the strands on the home page: fine lines that
+   drift behind the hero and the quote band, slowly, behind the words, and never
+   anywhere a person is reading body text on cream.
 
 ## Colour
 
@@ -226,7 +230,8 @@ text link for tertiary ones.
 
 ## Components worth knowing
 
-- **Hero (home page):** words first, centred, on flat indigo. A label with the
+- **Hero (home page):** words first, centred, on indigo with the strands
+  drifting behind (see Motion). A label with the
   town and the office, the headline (its two lines rise out of their own masks,
   with a hand-drawn underline under "Trusted"), the live site's own lead, the
   main Get Started button, "Ask a question" and the phone number. Under them
@@ -301,8 +306,10 @@ text link for tertiary ones.
 ## Motion
 
 Motion happens once, as something scrolls into view or in answer to a click or a
-tap. Nothing loops, shimmers, pulses or follows the pointer, and only transform,
-opacity, clip-path and the individual `translate` property are animated.
+tap. Nothing shimmers, pulses or follows the pointer. One thing keeps moving,
+the strands, and it has its own rules below.
+
+### Arrivals (once)
 
 - Content fades up once as it enters the viewport; the route change shows a thin
   progress line.
@@ -312,22 +319,87 @@ opacity, clip-path and the individual `translate` property are animated.
 - The chooser's chosen tab fills with indigo as you pick it. The loans and tools
   in the new panel arrive one after another, the banner question wipes in, and
   the photograph crossfades once.
+- The loan tiles under the chooser arrive one after another, 38 ms apart, as
+  the index scrolls into view.
 - The four steps of how we work are joined by a thin coral line that draws
   itself from left to right.
 - The calculator on the home page counts its three results up once, the first
-  time it is mostly on screen. Touch a slider and the count stops at once and the
-  figures follow your hand. Its live region stays quiet during the count, so a
-  screen reader is not read a run of changing numbers.
+  time it is mostly on screen, and the balance line in its chart draws itself
+  from the left over the same 1.3 seconds. Touch a slider and the count stops at
+  once and the figures follow your hand. Its live region stays quiet during the
+  count, so a screen reader is not read a run of changing numbers. The figures
+  and the chart are only held back while the card is about to arrive, so a page
+  captured or printed without scrolling shows them in full.
 - On hover the title in a chooser row, a related tool chip or a loan tile gets
   a coral underline that draws in from the left. A tool tile lifts 3 px and its
   arrow turns coral. The team and board photographs reveal with a curtain wipe
   as they enter, and the tick on the form's thank-you message draws itself.
 - The drawer slides in; menus and accordions open with a short transition.
 
-With reduced motion set, or without script, all of this is off and the final
-state shows, so text is never hidden waiting for an animation. Photographs that
-are embedded in the single file are not lazy loaded and are decoded in idle time,
-so they are ready before they scroll into view.
+### Tied to scrolling
+
+- The hero photograph eases a little deeper into its card as it scrolls past:
+  it grows by up to a tenth and slips down by less than the room that makes, so
+  no edge ever shows. It is a CSS scroll-driven animation (`view-timeline` on
+  the card), so it costs no script and runs off the main thread. Browsers
+  without it show the photograph still.
+
+### The strands (the one thing that keeps moving)
+
+The two indigo bands of the home page, the hero and the quote and lender band,
+carry an atmosphere made of four layers. None of them sits above the content.
+
+1. **Depth.** The hero falls away slightly darker towards its edges
+   (`--dark-2` to #1F1B59). The middle, where the words are, keeps flat
+   `--dark-2`. The quote band stays flat `--dark`.
+2. **Grain.** A fine noise tile at 20% opacity, darker than the indigo and
+   never lighter, so it cannot take contrast from light text. It makes the dark
+   read as a surface and stops the gradient from banding.
+3. **Strands.** Loose ribbons of fine lines, periwinkle-white with three coral
+   threads, drawn on a `<canvas>` by `strands()` in `src/app/behaviors.js`. Each
+   ribbon is a family of lines sharing one long wave; a shorter wave is shifted
+   from line to line, which makes them cross like woven threads, and the family
+   opens and gathers along its length. A full cycle of the slowest wave takes
+   74 seconds. A line usually moves at well under 15 px a second, and at most
+   about 26 at the edge of a ribbon on the largest screens.
+4. **Calm.** A soft-edged patch of the band's own colour lies between the
+   strands and the words, at 76% opacity, so behind text the lines keep about a
+   quarter of their strength. On phones and tablets it is a band across the
+   whole hero text. From 1100 px it is an oval around the centred block, which
+   leaves the ribbons at full strength out to the sides. In the quote band it
+   covers the text column, so the ribbons only show at full strength in the
+   margins of a wide screen. Under the hero photograph the lines are drawn at
+   24% so the caption stays clear.
+
+Rules the strands keep:
+
+- **Cheap to draw.** Every line is a plain stroke one device pixel wide in a
+  flat colour. Nothing is masked or blended on the canvas; the calm is a static
+  CSS layer. The canvas repaints about 30 times a second and is capped near
+  3.2 million pixels.
+- **Only when seen.** The loop runs only while its band is on screen and the tab
+  is visible. Scroll past, switch tabs or leave the page and it stops.
+- **Never a burden.** If frames keep arriving late (under about twenty a second
+  for a couple of seconds, after the page has had four seconds to load) the
+  strands settle where they are and stay a still drawing for that visit.
+- **Reduced motion.** With reduced motion set, the strands are one still
+  drawing, the photograph does not drift, and the tiles and chart show at once.
+  Switching the setting mid-session takes effect at once.
+- **Without script** the canvas is empty and the bands are plain indigo with
+  the grain.
+- **Decoration only.** The canvas is `aria-hidden` and ignores the pointer.
+- **Do not copy it elsewhere.** It belongs to the indigo of the home page. It
+  must not go behind body text on cream, on forms, or on inner pages.
+
+To change how it looks, edit `STRAND_SETS` at the top of the strands block in
+`behaviors.js`: the number of lines, where a ribbon sits, its tilt, how far it
+opens (`fan`) and the opacity of its tiers. If the lines are made stronger, run
+the contrast check again (see the README), because the words sit over them.
+
+With reduced motion set, or without script, every arrival above is off and the
+final state shows, so text is never hidden waiting for an animation. Photographs
+that are embedded in the single file are not lazy loaded and are decoded in idle
+time, so they are ready before they scroll into view.
 
 ## Accessibility
 
@@ -350,4 +422,7 @@ so they are ready before they scroll into view.
   with a text name, the current one carries `aria-current="location"`, the name
   shows on keyboard focus as well as on hover, and the whole rail is removed
   (`display: none`) on phones, tablets and any touch device.
-- Reduced motion is respected throughout.
+- Reduced motion is respected throughout, including the strands, which become
+  a still drawing.
+- Text over the strands is measured on the rendered pixels while they move (see
+  the README). The calm layer is what keeps it clear.
