@@ -2,7 +2,7 @@
 
 A warm, round and friendly system for a mortgage broker. A cream page, deep
 indigo for the header, hero and footer, one coral action colour, periwinkle
-pills on indigo and soft pastel tiles. Headings are set in Outfit, a heavy
+pills on indigo and white tiles with a pastel icon chip. Headings are set in Outfit, a heavy
 geometric face; running text stays in Instrument Sans. The brand gold lives in
 the logo and nowhere else. Buttons, chips and tabs are pills and every card and
 panel has rounded corners. Nothing spins, shimmers or follows the pointer. One
@@ -12,8 +12,7 @@ bands of the home page.
 The same system runs across the home page, every service page, the
 calculators and the contact journey. Tokens live in `src/styles/tokens.css`
 and the page styles take their colours, radii and type sizes from them. A few
-translucent overlays (white chips on tinted tiles, a 6 per cent indigo ring
-around tiles, the soft coral glow under the main button on hover) are written
+translucent overlays (the white chips on the indigo "All" tiles, the soft coral glow under the main button on hover) are written
 inline.
 
 ## Where it came from
@@ -65,9 +64,10 @@ this site is still The Finance Nest's own.
 4. **Gold is the logo.** The logo is gold on transparent, so it only appears on
    indigo (the header pill and the footer). Gold is not used for text, buttons
    or icons.
-5. **Tiles are tinted, text is always ink.** Six pastel tints (sky, lime,
-   peach, lilac, butter, mint) cycle across neighbouring tiles. Every pastel
-   tile carries ink text on a pale ground, at 14:1 or better.
+5. **Tiles are white, colour lives in the icon.** Tiles are white cards with a
+   hairline and a soft shadow. Six pastel tints (sky, lime, peach, lilac,
+   butter, mint) cycle across the icon chips of neighbouring tiles, so a long
+   grid stays lively without turning into a patchwork. Text is always ink.
 6. **One image treatment.** Every photograph carries the same light grade
    (`--grade` in `tokens.css`: a touch more saturation and contrast) and the
    same 20 px radius, with no borders. The home hero photograph sits in a 36 px
@@ -104,7 +104,8 @@ this site is still The Finance Nest's own.
 | `--accent-on-dark` | #FF8272 | Coral words and marks on indigo (6.9:1 on `--dark`, 5.7:1 on the hero indigo) |
 | `--peri` / `--peri-soft` | #A9C8FF / #DCE7FF | Quiet pills on indigo (indigo text 10.5:1) |
 | `--wash` | #E8EEFF | One quiet full-width band (how we work) and the tab track |
-| `--tint-*` | sky #D8F0FF, lime #E4F8C6, peach #FFE2D3, lilac #E7E1FF, butter #FFEDB5, mint #D5F4E4 | Tile fills; each takes ink text at 14:1 or better |
+| `--tint-*` | sky #D8F0FF, lime #E4F8C6, peach #FFE2D3, lilac #E7E1FF, butter #FFEDB5, mint #D5F4E4 | Icon chips on tiles, the quick-link edge, the calculator aside in the loan chooser; each takes ink at 14:1 or better |
+| `--rest`, `--card-edge` | soft two-layer shadow; 7 per cent indigo hairline | White cards at rest: tiles, review cards, step discs |
 | `--dark` / `--dark-2` | #1A1747 / #26226A | Header bar, footer, results panel, quote band / hero |
 | `--on-dark` / `-2` / `-3` | #FAF8FF / #CFCBF2 / #AAA6D8 | Text on indigo (the last two: 10.7:1 and 7.3:1 on `--dark`, 8.9:1 and 6.0:1 on the hero indigo) |
 | `--sage` / `--clay` | #2F6B45 / #A8123F | Yes and no marks, form errors. Errors are raspberry so they never read as the coral accent |
@@ -162,9 +163,12 @@ Two families, both variable and embedded in the build.
 - **Section head:** a quiet label above a large title, with an optional side
   action or intro. `solo` removes the side column.
 - **Page hero:** breadcrumb, label, heading on the left; the page's own lead
-  and actions on the right; one photograph below when the page has one.
+  and actions on the right; one photograph below when the page has one. The
+  loan page banners come from the live site, where the heading sat over a pale
+  left half; here that half is blended into the cream (multiply), so the people
+  stay and no empty white box is left.
 - **Tiles for tools, rows for the rest:** calculators, tools, quick links and
-  the loan index are tinted tiles. Service hubs keep ruled rows with a
+  the loan index are white tiles. Service hubs keep ruled rows with a
   photograph, people are rows with a portrait, FAQs are rounded accordions, and
   where a card is the right shape (blog articles, team members) it is a
   photograph and text with no border.
@@ -195,8 +199,9 @@ keys take 8, list rows and small inputs 12, inputs and notes 14, photographs,
 cards and tiles 20, panels and the calculator 28, and the hero card, the arches
 and the footer edge 36. Buttons, chips, labels and tabs are pills.
 
-Lines are 1 px hairlines between rows and around inputs. Tiles have no outline
-but a 6 per cent indigo ring so their edge holds on a band. Shadow is kept for
+Lines are 1 px hairlines between rows and around inputs. White cards (tiles,
+review cards, step discs) carry a 7 per cent indigo hairline and a soft resting
+shadow (`--card-edge`, `--rest`) so they sit just above the cream. Stronger shadow is kept for
 things that float or lift: the header pill (`--lift`, a little stronger once the
 page has scrolled), menus, the search palette and the toast (`--pop`), the mobile
 action bar while it shows, the back-to-top button, a tool tile while it is
@@ -224,7 +229,7 @@ text link for tertiary ones.
   ring. It takes the paper colour on band sections, so it stays visible on
   both backgrounds.
 - Loan and calculator icons are one set of line icons in the page's ink colour,
-  sitting on a white chip inside the tile.
+  sitting on a pastel chip inside the white tile.
 - Decorative emoji that the live copy uses as heading and list markers are kept
   as text but muted to greyscale (`.emj`).
 
@@ -257,13 +262,14 @@ text link for tertiary ones.
   tiles are two to a row with the icon above the name, and one to a row below
   360 px. The live site's twelve loan descriptions stay on the page behind an
   "About each loan" disclosure.
-- **Tool tiles and quick links:** an icon chip, the name, one line of text and a
-  round indigo arrow that turns coral when the tile is lifted on hover. The
+- **Tool tiles and quick links:** white cards with a pastel icon chip, the name,
+  one line of text and a round indigo arrow (quick links carry their tint as a
+  thin left edge instead of a chip) that turns coral when the tile is lifted on hover. The
   calculators hub, the "more calculators" aside on each calculator page, the
   loan pages' related tools and the "working with a broker" links all use them.
   Two columns on a desktop, one below 860 px.
-- **How we work:** the four steps are pastel number discs (peach, butter, mint,
-  lime) joined by a thin coral line that draws itself once as the row arrives,
+- **How we work:** the four steps are white number discs joined by a thin coral
+  line that draws itself once as the row arrives,
   on a pale blue band.
 - **Calculators:** inputs on a white panel, results on a sticky indigo panel.
   Figures use tabular numerals. Option toggles stretch to fill the width of
@@ -271,7 +277,7 @@ text link for tertiary ones.
   state revenue office table on the stamp duty calculator stacks to one number
   per line below about 390 px, so nothing is clipped on small phones.
 - **Reviews:** a stationary multi-column wall showing the full text of every
-  review, with a link to the Google page. Nothing scrolls or rotates. The home
+  review, each on its own white card, with a link to the Google page. Nothing scrolls or rotates. The home
   page sets one review large, in full and unaltered, on an indigo band (the
   existing review from Patrick Strolz, chosen by one constant, `QUOTE_BY` in
   `home.js`), with its stars, the reviewer's name and a link to all reviews on

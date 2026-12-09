@@ -179,18 +179,18 @@
 }
 @media (max-width: 340px) { .pc-tab .tt { font-size: 0.85rem; } }
 
-/* Every loan by name, as pastel tiles, so each service stays one click from the home page */
+/* Every loan by name, as white tiles with a pastel icon chip, so each service stays one click from the home page */
 .lx { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem clamp(1.5rem, 3.5vw, 3.5rem); align-items: start; margin-top: clamp(2.5rem, 1.5rem + 3vw, 4.25rem); }
 .lx-head { padding-bottom: 0.85rem; }
 .lx-head h3 { font-size: 1.15rem; }
 .lx-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
 .lx-all-wide { grid-column: 1 / -1; }
-.lx-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "ico t go"; align-items: center; gap: 0.7rem; min-height: 64px; padding: 0.6rem 0.9rem 0.6rem 0.65rem; background: var(--tint, var(--tint-sky)); border-radius: var(--r-m); box-shadow: inset 0 0 0 1px rgba(21, 18, 58, 0.06); font-size: 1rem; font-weight: var(--w-head); letter-spacing: -0.01em; line-height: 1.25; color: var(--ink); transition: translate var(--t-med) var(--ease), box-shadow var(--t-med) var(--ease); }
-.lx-row .ico { grid-area: ico; display: grid; place-items: center; width: 42px; height: 42px; border-radius: var(--r-s); background: rgba(255, 255, 255, 0.72); }
+.lx-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "ico t go"; align-items: center; gap: 0.7rem; min-height: 64px; padding: 0.6rem 0.9rem 0.6rem 0.65rem; background: var(--white); border-radius: var(--r-m); box-shadow: var(--card-edge), var(--rest); font-size: 1rem; font-weight: var(--w-head); letter-spacing: -0.01em; line-height: 1.25; color: var(--ink); transition: translate var(--t-med) var(--ease), box-shadow var(--t-med) var(--ease); }
+.lx-row .ico { grid-area: ico; display: grid; place-items: center; width: 42px; height: 42px; border-radius: var(--r-s); background: var(--tint, var(--tint-sky)); }
 .lx-row .ico .i { width: 22px; height: 22px; }
 .lx-row .lx-t { grid-area: t; }
 .lx-row > .i { grid-area: go; width: 16px; height: 16px; color: var(--ink); transition: transform var(--t-fast) var(--ease); }
-.lx-row:hover { translate: 0 -2px; box-shadow: inset 0 0 0 1px rgba(21, 18, 58, 0.06), var(--lift); }
+.lx-row:hover { translate: 0 -2px; box-shadow: var(--card-edge), var(--lift); }
 .lx-row:hover > .i { transform: translateX(4px); }
 /* The link to the whole group is the one dark tile. */
 .lx-all .lx-row { background: var(--ink); color: var(--on-dark); box-shadow: none; }
@@ -246,12 +246,9 @@
 .steps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem 0; --sp: clamp(1rem, 2.2vw, 2.25rem); }
 .step { position: relative; padding: 0 var(--sp) 0 0; }
 .step + .step { padding-left: var(--sp); }
-/* A pastel disc with the step number, joined to the next one by a line that is drawn once as the row arrives. */
+/* A white disc with the step number, joined to the next one by a line that is drawn once as the row arrives. */
 .step .n { display: flex; align-items: center; gap: clamp(0.75rem, 1.4vw, 1.25rem); margin-bottom: clamp(1rem, 0.6rem + 1.2vw, 1.6rem); }
-.step .num { display: grid; place-items: center; flex: none; width: clamp(3.4rem, 2.8rem + 1.6vw, 4.25rem); aspect-ratio: 1; border-radius: 50%; background: var(--tint-peach); font-family: var(--font-display); font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.6rem); font-weight: var(--w-display); letter-spacing: -0.02em; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
-.step:nth-child(4n + 2) .num { background: var(--tint-butter); }
-.step:nth-child(4n + 3) .num { background: var(--tint-mint); }
-.step:nth-child(4n + 4) .num { background: var(--tint-lime); }
+.step .num { display: grid; place-items: center; flex: none; width: clamp(3.4rem, 2.8rem + 1.6vw, 4.25rem); aspect-ratio: 1; border-radius: 50%; background: var(--white); box-shadow: var(--card-edge), var(--rest); font-family: var(--font-display); font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.6rem); font-weight: var(--w-display); letter-spacing: -0.02em; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
 .step .n::after { content: ""; flex: 1 1 auto; height: 2px; margin-right: calc(-2 * var(--sp) + 0.85rem); border-radius: 2px; background: var(--accent); opacity: 0.5; transform: scaleX(0); transform-origin: 0 50%; transition: transform 900ms var(--ease) calc(var(--d, 0ms) * 2 + 300ms); }
 .step.is-in .n::after, .no-js .step .n::after { transform: none; }
 .step:last-child .n::after { display: none; }

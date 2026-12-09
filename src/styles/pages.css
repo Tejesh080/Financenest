@@ -5,9 +5,10 @@
 .stars { display: inline-flex; gap: 2px; color: var(--ink-2); }
 .stars .i { width: 16px; height: 16px; fill: currentColor; stroke: currentColor; stroke-width: 1; }
 
-/* ---------- Google reviews: a stationary, fully readable wall ---------- */
-.reviews-wall { column-count: 3; column-gap: clamp(1.75rem, 3.4vw, 3.5rem); }
-.review { break-inside: avoid; margin: 0 0 clamp(1.75rem, 2.6vw, 2.75rem); }
+/* ---------- Google reviews: a stationary, fully readable wall ----------
+   Each review sits on its own white card, so a wall of a dozen reads as a set of notes and not as one block of text. */
+.reviews-wall { column-count: 3; column-gap: clamp(0.9rem, 1.6vw, 1.4rem); }
+.review { break-inside: avoid; margin: 0 0 clamp(0.9rem, 1.6vw, 1.4rem); padding: clamp(1.2rem, 0.95rem + 0.8vw, 1.7rem); background: var(--white); border-radius: var(--r-m); box-shadow: var(--card-edge), var(--rest); }
 .review blockquote { margin: 0.85rem 0 1.1rem; font-size: 1rem; line-height: 1.62; color: var(--ink); }
 .review footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; font-size: 0.9375rem; }
 .review footer b { color: var(--ink); }
@@ -125,8 +126,9 @@
   .svc-row.no-photo .photo { display: none; }
 }
 
-/* Tools and quick links are soft tinted tiles: an icon chip, the name, a line of text and a round arrow.
-   The tint cycles through the pastel set so neighbours differ. Text is always ink on a pale ground. */
+/* Tools and quick links are white cards: an icon chip, the name, a line of text and a round arrow.
+   The colour lives in the icon chip only. Its tint cycles through the pastel set so neighbours differ,
+   which keeps a long grid lively without turning it into a patchwork. Text is always ink on white. */
 :is(.tools-grid, .tools-list, .quick-list, .lx-list) > :nth-child(6n + 1) { --tint: var(--tint-sky); }
 :is(.tools-grid, .tools-list, .quick-list, .lx-list) > :nth-child(6n + 2) { --tint: var(--tint-lime); }
 :is(.tools-grid, .tools-list, .quick-list, .lx-list) > :nth-child(6n + 3) { --tint: var(--tint-peach); }
@@ -135,24 +137,24 @@
 :is(.tools-grid, .tools-list, .quick-list, .lx-list) > :nth-child(6n + 6) { --tint: var(--tint-mint); }
 .tools-grid, .tools-list { display: grid; gap: clamp(0.7rem, 0.45rem + 0.9vw, 1.1rem); }
 .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.tool-card { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "ico t go" "ico d go"; column-gap: 1rem; row-gap: 0.3rem; align-items: center; padding: clamp(1rem, 0.75rem + 0.9vw, 1.35rem); background: var(--tint, var(--tint-sky)); border-radius: var(--r-m); box-shadow: inset 0 0 0 1px rgba(21, 18, 58, 0.06); transition: opacity 460ms var(--ease), transform 460ms var(--ease), translate var(--t-med) var(--ease), box-shadow var(--t-med) var(--ease); transition-delay: var(--d, 0ms), var(--d, 0ms), 0ms, 0ms; }
-.tool-card .ico { grid-area: ico; align-self: start; display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--r-s); background: rgba(255, 255, 255, 0.72); color: var(--ink); }
+.tool-card { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "ico t go" "ico d go"; column-gap: 1rem; row-gap: 0.3rem; align-items: center; padding: clamp(1rem, 0.75rem + 0.9vw, 1.35rem); background: var(--white); border-radius: var(--r-m); box-shadow: var(--card-edge), var(--rest); transition: opacity 460ms var(--ease), transform 460ms var(--ease), translate var(--t-med) var(--ease), box-shadow var(--t-med) var(--ease); transition-delay: var(--d, 0ms), var(--d, 0ms), 0ms, 0ms; }
+.tool-card .ico { grid-area: ico; align-self: start; display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--r-s); background: var(--tint, var(--tint-sky)); color: var(--ink); }
 .tool-card .ico .i { width: 24px; height: 24px; }
 .tool-card .t { grid-area: t; align-self: end; font-size: 1.125rem; font-weight: var(--w-head); letter-spacing: -0.012em; line-height: 1.25; color: var(--ink); }
 .tool-card .d { grid-area: d; align-self: start; max-width: 52ch; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-2); }
 .tool-card .go { grid-area: go; align-self: center; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: var(--paper); transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
 .tool-card .go span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .tool-card .go .i { width: 17px; height: 17px; transition: transform var(--t-fast) var(--ease); }
-.tool-card:hover { translate: 0 -3px; box-shadow: inset 0 0 0 1px rgba(21, 18, 58, 0.06), var(--lift); }
+.tool-card:hover { translate: 0 -3px; box-shadow: var(--card-edge), var(--lift); }
 .tool-card:hover .go { background: var(--accent); color: var(--ink); }
 .tool-card:hover .go .i { transform: translateX(2px); }
 .all-link { margin-top: 1.5rem; }
 @media (max-width: 860px) { .tools-grid { grid-template-columns: minmax(0, 1fr); } }
 
 .quick-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.6rem, 0.4rem + 0.8vw, 1rem); }
-.quick { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; padding: 0.9rem 1rem 0.9rem 1.35rem; background: var(--tint, var(--tint-sky)); border-radius: var(--r-m); box-shadow: inset 0 0 0 1px rgba(21, 18, 58, 0.06); font-size: 1.0625rem; font-weight: var(--w-head); color: var(--ink); transition: translate var(--t-med) var(--ease), box-shadow var(--t-med) var(--ease); }
+.quick { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; padding: 0.9rem 1rem 0.9rem 1.35rem; background: var(--white); border-radius: var(--r-m); box-shadow: inset 3px 0 0 var(--tint, var(--tint-sky)), var(--card-edge), var(--rest); font-size: 1.0625rem; font-weight: var(--w-head); color: var(--ink); transition: translate var(--t-med) var(--ease), box-shadow var(--t-med) var(--ease); }
 .quick .i { width: 34px; height: 34px; padding: 8px; flex: none; border-radius: 50%; background: var(--ink); color: var(--paper); transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); }
-.quick:hover { translate: 0 -3px; box-shadow: inset 0 0 0 1px rgba(21, 18, 58, 0.06), var(--lift); }
+.quick:hover { translate: 0 -3px; box-shadow: inset 3px 0 0 var(--tint, var(--tint-sky)), var(--card-edge), var(--lift); }
 .quick:hover .i { background: var(--accent); color: var(--ink); transform: translateX(2px); }
 @media (max-width: 860px) { .quick-list { grid-template-columns: minmax(0, 1fr); } }
 
@@ -254,6 +256,10 @@
 .banner-block h2 { max-width: 22ch; font-size: var(--fs-h1); letter-spacing: -0.035em; }
 .banner-block .lead { margin-top: 1.25rem; }
 .photo.wide { aspect-ratio: 21 / 9; }
+/* The loan page banners come from the live site, where the heading was laid over a pale left half. Here the heading
+   sits above, so that pale half is blended into the cream page: the people stay, the empty white box goes. */
+.hero-strip .photo { background: transparent; }
+.hero-strip .photo img { mix-blend-mode: multiply; }
 .ebook-title { margin: 1rem 0 1.25rem; }
 .form-title { margin: 0 0 0.25rem; font-size: 1.25rem; }
 .form-sub { margin: 0 0 1.5rem; }

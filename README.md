@@ -27,7 +27,7 @@ details, reviews, calculators and compliance information.
 | **Content** | Reproduced from the live site as captured on 1 December 2026. Nothing invented: no testimonials, figures, lender relationships or credentials were added |
 | **Calculators** | All 16 rebuilt natively with the same formulas and defaults as the live widgets |
 | **Search** | 283 blog articles and 42 FAQs, searchable |
-| **Look** | "Indigo and cream": a warm cream page, deep indigo for the header, hero and footer, one coral main button, periwinkle pills, pastel tiles, round shapes, Outfit headings and Instrument Sans running text |
+| **Look** | "Indigo and cream": a warm cream page, deep indigo for the header, hero and footer, one coral main button, periwinkle pills, white tiles with pastel icon chips, round shapes, Outfit headings and Instrument Sans running text |
 | **Motion** | Home page only: fine lines drift slowly behind the indigo bands, and content arrives once as it scrolls into view. Still with reduced motion |
 | **Accessibility** | axe-core (WCAG 2.0, 2.1 and 2.2 AA) reports no violations on all 54 pages at 1440 and 390 px |
 | **Offline** | Every image, font, style and script ships inside the build |
