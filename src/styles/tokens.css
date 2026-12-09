@@ -69,6 +69,7 @@
   --font: "Instrument Sans Variable", "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
   --font-display: "Outfit Variable", "Outfit", "Instrument Sans Variable", "Helvetica Neue", Arial, sans-serif;
   --font-sans: var(--font);
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; /* small labels only */
 
   --fs-display: clamp(2.6rem, 1.5rem + 4.6vw, 5.4rem);
   --fs-h1: clamp(2.3rem, 1.5rem + 3.2vw, 4.3rem);

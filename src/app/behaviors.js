@@ -254,6 +254,7 @@ function warmImages(root) {
 }
 
 export function hydrate(root) {
+  splitWords(root);
   reveal(root);
   warmImages(root);
   root.addEventListener('click', clicks);
@@ -285,6 +286,61 @@ export function reveal(root) {
     }), { rootMargin: '0px 0px 15% 0px', threshold: 0 });
   }
   els.forEach((e) => io.observe(e));
+}
+
+// ------------------------------------------------------------------ headings: words rise into place
+// Section headings and the heading of each inner page rise into place word by word, once, as they arrive. Each word
+// sits in its own small mask, so it slides up out of nothing instead of fading in. The heading keeps its full text as
+// its accessible name and the split copies are hidden from assistive technology, so a screen reader still reads one
+// phrase. A heading that holds a link or a control is left whole. With reduced motion, or without script, nothing is
+// split and the words simply show. The text itself never changes: only wrappers are added around each word.
+let splitIo = null;
+function splitWords(root) {
+  if (reduced() || !('IntersectionObserver' in window)) return;
+  const heads = $$('.page-hero h1, h2.h2', root)
+    .filter((h) => h.closest('#app-main') && !h.classList.contains('rise') && !h.querySelector('a, button, input, select, textarea'));
+  if (!heads.length) return;
+  if (!splitIo) {
+    splitIo = new IntersectionObserver((es) => es.forEach((en) => {
+      if (!en.isIntersecting && en.boundingClientRect.top >= 0) return;
+      const h = en.target;
+      splitIo.unobserve(h);
+      h.classList.add('is-in');
+      // Once the last word has landed the masks open, so nothing can trim a glyph afterwards.
+      const n = Number(h.style.getPropertyValue('--wn')) || 1;
+      setTimeout(() => h.classList.add('is-done'), n * 42 + 1100);
+    }), { rootMargin: '0px 0px -6% 0px', threshold: 0 });
+  }
+  heads.forEach((h) => {
+    const name = h.textContent.replace(/\s+/g, ' ').trim();
+    const texts = [];
+    const tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+    for (let t = tw.nextNode(); t; t = tw.nextNode()) texts.push(t);
+    let n = 0;
+    texts.forEach((t) => {
+      const frag = document.createDocumentFragment();
+      t.nodeValue.split(/(\s+)/).forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        const w = document.createElement('span');
+        w.className = 'w';
+        w.setAttribute('aria-hidden', 'true');
+        const inner = document.createElement('span');
+        inner.className = 'wi';
+        inner.style.setProperty('--wi', String(n++));
+        inner.textContent = part;
+        w.appendChild(inner);
+        frag.appendChild(w);
+      });
+      t.replaceWith(frag);
+    });
+    if (!n) return;
+    h.setAttribute('aria-label', name);
+    h.style.setProperty('--wn', String(n));
+    h.classList.add('rise');
+    splitIo.observe(h);
+  });
+  onCleanup(() => heads.forEach((h) => splitIo && splitIo.unobserve(h)));
 }
 
 // ------------------------------------------------------------------ delegated clicks

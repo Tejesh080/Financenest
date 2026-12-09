@@ -14,11 +14,17 @@
 .hero-head .eyebrow { margin-bottom: clamp(1rem, 0.7rem + 1vw, 1.5rem); }
 /* The divider is as light as the label. A thread can pass behind it, and the dimmer tone had no contrast to spare on the pill. */
 .hero-head .eyebrow .sep { color: var(--on-dark-2); }
+/* Each half of the label stays whole, so on the narrowest phones it breaks at the slash and nowhere else. */
+.hero-head .eyebrow .nw { white-space: nowrap; }
+.hero-cap span { text-wrap: balance; }
 /* On the narrowest phones the label runs on as one line of text and wraps at a space, not as two columns. */
 @media (max-width: 359px) {
   .hero-head .eyebrow { display: block; line-height: 1.5; text-align: center; }
   .hero-head .eyebrow .sep { margin-inline: 0.6em; }
-  .hero-head .eyebrow::before { display: inline-block; margin-right: 0.55em; vertical-align: 0.04em; }
+  .hero-head .eyebrow::before { display: none; }
+  /* The dot rides with the first half, and the slash is the one place the label may break. */
+  .hero-head .eyebrow .nw:first-child::before { content: ""; display: inline-block; width: 0.5em; height: 0.5em; margin-right: 0.55em; border-radius: 50%; background: var(--accent-on-dark); vertical-align: 0.04em; }
+  .hero-head .eyebrow .sep::after { content: "\200B"; }
 }
 .hero .display { color: var(--on-dark); font-size: clamp(2.3rem, 11.5vw, 3.7rem); line-height: 1.04; letter-spacing: -0.03em; }
 .hero .display .ln { display: block; overflow: hidden; padding: 0.06em 0.1em 0.16em; margin: -0.06em -0.1em -0.16em; }

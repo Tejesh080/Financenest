@@ -27,8 +27,8 @@ details, reviews, calculators and compliance information.
 | **Content** | Reproduced from the live site as captured on 1 December 2026. Nothing invented: no testimonials, figures, lender relationships or credentials were added |
 | **Calculators** | All 16 rebuilt natively with the same formulas and defaults as the live widgets |
 | **Search** | 283 blog articles and 42 FAQs, searchable |
-| **Look** | "Indigo and cream": a warm cream page, deep indigo for the header, hero and footer, one coral main button, periwinkle pills, white tiles with pastel icon chips, round shapes, Outfit headings and Instrument Sans running text |
-| **Motion** | Home page only: fine lines drift slowly behind the indigo bands, and content arrives once as it scrolls into view. Still with reduced motion |
+| **Look** | "Indigo and cream": a warm cream page, deep indigo for the header, hero and footer, one coral main button, periwinkle pills, white tiles with pastel icon chips, round shapes, Outfit headings, Instrument Sans running text and Geist Mono labels |
+| **Motion** | Subtle and once: headings rise word by word, pages cross-fade, content arrives as it scrolls into view. On the home page fine lines drift slowly behind the indigo bands. Still with reduced motion |
 | **Accessibility** | axe-core (WCAG 2.0, 2.1 and 2.2 AA) reports no violations on all 54 pages at 1440 and 390 px |
 | **Offline** | Every image, font, style and script ships inside the build |
 
@@ -131,12 +131,18 @@ The look takes patterns, not branding, from four lender and broker sites (see
   FAQs, articles and Instagram posts, enquiry form. Sections that are not part
   of the three starting points are short teasers that link to their full pages,
   and nothing was removed from the site.
-- Motion on the home page only: fine lines (the strands) drift slowly behind
-  the indigo hero and the indigo quote band, held back behind the words. The
-  hero photograph eases a little deeper into its card as it scrolls past, the
-  loan tiles arrive one after another, and the calculator's chart draws itself
-  while its figures count up. With reduced motion set all of it is still. The
-  rules are under Motion in `docs/DESIGN.md`.
+- Motion, subtle and once. Across the site, section and page headings rise
+  into place word by word and their coral underline then draws itself, pages
+  cross-fade into each other, loan page banners settle and drift gently as you
+  scroll, button arrows slip out and back in on hover, and FAQ answers settle
+  as they open. On the home page only, fine lines (the strands) drift slowly
+  behind the indigo hero and quote band, held back behind the words; the hero
+  photograph drifts as it scrolls past, the loan tiles arrive one after another
+  and the calculator's chart draws itself while its figures count up. Nothing
+  follows the pointer. With reduced motion set all of it is still. The rules
+  are under Motion in `docs/DESIGN.md`.
+- Small labels (section labels, breadcrumbs, captions, dates) are set in Geist
+  Mono, the one technical note in an otherwise friendly type system.
 - Every photograph carries one light grade (`--grade` in `src/styles/tokens.css`)
   and the same 20 px corner radius (36 px on the home hero card), so the hero,
   the chooser banners, the team photo and the article thumbnails read as one
@@ -195,9 +201,10 @@ npm run build
 ```
 
 Requires Node 18 or later. Output goes to `dist/`. The type is Outfit (headings,
-buttons, labels and figures) and Instrument Sans (running text, forms and
-tables), bundled from the `@fontsource-variable/outfit` and
-`@fontsource-variable/instrument-sans` packages; `sharp` is a dev dependency
+buttons and figures), Instrument Sans (running text, forms and tables) and Geist
+Mono (small labels), bundled from the `@fontsource-variable/outfit`,
+`@fontsource-variable/instrument-sans` and `@fontsource-variable/geist-mono`
+packages; `sharp` is a dev dependency
 used only by the helper scripts in `scripts/`.
 
 ## Branches
@@ -217,30 +224,34 @@ used only by the helper scripts in `scripts/`.
 - No horizontal overflow on any route at 320, 340, 360, 390, 414, 600, 768,
   1024, 1180, 1280 and 1440 px.
 - No text cut off by its container on any route at 320, 340, 350, 360, 390, 768
-  and 1440 px.
+  and 1440 px, with the word-by-word headings in place (their masks open for
+  good once the last word lands).
 - Text over the moving strands, measured on the rendered pixels. The page clock
-  was stepped through 84 seconds, more than one full cycle of the slowest wave,
-  at 9 viewport sizes from 320 to 1920 px. At each of 12 stops every pixel of
-  every word in the hero and the quote band was compared with what is really
-  behind it (indigo, grain and lines), and again at double pixel density (6
-  stops). Nothing fell under its limit. Lowest contrast found behind any pixel:
-  in the hero 8.23:1 for the white headline words and 3.79:1 for the coral word
-  (large text, 3:1 needed; half of its pixels are at 5.81:1 or better), 5.65:1
-  for the label and intro paragraph, 6.75:1 for the photo caption and 9.27:1
-  for the phone number and second button; in the quote band 10.81:1 for the
-  quote, 5.00:1 for the coral words in the heading and 5.40:1 for the small
-  print.
-- Motion on the home page, 30 checks. The strands draw about 30 times a second
+  was stepped through the strands' cycle at 9 viewport sizes from 320 to 1920
+  px, and at each stop every pixel of every word in the hero and the quote band
+  was compared with what is really behind it (indigo, grain and lines). When
+  the strands were added this ran at 12 stops, and again at double pixel
+  density; on this build, with the new label face, it ran again at 6 stops.
+  Nothing fell under its limit in any run. Lowest contrast found behind any
+  pixel on this build: in the hero 8.57:1 for the white headline words and
+  3.99:1 for the coral word (large text, 3:1 needed; half of its pixels are at
+  5.81:1 or better), 5.74:1 for the label and intro paragraph, 6.72:1 for the
+  photo caption and 9.53:1 for the phone number and second button; in the quote
+  band 11.60:1 for the quote, 5.69:1 for the coral words in the heading, 6.42:1
+  for the label and 5.49:1 for the small print.
+- Motion, 30 checks. The strands draw about 30 times a second
   while their band is on screen, and not at all while it is off screen, while
-  the tab is hidden, after leaving the home page, or with reduced motion (one
+  the tab is hidden, after leaving the home page through the page cross-fade, or with reduced motion (one
   still drawing; switching the setting mid-session takes effect at once). A
   device slowed 40 times stops trying and keeps a still drawing. The hero
   photograph covers its card at every scroll position while it drifts. The 15
   loan tiles and the calculator chart always end fully shown. The strands also
   draw on the static export. In a browser with no graphics card (software
-  rendering, the worst case) the main thread was busy 18.5% of the time with the
-  strands on screen at 1440 x 900 (1.9% of it script) and 15.6% on a 390 x 844
-  phone at triple density, against about 0% with the strands off screen.
+  rendering, the worst case) the main thread was busy about 20% of the time with
+  the strands on screen at 1440 x 900 (about 2% of it script) and 13 to 17% on a
+  390 x 844 phone at triple density, against about 0% with the strands off
+  screen. Every section heading on the home page splits, rises and opens its
+  masks; inner page headings do the same as the page opens.
 - axe-core (WCAG 2.0, 2.1 and 2.2 AA) reports no violations on all 54 pages
   at 1440 and 390 px.
 - A contrast scan of every text node on all 53 routes at 1440 and 390 px finds
@@ -248,8 +259,9 @@ used only by the helper scripts in `scripts/`.
   (2.54:1; disabled controls are exempt).
 - Keyboard walk of the home page: the skip link is the first stop and all 60
   tab stops have a focus ring. The Home Loans menu closes on Escape and hands
-  focus back to its button, the mobile drawer keeps focus inside and gives it
-  back on Escape, the loan tabs answer to the arrow, Home and End keys, and the
+  focus back to its button, the mobile drawer takes focus as it opens (12 out
+  of 12 tries; before this build it missed about 1 in 4 with reduced motion
+  on), keeps it inside and gives it back on Escape, the loan tabs answer to the arrow, Home and End keys, and the
   section rail links land each section below the header.
 - Forms: on the home, contact and self-employed pages (single file and static
   export) an empty submit shows the field errors, and a valid entry shows the

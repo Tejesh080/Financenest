@@ -55,6 +55,12 @@ b.gold, .gold { color: inherit; }
 .bg-accent .eyebrow { background: var(--field); }
 .on-dark .eyebrow, .bg-ink .eyebrow, .site-footer .eyebrow { background: rgba(255, 255, 255, 0.1); color: var(--on-dark-2); }
 .on-dark .eyebrow::before, .bg-ink .eyebrow::before, .site-footer .eyebrow::before { background: var(--accent-on-dark); }
+/* Small labels are set in Geist Mono: section labels and result kickers in open-tracked capitals, breadcrumbs, photo
+   captions, chart axes, dates and counters in its lower case. It is the one technical note in a friendly system, so it
+   stays at label sizes and never sets a sentence anyone has to read at length. */
+.eyebrow, .kicker, .crumbs, .figcap, .hero-cap, .mc-chart figcaption, .post .meta, .pc-tab .n { font-family: var(--font-mono); font-feature-settings: "zero" 0; }
+.eyebrow, .kicker { font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.075em; text-transform: uppercase; }
+.pc-tab .n { letter-spacing: 0.02em; }
 
 /* The accent word: set in a few headings only. Upright (the geometric face has no italic), in the accent colour, with a hand-drawn underline that is drawn once as the heading arrives. */
 :root { --mk-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8.6C27 3.4 53 9.9 85 6.3S147 3.7 197 7.7' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E"); }
@@ -129,9 +135,42 @@ h1[tabindex="-1"]:focus-visible { outline: none; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .page-enter { animation: pageIn 360ms var(--ease) both; }
 @keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
+/* Headings that rise word by word (splitWords in behaviors.js). Each word sits in a mask a little larger than its
+   glyphs, with the extra taken back by negative margins, so the line boxes and line breaks are exactly as before.
+   The masks open for good once the last word lands. The accent underline waits for the words, then draws itself. */
+.rise .w { display: inline-block; overflow: clip; padding: 0.1em 0.06em 0.18em; margin: -0.1em -0.06em -0.18em; }
+.rise .wi { display: inline-block; translate: 0 112%; transition: translate 820ms var(--ease) calc(var(--wi, 0) * 42ms + 40ms); }
+.rise.is-in .wi { translate: none; }
+.rise.is-done .w { overflow: visible; }
+.rise:not(.is-in) .mk::after { clip-path: inset(0 100% 0 0); }
+.rise.is-in .mk::after { transition-delay: calc(var(--wn, 4) * 42ms + 420ms); }
+
+/* Buttons: the arrow slips out of the button and back in from the other side, once per hover; a press settles the
+   button by a hair. Text links keep their small nudge. */
+@keyframes arrow-x { 0% { transform: none; } 42% { transform: translateX(130%); opacity: 0; } 43% { transform: translateX(-130%); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes arrow-xy { 0% { transform: none; } 42% { transform: translate(120%, -120%); opacity: 0; } 43% { transform: translate(-120%, 120%); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn:is(:hover, :focus-visible) :is(.i-arrow, .i-arrowRight) { transform: none; animation: arrow-x 560ms var(--ease) both; }
+  .btn:is(:hover, :focus-visible) :is(.i-arrowUpRight, .i-external) { transform: none; animation: arrow-xy 560ms var(--ease) both; }
+}
+
+/* Page changes cross-fade: the old page fades as the new one arrives, with no blank frame between. In the single file
+   this wraps the route change (main.js); on the static site it is the browser's own transition between documents.
+   The two halves run on one clock, so whatever is the same on both pages (the header, the footer) holds still. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 340ms; animation-timing-function: var(--ease); }
+}
+
+::selection { background: var(--accent-soft); color: var(--ink); }
+.on-dark ::selection, .bg-ink ::selection, .site-footer ::selection { background: rgba(255, 130, 114, 0.32); color: var(--on-dark); }
+html { scrollbar-color: rgba(21, 18, 58, 0.34) transparent; }
+
 @media (prefers-reduced-motion: reduce) {
   .reveal, .fade-up, .page-enter { opacity: 1; transform: none; animation: none; transition: none; }
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  /* Transitions are switched off outright (0s), not shortened: a tiny timed transition still waits for the next frame,
+     and every element that inherits a change (a menu being shown) would stay hidden for that frame. */
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
 
 #app-main { min-height: 60vh; }

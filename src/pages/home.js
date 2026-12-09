@@ -39,7 +39,7 @@ function hero() {
     <canvas class="strands" data-c="strands" data-set="hero" aria-hidden="true"></canvas>
     <div class="hero-inner container">
       <div class="hero-head">
-        <p class="eyebrow fade-up">${SITE.local}<span class="sep" aria-hidden="true">/</span>${SITE.office.label}</p>
+        <p class="eyebrow fade-up"><span class="nw">${SITE.local}</span><span class="sep" aria-hidden="true">/</span><span class="nw">${SITE.office.label}</span></p>
         <h1 class="display" id="hero-title"><span class="ln"><span class="ln-in" style="--d:90ms">${mark(lines[0], 'Trusted')}</span></span> <span class="ln"><span class="ln-in" style="--d:200ms">${lines[1]}</span></span></h1>
       </div>
       <div class="hero-side fade-up" style="--d:340ms">

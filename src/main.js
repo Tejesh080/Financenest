@@ -31,13 +31,18 @@ function setCurrentNav(route) {
 let currentPath = null;
 let ui = null;
 
+// A page change cross-fades where the browser supports view transitions and motion is welcome; elsewhere the new
+// page fades in on its own (.page-enter), as before.
+const canFade = () => typeof document.startViewTransition === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 function render({ path, anchor }, { first = false } = {}) {
   const route = resolve(path);
   const main = document.getElementById('app-main');
   const foot = document.getElementById('app-footer');
   const meta = route.meta() || {};
   const samePage = currentPath === route.path && !first;
-  if (!samePage) {
+  const fade = !samePage && !first && canFade();
+  const swap = () => {
     const progress = document.querySelector('.route-progress');
     progress?.classList.remove('run');
     void progress?.offsetWidth; // restart the animation
@@ -46,15 +51,28 @@ function render({ path, anchor }, { first = false } = {}) {
     main.innerHTML = String(route.render());
     foot.innerHTML = String(footer(meta.footnotes || []));
     main.classList.remove('page-enter');
-    void main.offsetWidth;
-    main.classList.add('page-enter');
+    if (!fade) {
+      void main.offsetWidth;
+      main.classList.add('page-enter');
+    }
     pageMeta(route, meta);
     setCurrentNav(route);
     hydrate(main);
     hydrate(foot);
     ui?.closeMenus();
     currentPath = route.path;
+    // The new page starts at the top, inside the transition, so the fade runs from where you were to where you land.
+    if (fade && !anchor) window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+  if (fade) {
+    document.startViewTransition(swap).updateCallbackDone.then(() => settle(main, anchor, samePage, first), () => settle(main, anchor, samePage, first));
+    return;
   }
+  if (!samePage) swap();
+  settle(main, anchor, samePage, first);
+}
+
+function settle(main, anchor, samePage, first) {
   requestAnimationFrame(() => {
     if (anchor && scrollToId(anchor, samePage)) return;
     if (!samePage) {

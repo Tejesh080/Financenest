@@ -258,8 +258,23 @@
 .photo.wide { aspect-ratio: 21 / 9; }
 /* The loan page banners come from the live site, where the heading was laid over a pale left half. Here the heading
    sits above, so that pale half is blended into the cream page: the people stay, the empty white box goes. */
-.hero-strip .photo { background: transparent; }
-.hero-strip .photo img { mix-blend-mode: multiply; }
+/* The frame is filled with the page's own cream, so the blend has the same colour behind it whether or not the banner
+   is still fading in (an element that is animating is blended on its own, against its frame). */
+.hero-strip .photo { background: var(--paper); }
+.hero-strip .photo img { mix-blend-mode: multiply; animation: settle 1500ms var(--ease) 120ms both; }
+/* Where the browser can tie an animation to scrolling, the banner eases a little deeper into its frame as the page
+   moves past it, as the photograph on the home page does. It grows by less than the room the frame gives it. */
+@keyframes strip-drift { from { scale: 1; translate: 0 0; } to { scale: 1.08; translate: 0 3%; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-strip .photo { view-timeline: --strip block; }
+    .hero-strip .photo img { animation: settle 1500ms var(--ease) 120ms both, strip-drift linear both; animation-timeline: auto, --strip; animation-range: normal, cover; }
+  }
+}
+.no-js .hero-strip .photo img { animation: none; }
+/* Icon chips lean in a touch when their tile is pointed at. */
+:is(.tool-card, .lx-row) .ico { transition: scale var(--t-med) var(--ease), rotate var(--t-med) var(--ease); }
+@media (hover: hover) { :is(.tool-card, .lx-row):hover .ico { scale: 1.07; rotate: -4deg; } }
 .ebook-title { margin: 1rem 0 1.25rem; }
 .form-title { margin: 0 0 0.25rem; font-size: 1.25rem; }
 .form-sub { margin: 0 0 1.5rem; }
@@ -271,7 +286,7 @@
 .post .thumb.is-mark { display: grid; place-items: center; }
 .post .thumb .mark { width: 22%; height: auto; object-fit: contain; opacity: 0.85; }
 .post h3 { font-size: 1.15rem; font-weight: 500; line-height: 1.28; letter-spacing: -0.016em; text-wrap: balance; }
-.post .meta { display: flex; align-items: center; justify-content: space-between; align-self: end; gap: 0.75rem; font-size: 0.8125rem; color: var(--ink-3); }
+.post .meta { display: flex; align-items: center; justify-content: space-between; align-self: end; gap: 0.75rem; font-size: 0.75rem; color: var(--ink-3); }
 .post .meta .i { width: 15px; height: 15px; color: var(--ink); }
 .post:hover h3 { text-decoration: underline; text-decoration-color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 5px; }
 @media (max-width: 960px) { .post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

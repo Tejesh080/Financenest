@@ -3,7 +3,8 @@
 A warm, round and friendly system for a mortgage broker. A cream page, deep
 indigo for the header, hero and footer, one coral action colour, periwinkle
 pills on indigo and white tiles with a pastel icon chip. Headings are set in Outfit, a heavy
-geometric face; running text stays in Instrument Sans. The brand gold lives in
+geometric face; running text stays in Instrument Sans; small labels are set in
+Geist Mono. The brand gold lives in
 the logo and nowhere else. Buttons, chips and tabs are pills and every card and
 panel has rounded corners. Nothing spins, shimmers or follows the pointer. One
 thing moves on its own: fine lines that drift slowly behind the two indigo
@@ -124,25 +125,31 @@ colour and needs the same change.
 
 ## Type
 
-Two families, both variable and embedded in the build.
+Three families, all variable and embedded in the build.
 
 - **Outfit** (latin, weights 100 to 900, no italic) for h1 to h6, buttons,
   labels, tabs and figures. It is round, geometric and heavy at display sizes.
 - **Instrument Sans** for running text, form fields and tables.
+- **Geist Mono** (latin, 23 KB) for small labels only: section labels and result
+  kickers in capitals with 0.075em tracking, and breadcrumbs, photo captions,
+  chart axes, blog dates and the chooser's tab numbers in lower case. It is the
+  one technical note in a friendly system, so it never sets a sentence anyone
+  has to read at length.
 - Weights: 400 running text (`--w-text`), 500 labels and links (`--w-ui`), 560
   bold inside a sentence (`--w-strong`), 600 for h3 to h6, buttons and tabs
   (`--w-head`), 650 for h1, h2 and large figures (`--w-display`).
 - Tracking is tight on headings: about -0.035em at display size, -0.03em on
   h1, -0.028em on h2, -0.018em on h3. Line breaks use `text-wrap: balance` and
   a `ch` based maximum width, so a heading breaks where the sentence does.
-- Labels (`.eyebrow`) are small (0.8125 rem), sentence case, set as a pill:
+- Labels (`.eyebrow`) are small (0.6875 rem Geist Mono in capitals; the hero's
+  two-part label keeps each half whole and breaks only at its slash), set as a pill:
   `--accent-deep` on `--accent-soft` with a small coral dot (white at 10 per
   cent with a lighter coral dot on indigo). They sit above the heading and name
   the job of the section.
 - **Accent word (`.mk`):** one word or phrase of a heading in `--accent-deep`,
   upright (Outfit has no italic), with a hand-drawn coral underline that draws
-  itself once as the heading scrolls into view. In the hero it draws after the
-  two headline lines have risen. `mark(text, phrase)` in
+  itself once as the heading scrolls into view, after the heading's words have
+  risen. In the hero it draws after the two headline lines have risen. `mark(text, phrase)` in
   `src/components/ui.js` applies it to words that are already there, so the
   text itself is never changed.
 - Figures (live calculator results, step numbers, prices and rates) use
@@ -319,6 +326,26 @@ the strands, and it has its own rules below.
 
 - Content fades up once as it enters the viewport; the route change shows a thin
   progress line.
+- **Headings rise word by word.** Every section heading (`h2.h2`) and the heading
+  of every inner page rise into place one word after another, 42 ms apart, each
+  word sliding up out of its own small mask, once, as the heading arrives
+  (`splitWords` in `behaviors.js`). The masks are a touch larger than the glyphs
+  and their extra is taken back by negative margins, so line boxes and line
+  breaks are exactly as before; they open for good once the last word lands.
+  The heading keeps its full text as its accessible name and the word copies
+  are hidden from assistive technology, so a screen reader reads one phrase. A
+  heading that holds a link or a control is left whole. With reduced motion or
+  without script nothing is split.
+- **Page changes cross-fade.** The old page fades as the new one arrives, with no
+  blank frame between (view transitions: `document.startViewTransition` around
+  the route change in the single file, the browser's own transition between
+  documents on the static site). Both halves run on one 340 ms clock, so what is
+  the same on both pages, the header and footer, holds still. Browsers without
+  view transitions fade the new page in as before.
+- **Loan page banners** settle once from a slight zoom as the page opens, then
+  ease deeper into their frame as the page scrolls past (as the home hero does).
+- **Buttons:** on hover or keyboard focus the arrow slips out of the button and
+  back in from the other side, once; a press settles the button to 97.5 per cent.
 - The home headline's two lines rise out of their own masks, one after the
   other, and the underline under "Trusted" then draws itself. The hero
   photograph settles once from a slight zoom.
@@ -340,7 +367,11 @@ the strands, and it has its own rules below.
   a coral underline that draws in from the left. A tool tile lifts 3 px and its
   arrow turns coral. The team and board photographs reveal with a curtain wipe
   as they enter, and the tick on the form's thank-you message draws itself.
-- The drawer slides in; menus and accordions open with a short transition.
+- The drawer slides in; menus and accordions open with a short transition, and
+  an accordion's answer settles into place a beat after its panel starts to grow.
+- The icon chip on a tile leans in (7 per cent larger, turned 4 degrees) when
+  the tile is pointed at.
+- Selected text takes the coral wash; the page scrollbar is a quiet indigo.
 
 ### Tied to scrolling
 
@@ -421,6 +452,8 @@ time, so they are ready before they scroll into view.
 - Keyboard: skip link first, a visible 2 px focus ring on every stop (light on
   indigo surfaces), menus and the drawer open and close with the keyboard and
   return focus to their trigger, the drawer keeps focus inside while open. The
+  drawer is shown at once when it opens (no transition on its visibility), so
+  focus always lands inside it, even on a slow device. The
   home page chooser is one tab stop and moves between tabs with the arrow keys,
   Home and End. The quick start pills in the hero open the matching tab before
   the page scrolls to it.
@@ -429,6 +462,9 @@ time, so they are ready before they scroll into view.
   shows on keyboard focus as well as on hover, and the whole rail is removed
   (`display: none`) on phones, tablets and any touch device.
 - Reduced motion is respected throughout, including the strands, which become
-  a still drawing.
+  a still drawing, and the word-by-word headings, which are never split.
+  Transitions are switched off outright (0 s) rather than shortened: a very
+  short transition still waits a frame, and anything shown by its parent (a
+  menu) stayed hidden for that frame, which could stop focus moving into it.
 - Text over the strands is measured on the rendered pixels while they move (see
   the README). The calm layer is what keeps it clear.

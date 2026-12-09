@@ -19,6 +19,8 @@ const FONTS = [
   { family: 'Instrument Sans Variable', style: 'italic', weight: '400 700', stretch: '75% 100%', file: path.join(FONT_DIR, 'instrument-sans/files/instrument-sans-latin-standard-italic.woff2') },
   // Outfit carries headings, buttons, labels and figures. It has a weight axis only, so no stretch range.
   { family: 'Outfit Variable', style: 'normal', weight: '100 900', file: path.join(FONT_DIR, 'outfit/files/outfit-latin-wght-normal.woff2') },
+  // Geist Mono sets the small labels only: section labels, breadcrumbs, captions and counters. Latin only, 23 KB.
+  { family: 'Geist Mono Variable', style: 'normal', weight: '100 900', file: path.join(FONT_DIR, 'geist-mono/files/geist-mono-latin-wght-normal.woff2') },
 ];
 const CSS_FILES = ['tokens.css', 'base.css', 'ui.css', 'pages.css', 'inner.css', 'calculators.css', 'home.css'];
 const MIME = { '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg' };
