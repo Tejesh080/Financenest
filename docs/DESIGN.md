@@ -341,7 +341,9 @@ the strands, and it has its own rules below.
   the route change in the single file, the browser's own transition between
   documents on the static site). Both halves run on one 340 ms clock, so what is
   the same on both pages, the header and footer, holds still. Browsers without
-  view transitions fade the new page in as before.
+  view transitions fade the new page in as before. Either way the new page
+  starts at the top at once; it never scrolls up from where the old page was
+  left.
 - **Loan page banners** settle once from a slight zoom as the page opens, then
   ease deeper into their frame as the page scrolls past (as the home hero does).
 - **Buttons:** on hover or keyboard focus the arrow slips out of the button and

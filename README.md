@@ -1,7 +1,16 @@
 # The Finance Nest: website redesign concept
 
 <p align="center">
-  <img src="docs/media/home-motion.gif" width="820" alt="The redesigned home page loading: the headline rises line by line while fine lines drift slowly behind the indigo hero">
+  <a href="https://finance-nest-concept.vercel.app"><img src="docs/media/preview.gif" width="760" alt="The redesigned home page loading: the headline rises line by line while fine lines drift slowly behind the indigo hero"></a>
+</p>
+
+<h3 align="center"><a href="https://finance-nest-concept.vercel.app">Open the live concept</a></h3>
+
+<p align="center">
+  <a href="https://finance-nest-concept.vercel.app">finance-nest-concept.vercel.app</a> ·
+  <a href="docs/media/walkthrough.mp4">41 second walkthrough (MP4)</a> ·
+  <a href="docs/DESIGN.md">Design system</a> ·
+  <a href="docs/AUDIT.md">Audit of the live site</a>
 </p>
 
 A complete redesign of [financenest.au](https://www.financenest.au), an Adelaide
@@ -14,41 +23,42 @@ details, reviews, calculators and compliance information.
 > show a thank-you panel, which says that nothing was sent. Search engines are
 > told not to index it.
 
-**Quick links:** [26 second clip of the home page (MP4, 3.7 MB)](docs/media/finance-nest-home-motion-desktop.mp4) ·
-[Design system](docs/DESIGN.md) ·
-[Audit of the live site](docs/AUDIT.md) ·
-[Checks run on this build](#checks-run-on-this-build)
-
 ## At a glance
 
 | | |
 | --- | --- |
+| **Live preview** | [finance-nest-concept.vercel.app](https://finance-nest-concept.vercel.app), served by Vercel straight from this repository and redeployed on every push to `main` |
 | **Pages** | 53 routes and a 404 page: home, 13 loan pages, 16 calculators, Compare Rates, team and six broker profiles, podcast, blog, FAQs, contact and the policy pages |
 | **Content** | Reproduced from the live site as captured on 1 December 2026. Nothing invented: no testimonials, figures, lender relationships or credentials were added |
 | **Calculators** | All 16 rebuilt natively with the same formulas and defaults as the live widgets |
 | **Search** | 283 blog articles and 42 FAQs, searchable |
 | **Look** | "Indigo and cream": a warm cream page, deep indigo for the header, hero and footer, one coral main button, periwinkle pills, white tiles with pastel icon chips, round shapes, Outfit headings, Instrument Sans running text and Geist Mono labels |
-| **Motion** | Subtle and once: headings rise word by word, pages cross-fade, content arrives as it scrolls into view. On the home page fine lines drift slowly behind the indigo bands. Still with reduced motion |
+| **Motion** | Subtle and once: headings rise word by word, pages cross-fade, content arrives as it scrolls into view. On the home page fine lines drift slowly behind the indigo bands. Everything is still with reduced motion |
 | **Accessibility** | axe-core (WCAG 2.0, 2.1 and 2.2 AA) reports no violations on all 54 pages at 1440 and 390 px |
 | **Offline** | Every image, font, style and script ships inside the build |
 
 ## See it
 
+- **Live.** Open [finance-nest-concept.vercel.app](https://finance-nest-concept.vercel.app) on any phone or
+  computer and tap through all 53 pages. It is the static export in
+  `dist/site/`, served by Vercel from this repository, so every push to `main`
+  redeploys it. Search engines are told not to index it, by a `noindex` tag on
+  every page and an `X-Robots-Tag` header (`vercel.json`).
 - **One file.** Download [`dist/the-finance-nest-redesign.html`](dist/the-finance-nest-redesign.html)
   and open it in any modern browser. Fonts, logo, photographs, styles and
   scripts are inside the file, so it works offline and is the easiest way to
-  present the concept.
-- **As a website.** `dist/site/` is a pre-rendered static export with one real
-  HTML page per route. Serve the folder with any static server, for example
-  `npx serve dist/site`.
-- **As a clip.** [`docs/media/finance-nest-home-motion-desktop.mp4`](docs/media/finance-nest-home-motion-desktop.mp4)
-  walks down the home page: the hero, the loan chooser, the calculator and the
-  quote band.
+  present the concept without a connection.
+- **On your own machine.** Serve the static export with any static server, for
+  example `npx serve dist/site`.
+- **As a clip.** [`docs/media/walkthrough.mp4`](docs/media/walkthrough.mp4)
+  walks through the home page (hero, loan chooser and tiles, how we work, the
+  calculator, the quote band), then changes page to First Home Loans and opens
+  an FAQ.
 
 ## Screens
 
 <p align="center">
-  <img src="docs/media/home-hero-strands-desktop.png" width="900" alt="Home page hero on a desktop: the headline Your Trusted Finance Partners on indigo, with fine woven lines to either side and the Adelaide riverbank photograph below">
+  <img src="docs/media/hero-desktop.jpg" width="900" alt="Home page hero on a desktop: the headline Your Trusted Finance Partners on indigo, with fine woven lines to either side and the Adelaide riverbank photograph below">
 </p>
 
 <p align="center">
@@ -57,13 +67,41 @@ details, reviews, calculators and compliance information.
 
 | | |
 | :---: | :---: |
-| <img src="docs/media/home-loans.jpg" width="430" alt="Home page loan chooser with Buying, Refinancing and Investing tabs"><br>Home: the loan chooser | <img src="docs/media/home-how-we-work.jpg" width="430" alt="Home page section showing the four steps of how the brokers work"><br>Home: how we work |
-| <img src="docs/media/home-calculator.jpg" width="430" alt="Home page repayment calculator with three sliders and the result on an indigo panel"><br>Home: the repayment calculator | <img src="docs/media/home-quote-band.jpg" width="430" alt="Home page indigo band with a client quote and the lender panel"><br>Home: client quote and lenders |
-| <img src="docs/media/page-first-home-loans.jpg" width="430" alt="First Home Loans service page"><br>A loan page: First Home Loans | <img src="docs/media/page-repayment-calculator.jpg" width="430" alt="Loan repayment calculator page with inputs beside the results panel"><br>A calculator: loan repayments |
+| <img src="docs/media/home-loans.jpg" width="430" alt="Home page loan chooser with Buying, Refinancing and Investing tabs"><br>Home: the loan chooser | <img src="docs/media/home-loan-tiles.jpg" width="430" alt="Every loan by name as white tiles with pastel icon chips"><br>Home: every loan, one tap away |
+| <img src="docs/media/home-how-we-work.jpg" width="430" alt="The four steps of how the brokers work on white number discs joined by a coral line"><br>Home: how we work | <img src="docs/media/home-calculator.jpg" width="430" alt="Repayment calculator with three sliders and the result on an indigo panel"><br>Home: the repayment calculator |
+| <img src="docs/media/home-quote-band.jpg" width="430" alt="Indigo band with a client quote and the lender panel"><br>Home: client quote and lenders | <img src="docs/media/page-first-home-loans.jpg" width="430" alt="First Home Loans page: label, heading, lead and the banner photograph blended into the cream page"><br>A loan page: First Home Loans |
+| <img src="docs/media/page-reviews.jpg" width="430" alt="Google reviews, each on its own white card"><br>Google reviews | <img src="docs/media/page-repayment-calculator.jpg" width="430" alt="Loan repayment calculator page with inputs beside the results panel"><br>A calculator: loan repayments |
 | <img src="docs/media/page-compare-rates.jpg" width="430" alt="Compare home loan rates page with filters above the results"><br>Compare Rates | <img src="docs/media/page-our-team.jpg" width="430" alt="Our team page with the group photograph of the brokers"><br>Our team |
 
 All of these are captures of this build. The words and pictures in them are the
 live site's own; where each picture came from is listed under [Images](#images).
+
+## Latest refinements
+
+The last two rounds were polish: calmer surfaces, a label typeface and subtle
+motion. Nothing in the content changed. Before is the previous build, after is
+this one.
+
+<p align="center"><img src="docs/media/before-after-1.jpg" width="900" alt="Loan tiles before, in five pastel colours, and after, as white cards with pastel icon chips"></p>
+
+**Tiles.** Every tile is a white card with a soft shadow. The pastel colour now
+lives only in the icon chip, so a grid of fifteen reads as one calm set.
+
+<p align="center"><img src="docs/media/before-after-2.jpg" width="900" alt="First Home Loans page before, with an empty white box beside the photograph, and after, with the photograph blended into the cream page and labels in a monospaced face"></p>
+
+**Loan page tops.** The banners come from the live site, where the heading sat
+over their pale left half. That half now blends into the cream page, so the
+empty white box is gone. Labels, breadcrumbs and captions are set in Geist Mono.
+
+<p align="center"><img src="docs/media/before-after-3.jpg" width="900" alt="Google reviews before, as one block of text, and after, each on its own white card"></p>
+
+**Reviews.** Each Google review sits on its own white card, so a wall of a dozen
+reads as separate notes.
+
+**Motion** (see the walkthrough): section and page headings rise into place word
+by word and their coral underline then draws itself, pages cross-fade into each
+other, loan page banners settle and drift gently as you scroll, button arrows
+slip out and back in on hover, and FAQ answers settle as they open.
 
 ## What is in the package
 
@@ -74,7 +112,8 @@ live site's own; where each picture came from is listed under [Images](#images).
 | `src/` | Source code (see structure below). |
 | `docs/AUDIT.md` | Findings from the analysis of the live site. |
 | `docs/DESIGN.md` | Design system: where the look came from, principles, colour, type, layout, components, motion, accessibility. |
-| `docs/media/` | The screenshots and the clip shown on this page. They are not part of the build. |
+| `docs/media/` | The preview, walkthrough clip, screenshots and before-and-after images shown on this page. They are not part of the build. |
+| `vercel.json` | Hosting settings for the live preview: serve `dist/site/` as it is (no build step) and send a `noindex` header with every page. |
 
 Every image ships inside the build, so the concept works offline and in previews
 that block outside sites. A dismissible notice at the top of every page says it
@@ -207,15 +246,6 @@ Mono (small labels), bundled from the `@fontsource-variable/outfit`,
 packages; `sharp` is a dev dependency
 used only by the helper scripts in `scripts/`.
 
-## Branches
-
-| Branch | What it holds |
-| --- | --- |
-| `main` | This build: Indigo and cream with the home page motion. |
-| `inspired` | The build before the motion was added. Use it to compare or to go back. |
-| `funk` | An earlier direction with a teal accent. |
-| `items-4-5` | An earlier round of home page changes. |
-
 ## Checks run on this build
 
 - All 53 routes render without script errors, and every image loads: 425 images
@@ -233,9 +263,9 @@ used only by the helper scripts in `scripts/`.
   the strands were added this ran at 12 stops, and again at double pixel
   density; on this build, with the new label face, it ran again at 6 stops.
   Nothing fell under its limit in any run. Lowest contrast found behind any
-  pixel on this build: in the hero 8.57:1 for the white headline words and
-  3.99:1 for the coral word (large text, 3:1 needed; half of its pixels are at
-  5.81:1 or better), 5.74:1 for the label and intro paragraph, 6.72:1 for the
+  pixel across the last two runs: in the hero 8.57:1 for the white headline
+  words and 3.97:1 for the coral word (large text, 3:1 needed; half of its
+  pixels are at 5.81:1 or better), 5.72:1 for the label and intro paragraph, 6.72:1 for the
   photo caption and 9.53:1 for the phone number and second button; in the quote
   band 11.60:1 for the quote, 5.69:1 for the coral words in the heading, 6.42:1
   for the label and 5.49:1 for the small print.
@@ -252,6 +282,9 @@ used only by the helper scripts in `scripts/`.
   390 x 844 phone at triple density, against about 0% with the strands off
   screen. Every section heading on the home page splits, rises and opens its
   masks; inner page headings do the same as the page opens.
+- Page changes: after leaving the home page from 3,000 px down, the new page
+  is at the top from its first frame, with motion on and with reduced motion,
+  and focus moves to its heading.
 - axe-core (WCAG 2.0, 2.1 and 2.2 AA) reports no violations on all 54 pages
   at 1440 and 390 px.
 - A contrast scan of every text node on all 53 routes at 1440 and 390 px finds

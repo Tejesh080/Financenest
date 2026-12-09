@@ -33,6 +33,22 @@ let ui = null;
 
 // A page change cross-fades where the browser supports view transitions and motion is welcome; elsewhere the new
 // page fades in on its own (.page-enter), as before.
+
+// A new page starts at the top straight away. The page itself scrolls smoothly (scroll-behavior on html, for in-page
+// links), and a smooth scroll here would show the new page sliding up from wherever the old one was left.
+// The scroll is asked for as instant outright: inside a view transition the browser applies it a moment later, so a
+// temporary style override would already be undone by then.
+function jumpTop() {
+  try {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  } catch (e) {
+    // Engines that do not know 'instant' yet: switch smooth scrolling off until the jump has been made.
+    const root = document.documentElement;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    requestAnimationFrame(() => requestAnimationFrame(() => { root.style.scrollBehavior = ''; }));
+  }
+}
 const canFade = () => typeof document.startViewTransition === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function render({ path, anchor }, { first = false } = {}) {
@@ -61,8 +77,9 @@ function render({ path, anchor }, { first = false } = {}) {
     hydrate(foot);
     ui?.closeMenus();
     currentPath = route.path;
-    // The new page starts at the top, inside the transition, so the fade runs from where you were to where you land.
-    if (fade && !anchor) window.scrollTo({ top: 0, behavior: 'auto' });
+    // The new page starts at the top in the same step, so it is never seen at the old page's scroll position (and inside
+    // a transition, the fade runs from where you were to where you land).
+    if (!anchor && !first) jumpTop();
   };
   if (fade) {
     document.startViewTransition(swap).updateCallbackDone.then(() => settle(main, anchor, samePage, first), () => settle(main, anchor, samePage, first));
@@ -76,7 +93,7 @@ function settle(main, anchor, samePage, first) {
   requestAnimationFrame(() => {
     if (anchor && scrollToId(anchor, samePage)) return;
     if (!samePage) {
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      jumpTop();
       if (!first) {
         const h1 = main.querySelector('h1');
         if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
